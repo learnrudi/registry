@@ -1,0 +1,19 @@
+{
+  "name": "@rudi/stack-hunter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Client-bound Hunter email finding and verification over MCP.",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "license": "MIT"
+}

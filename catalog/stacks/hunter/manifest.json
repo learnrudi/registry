@@ -1,0 +1,60 @@
+{
+  "id": "stack:hunter",
+  "kind": "stack",
+  "name": "Hunter",
+  "version": "0.1.0",
+  "delivery": "remote",
+  "install": {
+    "source": "catalog",
+    "path": "catalog/stacks/hunter"
+  },
+  "runtime": "node",
+  "requires": {
+    "binaries": [],
+    "secrets": [
+      {
+        "key": "HUNTER_ACCOUNT_EMAIL",
+        "label": "Expected Hunter account email for this worker",
+        "required": true
+      },
+      {
+        "key": "HUNTER_API_KEY",
+        "label": "Hunter API key for this worker",
+        "required": true,
+        "helpUrl": "https://hunter.io/api-keys"
+      }
+    ]
+  },
+  "provides": {
+    "tools": [
+      "hunter_email_finder",
+      "hunter_email_verifier"
+    ]
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "node",
+    "args": [
+      "src/index.mjs"
+    ],
+    "cwd": "."
+  },
+  "meta": {
+    "description": "Find and verify individual professional email addresses using the worker's bound Hunter account.",
+    "author": "RUDI",
+    "license": "MIT",
+    "category": "data",
+    "tags": [
+      "hunter",
+      "email",
+      "capability:research",
+      "provider:hunter"
+    ]
+  },
+  "related": {
+    "operatorSkill": "skill:hunter",
+    "skills": [
+      "skill:hunter"
+    ]
+  }
+}
