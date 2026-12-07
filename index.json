@@ -1,15 +1,15 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-10-27T13:20:56.000Z",
+  "generatedAt": "2026-11-14T21:09:53.000Z",
   "stats": {
-    "total": 189,
+    "total": 191,
     "byKind": {
       "agent": 4,
       "binary": 28,
       "runtime": 6,
-      "skill": 99,
-      "stack": 52
+      "skill": 100,
+      "stack": 53
     }
   },
   "packages": {
@@ -2454,6 +2454,33 @@
           "technical-debt",
           "engineering",
           "capability:review"
+        ]
+      }
+    },
+    "skill:hunter": {
+      "id": "skill:hunter",
+      "kind": "skill",
+      "name": "hunter",
+      "version": "0.1.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/hunter"
+      },
+      "requires": {
+        "stacks": [
+          "stack:hunter"
+        ]
+      },
+      "meta": {
+        "description": "Find or verify a professional email address through the Hunter stack assigned to a client worker.",
+        "category": "data",
+        "tags": [
+          "hunter",
+          "email",
+          "operator",
+          "capability:research",
+          "provider:hunter"
         ]
       }
     },
@@ -5382,6 +5409,66 @@
         "operatorSkill": "skill:hamilton-county-auditor",
         "skills": [
           "skill:hamilton-county-auditor"
+        ]
+      }
+    },
+    "stack:hunter": {
+      "id": "stack:hunter",
+      "kind": "stack",
+      "name": "Hunter",
+      "version": "0.1.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/stacks/hunter"
+      },
+      "runtime": "node",
+      "requires": {
+        "binaries": [],
+        "secrets": [
+          {
+            "key": "HUNTER_ACCOUNT_EMAIL",
+            "label": "Expected Hunter account email for this worker",
+            "required": true
+          },
+          {
+            "key": "HUNTER_API_KEY",
+            "label": "Hunter API key for this worker",
+            "required": true,
+            "helpUrl": "https://hunter.io/api-keys"
+          }
+        ]
+      },
+      "provides": {
+        "tools": [
+          "hunter_email_finder",
+          "hunter_email_verifier"
+        ]
+      },
+      "mcp": {
+        "transport": "stdio",
+        "command": "node",
+        "args": [
+          "src/index.mjs"
+        ],
+        "cwd": "."
+      },
+      "meta": {
+        "description": "Find and verify individual professional email addresses using the worker's bound Hunter account.",
+        "author": "RUDI",
+        "license": "MIT",
+        "category": "data",
+        "tags": [
+          "hunter",
+          "email",
+          "capability:research",
+          "provider:hunter"
+        ]
+      },
+      "related": {
+        "operatorSkill": "skill:hunter",
+        "skills": [
+          "skill:hunter"
         ]
       }
     },
