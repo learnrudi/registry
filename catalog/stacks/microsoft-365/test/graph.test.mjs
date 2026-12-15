@@ -51,3 +51,40 @@ test('stream size is bounded even without Content-Length', async () => {
   } })) });
   await assert.rejects(graph.get('/me', {}, null, 100), error => error.code === 'PAYLOAD_LIMIT');
 });
+
+test('direct replies POST once to the original message and only report 202 as accepted', async () => {
+  const requests = [];
+  const graph = new GraphClient('test', { fetchImpl: async (url, options) => {
+    requests.push({ url, options });
+    return new Response(null, { status: 202 });
+  } });
+  const receipt = await graph.reply('A+B==', 'TUlaRQ==');
+  assert.equal(requests.length, 1);
+  const { url, options } = requests[0];
+  assert.equal(url, 'https://graph.microsoft.com/v1.0/me/messages/A%2BB%3D%3D/reply');
+  assert.equal(options.method, 'POST');
+  assert.equal(options.redirect, 'error');
+  assert.ok(options.signal);
+  assert.equal(options.headers['Content-Type'], 'text/plain');
+  assert.equal(options.body, 'TUlaRQ==');
+  assert.equal(receipt.status, 'accepted');
+  assert.ok(receipt.request_id);
+  assert.equal(receipt.request_id, options.headers['client-request-id']);
+  await assert.rejects(graph.reply('../sendMail', 'TUlaRQ=='), { code: 'INPUT' });
+  assert.equal(requests.length, 1);
+});
+
+test('reply failures never retry or echo provider bodies, and distinguish rejection from uncertain delivery', async () => {
+  for (const [status, code] of [[403, 'GRAPH_HTTP_403'], [429, 'GRAPH_HTTP_429'], [503, 'REPLY_UNCERTAIN'],
+    [408, 'REPLY_UNCERTAIN'], [200, 'REPLY_UNCERTAIN'], [0, 'REPLY_UNCERTAIN']]) {
+    let calls = 0;
+    const graph = new GraphClient('test', { fetchImpl: async () => {
+      calls++;
+      if (!status) throw new Error('PRIVATE network failure');
+      return new Response('PRIVATE response', { status });
+    } });
+    await assert.rejects(graph.reply('abc', 'TUlaRQ=='), error =>
+      error.code === code && !error.message.includes('PRIVATE') && error.message.includes('Sent Items'));
+    assert.equal(calls, 1);
+  }
+});

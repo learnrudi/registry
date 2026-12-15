@@ -1,5 +1,5 @@
 import { PublicClientApplication } from '@azure/msal-node';
-import { SCOPES, SafeError, verifyIdentity } from './contracts.js';
+import { requestedScopes, SafeError, verifyIdentity } from './contracts.js';
 import { GraphClient, readJson } from './graph.js';
 import { AccountStore } from './storage.js';
 
@@ -15,7 +15,7 @@ export class Accounts {
     return this.store.withLock(alias, async () => {
       // Fresh in-memory cache: a failed or mismatched login never changes the existing credential file.
       const application = this.applicationFactory(config);
-      const result = await application.acquireTokenByDeviceCode({ scopes: [...SCOPES], timeout: 900,
+      const result = await application.acquireTokenByDeviceCode({ scopes: requestedScopes(config), timeout: 900,
         deviceCodeCallback: code => onCode(safeDeviceCode(code)) });
       const graph = this.graphFactory(result?.accessToken);
       const profile = await graph.get('/me', PROFILE_QUERY);
@@ -41,7 +41,7 @@ export class Accounts {
         account.username?.toLowerCase() === config.expectedUsername.toLowerCase());
       if (selected.length !== 1 || all.length !== 1) throw new SafeError('AUTH_REQUIRED', 'Credential account is ambiguous or mismatched; authenticate again.');
       let result;
-      try { result = await application.acquireTokenSilent({ account: selected[0], scopes: [...SCOPES] }); }
+      try { result = await application.acquireTokenSilent({ account: selected[0], scopes: requestedScopes(config) }); }
       catch { throw new SafeError('AUTH_REQUIRED', 'Silent authentication failed; authenticate this named account again.'); }
       const graph = this.graphFactory(result?.accessToken);
       const profile = await graph.get('/me', PROFILE_QUERY);
@@ -49,7 +49,7 @@ export class Accounts {
       await this.persist(alias, config, application, result);
       return { graph, profile };
     });
-    return operation(authorized.graph, authorized.profile);
+    return operation(authorized.graph, authorized.profile, config);
   }
 
   async persist(alias, config, application, result) {
@@ -67,6 +67,7 @@ export class Accounts {
     const config = await this.store.account(alias);
     const saved = await this.store.readCache(alias);
     return { account: alias, expectedUsername: config.expectedUsername, tenantId: config.tenantId,
+      replies_enabled: Boolean(config.replies),
       credential_state: saved && bindingMatches(saved.binding, config) ? 'cached_unverified' : 'authentication_required',
       note: 'Offline status only. outlook_profile verifies the current provider identity.' };
   }
@@ -75,8 +76,9 @@ export class Accounts {
 const PROFILE_QUERY = Object.freeze({ '$select': 'id,displayName,mail,userPrincipalName' });
 
 function bindingMatches(binding, config) {
-  return binding && ['clientId', 'tenantId', 'expectedUsername'].every(key =>
-    typeof binding[key] === 'string' && binding[key].toLowerCase() === config[key].toLowerCase());
+  return binding && binding.replies?.attachmentRoot === config.replies?.attachmentRoot &&
+    ['clientId', 'tenantId', 'expectedUsername'].every(key =>
+      typeof binding[key] === 'string' && binding[key].toLowerCase() === config[key].toLowerCase());
 }
 
 function safeDeviceCode(code) {

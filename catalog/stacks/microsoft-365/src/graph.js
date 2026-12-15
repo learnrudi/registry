@@ -45,6 +45,28 @@ export class GraphClient {
     this.sleep = sleep;
   }
 
+  // POST is intentionally separate from GET retries. A lost response can mean mail was sent.
+  async reply(messageId, mimeBase64) {
+    const endpoint = new URL('/v1.0/me/messages/' + identifier(messageId) + '/reply', GRAPH);
+    if (typeof this.token !== 'string' || !this.token) throw new SafeError('AUTH_REQUIRED', 'Authenticate the named account first.');
+    const requestId = randomUUID();
+    const uncertain = new SafeError('REPLY_UNCERTAIN',
+      `Reply outcome unknown (request ${requestId}). Check Sent Items. Do not retry automatically.`);
+    let response;
+    try {
+      response = await this.fetch(endpoint.href, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
+        headers: { Authorization: `Bearer ${this.token}`, 'Content-Type': 'text/plain', 'client-request-id': requestId },
+        body: mimeBase64 });
+    } catch { throw uncertain; }
+    await response.body?.cancel().catch(() => {});
+    if (response.status >= 400 && response.status < 500 && response.status !== 408) {
+      throw new SafeError(`GRAPH_HTTP_${response.status}`,
+        `Graph rejected reply with HTTP ${response.status} (request ${requestId}). Check Sent Items before any retry.`);
+    }
+    if (response.status !== 202) throw uncertain;
+    return { status: 'accepted', request_id: requestId };
+  }
+
   async get(endpoint, parameters = {}, nextLink = null, maxBytes = MAX_JSON) {
     const url = nextLink ? continuation(endpoint, parameters, nextLink) : endpointUrl(endpoint);
     if (!nextLink) for (const [key, value] of Object.entries(parameters)) url.searchParams.set(key, value);
