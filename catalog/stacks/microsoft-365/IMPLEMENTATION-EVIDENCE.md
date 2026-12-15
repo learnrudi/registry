@@ -118,3 +118,29 @@ CI follow-up: the first hosted stack run exposed the workflow's Node20 runtime,
 which is below the new parser requirement. The stack verification phase now
 uses Node24; registry compilation/cross-platform schema checks retain their
 existing runtime. Both rollout hosts already use Node24.
+
+## Direct replies with attachments, 0.3.0
+
+On 2026-12-15 the registry worktree based on `132842f` added opt-in direct
+Graph replies. The earlier read-only description applies to versions through
+0.2.0. All account, message and file fixtures for this verification are
+synthetic. No provider consent, live mail submission or deployment is claimed.
+
+Each focused command ran from `catalog/stacks/microsoft-365`. The first
+column is also the rerun command after the corresponding fix.
+
+| Command | Failure observed | Passing behavior |
+| --- | --- | --- |
+| `node --test test/auth.test.mjs` | Opted-in login rejected Mail.Send | Device and silent authentication require the exact account scopes and cache binding |
+| `node --test test/contracts.test.mjs` | Valid opt-in rejected | Accept one canonical directory and reject hidden scope overrides |
+| `node --test test/graph.test.mjs` | Missing reply operation, then rejection classified as uncertain | Fixed MIME POST, 202 acceptance, sanitized HTTP errors and no automatic retry |
+| `node --test test/replies.test.mjs` | Unknown preview and send tools, misdirected reply accepted, simultaneous attempts both submitted, rejection blocked retry, private state selectable | Exact preview, single recipient, file and thread checks, MIME round trip, duplicate exclusion, explicit rejection recovery and private file exclusion |
+| `node src/verify.js` | Manifest and server differed | Isolated stdio server advertises all eleven tools |
+
+After refactoring, `npm run verify` passed 50 tests and isolated MCP discovery.
+The regression suite also checks changed text and file bytes, invalid arguments,
+linked and oversized files, delegated senders, read-only accounts and the
+send action's write annotations. The tests replace Graph with controlled
+responses. Live acceptance still requires an authorized account, consent and
+an explicitly approved test reply, followed by verification of the resulting
+conversation and attachments in Sent Items.

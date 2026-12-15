@@ -65,6 +65,30 @@ export class AccountStore {
     } finally { await fs.rm(temporary, { force: true }); }
   }
 
+  // Reserve before calling Graph. Keep only an empty file named by the review
+  // hash so a crash, lost response or second process cannot repeat the POST.
+  async submitReply(alias, digest, submit) {
+    if (!/^[a-f0-9]{64}$/.test(digest)) throw new SafeError('INPUT', 'Invalid reply digest.');
+    const directory = path.join(await this.directory(alias), 'reply-attempts');
+    await secureDirectory(directory);
+    const marker = path.join(directory, digest);
+    try {
+      const handle = await fs.open(marker, constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY | constants.O_NOFOLLOW, 0o600);
+      await handle.close();
+    } catch (error) {
+      if (error.code === 'EEXIST') throw new SafeError('REPLY_ATTEMPTED', 'Reply already attempted. Check Sent Items before taking further action.');
+      throw new SafeError('STORAGE', 'Could not reserve the reply. Nothing submitted.');
+    }
+    try { return await submit(); }
+    catch (error) {
+      // Only an explicit rejection is safe to release. No automatic retry.
+      if (error instanceof SafeError && /^GRAPH_HTTP_4\d\d$/.test(error.code) && error.code !== 'GRAPH_HTTP_408') {
+        await fs.unlink(marker).catch(() => {});
+      }
+      throw error;
+    }
+  }
+
   async withLock(alias, operation) {
     const directory = await this.directory(alias);
     const lock = path.join(directory, 'credential.lock');

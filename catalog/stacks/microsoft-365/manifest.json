@@ -2,7 +2,7 @@
   "id": "stack:microsoft-365",
   "kind": "stack",
   "name": "Microsoft 365",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -16,7 +16,7 @@
   "auth": {
     "required": true,
     "command": "npm run auth -- account-alias",
-    "instructions": "From the installed stack directory, configure a dedicated public-client Entra application and explicit named accounts in ~/.rudi/state/stacks/microsoft-365/config.json (or RUDI_HOME/state/stacks/microsoft-365/config.json). Grant only delegated User.Read and Mail.Read; device sign-in requests offline_access and standard MSAL sign-in scopes. Run npm run auth -- account-alias and finish the displayed Microsoft device sign-in from any browser, including a phone. The CLI verifies the configured tenant and mailbox before saving the per-account private token cache. See README.md for exact setup, storage limitations and read-only smoke commands."
+    "instructions": "From the installed stack directory, configure a dedicated public-client Entra application and explicit named accounts in ~/.rudi/state/stacks/microsoft-365/config.json (or RUDI_HOME/state/stacks/microsoft-365/config.json). Grant delegated User.Read and Mail.Read. For accounts opted in through replies.attachmentRoot, also authorize delegated Mail.Send and reauthenticate. Device sign-in requests offline_access and standard MSAL sign-in scopes. Run npm run auth -- account-alias and finish the displayed Microsoft device sign-in from any browser, including a phone. The CLI verifies the configured tenant and mailbox before saving the per-account private token cache. See README.md for exact setup, storage limitations and read-only smoke commands."
   },
   "provides": {
     "tools": [
@@ -28,7 +28,9 @@
       "outlook_mail_read",
       "outlook_attachment_list",
       "outlook_attachment_download",
-      "outlook_attachment_extract"
+      "outlook_attachment_extract",
+      "outlook_reply_preview",
+      "outlook_reply_send"
     ]
   },
   "mcp": {
@@ -46,7 +48,7 @@
     ]
   },
   "meta": {
-    "description": "Explicit-account, delegated read-only Outlook mail and attachment access through Microsoft Graph v1.0.",
+    "description": "Read Outlook mail and attachments and optionally preview and send approved direct replies with files through delegated Microsoft Graph v1.0.",
     "author": "RUDI",
     "license": "MIT",
     "category": "communication",
@@ -55,6 +57,7 @@
       "outlook",
       "email",
       "capability:read",
+      "capability:communicate",
       "provider:microsoft"
     ],
     "icon": "\ud83d\udce7"

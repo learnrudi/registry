@@ -28,3 +28,12 @@ test('credentials from a wrong tenant or mailbox never pass identity verificatio
   assert.throws(() => verifyIdentity(config, result, { ...profile, mail: 'other@example.com', userPrincipalName: 'other@example.com' }), /identity/);
   assert.throws(() => verifyIdentity(config, { ...result, scopes: [...result.scopes, 'Mail.ReadWrite'] }, profile), /permissions/);
 });
+
+test('reply opt-in requires an explicit canonical attachment directory and forbids scope overrides', () => {
+  const validate = replies => validateConfig({ accounts: { work: { ...config, replies } } });
+  assert.equal(validate({ attachmentRoot: '/approved' }).accounts.work.replies.attachmentRoot, '/approved');
+  for (const replies of [null, false, true, {}, { attachmentRoot: '/' }, { attachmentRoot: '../x' },
+    { attachmentRoot: '/dir/../x' }, { attachmentRoot: '/x', scopes: ['Mail.ReadWrite'] }]) {
+    assert.throws(() => validate(replies), { code: 'CONFIG' });
+  }
+});

@@ -62,3 +62,30 @@ test('silent refresh rechecks identity and permissions before persisting or retu
   assert.equal(writes, 1);
   assert.equal(reads, 1);
 });
+
+test('only reply-enabled accounts request and require Mail.Send on login and refresh, with fresh binding', async () => {
+  const enabled = { ...config, replies: { attachmentRoot: '/approved' } };
+  const granted = { ...result, scopes: [...result.scopes, 'Mail.Send'] };
+  let current = enabled;
+  let saved;
+  const requests = [];
+  const accounts = new Accounts({
+    store: { account: async () => current, withLock: async (_alias, run) => run(),
+      writeCache: async (_alias, data) => { saved = data; }, readCache: async () => saved },
+    applicationFactory: () => ({
+      acquireTokenByDeviceCode: async request => { requests.push(request.scopes); return granted; },
+      acquireTokenSilent: async request => { requests.push(request.scopes); return granted; },
+      getTokenCache: () => ({ serialize: () => 'CACHE', deserialize: () => {}, getAllAccounts: async () => [result.account] }),
+    }),
+    graphFactory: () => ({ get: async () => ({ id: 'user-id', mail: config.expectedUsername }) }),
+  });
+  await accounts.authenticate('reader', () => {});
+  assert.equal((await accounts.status('reader')).replies_enabled, true);
+  await accounts.withAuthorized('reader', (_graph, _profile, settings) => assert.equal(settings.replies.attachmentRoot, '/approved'));
+  assert.deepEqual(requests, Array(2).fill(['User.Read', 'Mail.Read', 'offline_access', 'Mail.Send']));
+  granted.scopes = result.scopes;
+  await assert.rejects(accounts.withAuthorized('reader', () => {}), { code: 'PERMISSIONS' });
+  current = config;
+  assert.equal((await accounts.status('reader')).replies_enabled, false);
+  await assert.rejects(accounts.withAuthorized('reader', () => {}), { code: 'AUTH_REQUIRED' });
+});
