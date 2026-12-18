@@ -41,8 +41,12 @@ export async function loadSignature(gmail: gmail_v1.Gmail, from?: string) {
   if (!email || !/^[^\s<>@]+@[^\s<>@]+$/.test(email)) throw new Error('Cannot resolve sending address.');
   const result = await gmail.users.settings.sendAs.get({ userId: 'me', sendAsEmail: email });
   if (result.data.sendAsEmail?.toLowerCase() !== email.toLowerCase()) throw new Error('Signature address mismatch.');
-  const signature = result.data.signature;
+  const signature = result.data.signature ?? '';
   if (typeof signature !== 'string' || signature.length > 100_000) throw new Error('No valid saved Gmail signature.');
+  // Gmail's editor can leave empty formatting tags after clearing a signature.
+  if (!htmlText(signature) && !/<(?:img|svg|picture|video|object)\b/i.test(signature)) {
+    return { from: email, signature: '' };
+  }
   signatureCount('', signature);
   return { from: email, signature };
 }
@@ -51,12 +55,20 @@ export async function verifySentSignature(gmail: gmail_v1.Gmail, id: string | nu
   try {
     if (!id) throw new Error('Missing sent message ID.');
     const sent = await gmail.users.messages.get({ userId: 'me', id, format: 'full' });
+    if (!signature) {
+      if (sent.data.id !== id || !sent.data.labelIds?.includes('SENT')) {
+        throw new Error('Could not confirm the message in Sent.');
+      }
+      return { signatureVerified: null };
+    }
     assertSignature(messageBody(sent.data.payload), signature);
     return { signatureVerified: true };
   } catch {
     return {
       signatureVerified: false,
-      warning: 'Message was sent, but signature verification failed. Do not resend; inspect the sent message.',
+      warning: signature
+        ? 'Message was sent, but signature verification failed. Do not resend; inspect the sent message.'
+        : 'Gmail accepted the send but readback failed. Do not resend; inspect the sent message.',
     };
   }
 }
@@ -72,18 +84,20 @@ function authoredBody(body: string): string {
 }
 
 export function signatureCount(body: string, signature: string): number {
+  if (!signature) return 0;
   const expected = htmlText(signature);
-  if (!expected) throw new Error('A saved text-bearing Gmail signature is required. Configure one in Gmail settings.');
+  if (!expected) throw new Error('Cannot verify a non-text-bearing Gmail signature. Add text or clear it in Gmail settings.');
   return htmlText(authoredBody(body)).split(expected).length - 1;
 }
 
 export function assertSignature(body: string, signature: string): void {
-  if (signatureCount(body, signature) !== 1) {
+  if (signature && signatureCount(body, signature) !== 1) {
     throw new Error('Signature must appear exactly once in the authored message. Update the draft and review it before sending.');
   }
 }
 
 export function includeSignature(body: string, signature: string): string {
+  if (!signature) return body;
   const count = signatureCount(body, signature);
   if (count > 1) throw new Error('Duplicate signature: review the message before sending.');
   if (count === 1) return body;
