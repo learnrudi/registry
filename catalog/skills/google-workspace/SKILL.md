@@ -189,3 +189,10 @@ if it reports an unverified update, inspect with `calendar_get` before retrying.
   retries of mutations, and report a safe retry or recovery step.
 - Partial completion: distinguish completed actions from pending or failed
   actions so the user can recover without duplicating side effects.
+
+## Gmail signatures
+
+With Google Workspace 1.2.3, an empty saved signature leaves the authored body
+unchanged. Preserve the approved sign-off. A configured text signature still
+appears once. An unsigned send returns `signatureVerified: null` after checking
+the message ID and Sent label. If readback fails, inspect Sent before retrying.

@@ -26,7 +26,7 @@ test('quoted signatures do not replace the authored signature, and duplicates fa
   assert.ok(result.indexOf('gmail_signature') < result.indexOf('<blockquote>'));
   assert.throws(() => assertSignature(quoted, sig), /review/);
   assert.throws(() => includeSignature(sig + sig, sig), /Duplicate/);
-  assert.throws(() => includeSignature('Hi', ''), /saved/);
+  assert.throws(() => includeSignature('Hi', '<img src="logo.png">'), /text-bearing/);
   const part = (mimeType, body) => ({ mimeType, body: { data: Buffer.from(body).toString('base64url') } });
   assert.equal(messageBody({ mimeType: 'multipart/alternative', parts: [part('text/plain', 'plain'), part('text/html', sig), { ...part('text/html', 'attachment'), filename: 'a.html' }] }), sig);
   const requested = [];
@@ -58,4 +58,31 @@ test('mixed independent authored parts fail closed rather than discard content',
     part('text/plain', 'IMPORTANT authored body continuation'),
   ] };
   assert.throws(() => messageBody(payload), /independent.*body/i);
+});
+
+test('an empty Send-As signature preserves authored content and reports no signature check', async () => {
+  const { loadSignature, includeSignature, assertSignature, verifySentSignature } = await import('./src/gmail-signature.ts');
+  const address = 'sender@example.com';
+  const body = 'Thanks,\nSender';
+  for (const signature of ['', undefined, null, '  ', '<div><br></div>']) {
+    const gmail = { users: {
+      getProfile: async () => ({ data: { emailAddress: address } }),
+      settings: { sendAs: { get: async () => ({ data: { sendAsEmail: address, signature } }) } },
+      messages: { get: async () => ({ data: { id: 'sent', labelIds: ['SENT'] } }) },
+    } };
+    const loaded = await loadSignature(gmail);
+    assert.equal(loaded.from, address);
+    assert.equal(includeSignature(body, loaded.signature), body);
+    assert.doesNotThrow(() => assertSignature(body, loaded.signature));
+    assert.deepEqual(await verifySentSignature(gmail, 'sent', loaded.signature), { signatureVerified: null });
+  }
+});
+
+test('unsigned sent readback must confirm the same message in Sent', async () => {
+  const { verifySentSignature } = await import('./src/gmail-signature.ts');
+  for (const data of [{ id: 'other', labelIds: ['SENT'] }, { id: 'sent', labelIds: ['DRAFT'] }]) {
+    const gmail = { users: { messages: { get: async () => ({ data }) } } };
+    const result = await verifySentSignature(gmail, 'sent', '');
+    assert.match(result.warning, /Do not resend/);
+  }
 });

@@ -133,7 +133,11 @@ cross the discovery boundary.
 Gmail composition loads the saved signature for the actual sending address using
 `users.settings.sendAs.get` (existing `gmail.modify` access suffices). New drafts,
 updates, direct sends, replies, and forwards include it once before quoted content.
-Missing, unreadable, image-only, or duplicate signatures block the operation.
+If the sending address has no saved signature, Gmail tools preserve the submitted
+body and any typed sign-off. Sent-message readback reports `signatureVerified: null`
+when no signature applies. Failed settings lookups, mismatched sender identities,
+image-only signatures and duplicate signatures still block the operation.
+When a text signature is configured, the following checks apply.
 Draft sends check the reviewed body without modifying it; update and review an
 old unsigned draft before sending. A changed saved signature also requires a
 new draft review. Sent messages are read back and report `signatureVerified`;

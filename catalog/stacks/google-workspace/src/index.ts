@@ -599,7 +599,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     ...gmailFilterToolDefinitions(ACCOUNT_INPUT),
     {
       name: "gmail_send",
-      description: "Send an email via Gmail with the saved sender signature and sent-message verification. Missing signatures block sending.",
+      description: "Send via Gmail. Include and verify the sender signature when configured.",
       inputSchema: {
         type: "object",
         properties: {
@@ -619,7 +619,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     ...gmailSearchToolDefinitions(ACCOUNT_INPUT),
     {
       name: "gmail_draft",
-      description: "Create a Gmail draft including the saved sender signature once. Pass reply_message_id for a threaded reply draft.",
+      description: "Create a Gmail draft including the sender signature once if configured. Pass reply_message_id for a threaded reply draft.",
       inputSchema: {
         type: "object",
         properties: {
@@ -693,7 +693,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "gmail_draft_send",
-      description: "Send a reviewed Gmail draft only if the saved sender signature appears once; does not modify the draft. Verifies the sent message.",
+      description: "Send a reviewed Gmail draft unchanged. Require the sender signature exactly once if configured. Verify the sent message.",
       inputSchema: {
         type: "object",
         properties: {
