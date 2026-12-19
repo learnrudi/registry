@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {createServer} from "node:http";
 import {randomUUID} from "node:crypto";
 import {encodePlan} from "./plan.mjs";
-import {build} from "../scripts/package.mjs";
+import {build} from "./package.mjs";
 
 // One unguessable loopback URL per plan. No filesystem paths from HTTP.
 function campaignFiles({materials,workbook}){

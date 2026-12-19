@@ -2,7 +2,7 @@
   "id": "stack:rudi-projects",
   "kind": "stack",
   "name": "RUDI Projects",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -43,7 +43,7 @@
     "transport": "stdio",
     "command": "node",
     "args": [
-      "scripts/projects.mjs",
+      "src/projects.mjs",
       "mcp"
     ],
     "cwd": "."

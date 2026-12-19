@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {build} from "../scripts/package.mjs";
+import {build} from "../src/package.mjs";
 import {createPlan,encodePlan} from "../src/plan.mjs";
 
 function example(){

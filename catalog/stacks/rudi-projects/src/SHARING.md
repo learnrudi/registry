@@ -14,9 +14,9 @@ From the source folder use Node 24. Run the CLI from this checkout. For an isola
 
 ```sh
 export RUDI_PROJECTS_DIR="$(mktemp -d)"
-node scripts/projects.mjs create '{"id":"pilot","name":"Pilot","type":"campaign","month":"2027-01"}'
-node scripts/projects.mjs read '{"id":"pilot"}'
-node scripts/projects.mjs serve pilot
+node src/projects.mjs create '{"id":"pilot","name":"Pilot","type":"campaign","month":"2027-01"}'
+node src/projects.mjs read '{"id":"pilot"}'
+node src/projects.mjs serve pilot
 ```
 
 Pass the latest revision from read to each edit. For example, member takes id, revision and member (name, type and optional role, skills, connectors, context, permissions and supervisor). Pass previous to update a member by name. Task takes id, revision and task (name, start, optional end, assignee and needs). Include task.id to patch rather than create. Inbox takes id and name. Provide JSON as one argument or on stdin. Use mcp for stdio transport with the same directory. Use the central RUDI router for agent registration.
@@ -44,14 +44,14 @@ Every operation takes the plan id. Reads use numeric offset and limit (default 1
 
 CLI, editor and MCP commands stay in their selected directory by default.
 Use the parent folder of the selected plan for private, directory-only access.
-For example, `node scripts/projects.mjs list --direct --dir /work/music`
+For example, `node src/projects.mjs list --direct --dir /work/music`
 ignores all registrations. Use both flags for every command in an isolated
 workspace, including MCP or the editor. The same ID can be used independently
 in different workspaces.
 
 For combined discovery, register only folders belonging to the same owner.
-Opt in explicitly with `node scripts/projects.mjs list --registered --dir /work/plans`
-or `node scripts/projects.mjs mcp --registered --dir /work/plans`.
+Opt in explicitly with `node src/projects.mjs list --registered --dir /work/plans`
+or `node src/projects.mjs mcp --registered --dir /work/plans`.
 Update the internal MCP launch arguments on upgrade. Older installations may
 automatically follow mappings and may not support these flags. Verify installed
 help and use only directories without registrations on older client deployments.
