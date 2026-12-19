@@ -1,15 +1,15 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-15T20:47:10.000Z",
+  "generatedAt": "2026-12-18T16:58:32.000Z",
   "stats": {
-    "total": 189,
+    "total": 192,
     "byKind": {
       "agent": 4,
-      "binary": 28,
+      "binary": 29,
       "runtime": 6,
-      "skill": 99,
-      "stack": 52
+      "skill": 100,
+      "stack": 53
     }
   },
   "packages": {
@@ -479,6 +479,31 @@
       },
       "meta": {
         "description": "Deploy to Netlify",
+        "category": "devops"
+      }
+    },
+    "binary:op": {
+      "id": "binary:op",
+      "kind": "binary",
+      "name": "1Password CLI",
+      "version": "system",
+      "delivery": "system",
+      "install": {
+        "source": "system"
+      },
+      "bins": [
+        "op"
+      ],
+      "detect": {
+        "command": "op --version",
+        "expectExitCode": 0
+      },
+      "installHints": {
+        "brew": "brew install --cask 1password-cli",
+        "manual": "https://developer.1password.com/docs/cli/get-started/"
+      },
+      "meta": {
+        "description": "1Password command-line client",
         "category": "devops"
       }
     },
@@ -1689,6 +1714,33 @@
       "meta": {
         "description": "Lean Python runtime - stack dependencies installed on demand",
         "category": "runtime"
+      }
+    },
+    "skill:1password": {
+      "id": "skill:1password",
+      "kind": "skill",
+      "name": "1Password Operator",
+      "version": "1.0.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/1password"
+      },
+      "requires": {
+        "stacks": [
+          "stack:1password"
+        ]
+      },
+      "meta": {
+        "description": "Check 1Password CLI access and find vault or item metadata for an authorized RUDI integration.",
+        "category": "data",
+        "tags": [
+          "rudi",
+          "operator",
+          "1password",
+          "capability:search",
+          "provider:1password"
+        ]
       }
     },
     "skill:agent-hosts": {
@@ -4156,6 +4208,57 @@
           "zoho-mail",
           "capability:communicate",
           "provider:zoho"
+        ]
+      }
+    },
+    "stack:1password": {
+      "id": "stack:1password",
+      "kind": "stack",
+      "name": "1Password",
+      "version": "1.0.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/stacks/1password"
+      },
+      "runtime": "node",
+      "requires": {
+        "binaries": [
+          "binary:op"
+        ],
+        "secrets": []
+      },
+      "provides": {
+        "tools": [
+          "onepassword_status",
+          "onepassword_vault_list",
+          "onepassword_item_search",
+          "onepassword_item_metadata"
+        ]
+      },
+      "mcp": {
+        "transport": "stdio",
+        "command": "node",
+        "args": [
+          "src/index.mjs"
+        ],
+        "cwd": "."
+      },
+      "meta": {
+        "description": "Read-only 1Password CLI authentication, vault names and item metadata",
+        "author": "RUDI",
+        "license": "MIT",
+        "category": "data",
+        "tags": [
+          "1password",
+          "capability:search",
+          "provider:1password"
+        ]
+      },
+      "related": {
+        "operatorSkill": "skill:1password",
+        "skills": [
+          "skill:1password"
         ]
       }
     },

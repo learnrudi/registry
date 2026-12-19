@@ -1,0 +1,25 @@
+{
+  "id": "binary:op",
+  "kind": "binary",
+  "name": "1Password CLI",
+  "version": "system",
+  "delivery": "system",
+  "install": {
+    "source": "system"
+  },
+  "bins": [
+    "op"
+  ],
+  "detect": {
+    "command": "op --version",
+    "expectExitCode": 0
+  },
+  "installHints": {
+    "brew": "brew install --cask 1password-cli",
+    "manual": "https://developer.1password.com/docs/cli/get-started/"
+  },
+  "meta": {
+    "description": "1Password command-line client",
+    "category": "devops"
+  }
+}
