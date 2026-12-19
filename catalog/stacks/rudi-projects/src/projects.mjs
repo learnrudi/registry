@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import {readFileSync,writeFileSync} from "node:fs";
-import {encodePlan} from "../src/plan.mjs";
+import {encodePlan} from "./plan.mjs";
 import {build} from "./package.mjs";
 import {execFile} from "node:child_process";
-import {hostWorkspace,workspace} from "../src/workspace.mjs";
-import {stdio,execute,tools} from "../src/mcp.mjs";
-import {serve} from "../src/serve.mjs";
+import {hostWorkspace,workspace} from "./workspace.mjs";
+import {stdio,execute,tools} from "./mcp.mjs";
+import {serve} from "./serve.mjs";
 
 const args=process.argv.slice(2);
 const pos=args.indexOf("--dir");

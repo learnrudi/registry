@@ -1,5 +1,5 @@
-import {decodePlan,encodePlan} from "../src/plan.mjs";
-import {viewer} from "../src/publish.mjs";
+import {decodePlan,encodePlan} from "./plan.mjs";
+import {viewer} from "./publish.mjs";
 import {readFileSync, writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 
@@ -19,7 +19,7 @@ export function build(options) {
   const styles=read("src/layout.css");
   const code=read("src/plan.mjs")+"\n"+[read("src/view.mjs"),read("src/record-views.mjs"),read("src/shared-session.mjs")].join("\n");
   if (/<\/script/i.test(code) || /<\/style/i.test(styles)) throw Error("Unsafe inline content.");
-  return body.replace("__RUDI_WORDMARK__",()=>read("assets/rudi-wordmark.svg","base64"))
+  return body.replace("__RUDI_WORDMARK__",()=>read("src/rudi-wordmark.svg","base64"))
     .replace("<!-- STYLES -->",()=>"<style>\n"+styles+"</style>")
     .replace("<!-- SCRIPTS -->",()=>'<script type="module">\n'+code+'</script>');
 }

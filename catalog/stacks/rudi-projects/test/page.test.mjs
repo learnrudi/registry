@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {build} from "../scripts/package.mjs";
+import {build} from "../src/package.mjs";
 
 test("the standalone app starts blank with a project editor, add action, both views and no external resources",()=>{
   const html=build();

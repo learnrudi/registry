@@ -8,7 +8,7 @@ test("CLI and MCP see the same workspace",t=>{
  const dir=mkdtempSync(join(tmpdir(),"rudi-cli-"));
  t.after(()=>rmSync(dir,{recursive:true,force:true}));
  function execute(command,input){
-   const result=spawnSync(process.execPath,["scripts/projects.mjs",command,"--dir",dir],{encoding:"utf8",input});
+   const result=spawnSync(process.execPath,["src/projects.mjs",command,"--dir",dir],{encoding:"utf8",input});
    assert.equal(result.status,0,result.stderr);
    return result.stdout.trim().split("\n").map(line=>JSON.parse(line));
  }
@@ -30,7 +30,7 @@ test("MCP lists and updates one registered plan without exposing another directo
   for(const folder of [root,app,client])mkdirSync(folder);
   const id="music";
   function cli(command,dir,input,flags=[]){
-    const r=spawnSync(process.execPath,["scripts/projects.mjs",command,...flags,"--dir",dir],
+    const r=spawnSync(process.execPath,["src/projects.mjs",command,...flags,"--dir",dir],
       {env:{...process.env,HOME:home},input,encoding:"utf8"});
     assert.equal(r.status,0,r.stderr);
     return r.stdout.trim().split("\n").map(line=>JSON.parse(line));
@@ -57,7 +57,7 @@ test("an explicit directory alone never opts CLI or MCP into another owner's pla
   const config=join(home,".config","rudi-projects"),a=join(home,"a"),b=join(home,"b");
   for(const dir of [config,a,b])mkdirSync(dir,{recursive:true});
   function invoke(action,dir,request,flags=[]){
-    const r=spawnSync(process.execPath,["scripts/projects.mjs",action,"--dir",dir,...flags],
+    const r=spawnSync(process.execPath,["src/projects.mjs",action,"--dir",dir,...flags],
       {env:{...process.env,HOME:home},encoding:"utf8",input:JSON.stringify(request)+"\n"});
     assert.equal(r.status,0,r.stderr);
     return JSON.parse(r.stdout);
@@ -77,7 +77,7 @@ function hostSession(home){
   const input=["initialize","tools/list","tools/call"].map((method,id)=>JSON.stringify({
     jsonrpc:"2.0",id:id+1,method,params:{name:"projects_list",arguments:{}}
   })).join("\n")+"\n";
-  const result=spawnSync(process.execPath,["scripts/projects.mjs","mcp"],{env,input,encoding:"utf8"});
+  const result=spawnSync(process.execPath,["src/projects.mjs","mcp"],{env,input,encoding:"utf8"});
   assert.equal(result.status,0,result.stderr);
   return result.stdout.trim().split("\n").map(line=>JSON.parse(line).result);
 }
@@ -98,7 +98,7 @@ test("host profile selects one workspace with explicit registration opt-in",t=>{
   const config=join(home,".config","rudi-projects"),dir=join(home,"scope"),other=join(home,"other");
   for(const folder of [config,dir,other])mkdirSync(folder,{recursive:true});
   const id="selected";
-  const created=spawnSync(process.execPath,["scripts/projects.mjs","create","--dir",other],
+  const created=spawnSync(process.execPath,["src/projects.mjs","create","--dir",other],
     {encoding:"utf8",input:JSON.stringify({id,type:"project",name:"Selected",month:"2026-12"})});
   assert.equal(created.status,0,created.stderr);
   writeFileSync(join(config,"locations.json"),JSON.stringify({[dir]:{[id]:other}}));

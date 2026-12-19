@@ -49,7 +49,7 @@ test("CLI loads only registrations scoped to the selected workspace",t=>{
  const id="music";
  workspace(folder)("create",{id,name:"Music",type:"project",month:"2026-12"});
  writeFileSync(join(config,"locations.json"),JSON.stringify({[home]:{music:folder}}));
- const list=dir=>JSON.parse(execFileSync(process.execPath,["scripts/projects.mjs","list","--registered","--dir",dir],{env:{...process.env,HOME:home}}));
+ const list=dir=>JSON.parse(execFileSync(process.execPath,["src/projects.mjs","list","--registered","--dir",dir],{env:{...process.env,HOME:home}}));
  assert.equal(list(home)[0]?.id,id);
  assert.deepEqual(list(config),[]);
  workspace(home,{})("create",{id,name:"Duplicate",type:"project",month:"2026-12"});
@@ -66,7 +66,7 @@ test("direct CLI access ignores a conflicting registration for the same ID",t=>{
   const {revision}=workspace(home,{})("create",{id,name:"Selected",month:"2026-12"});
   writeFileSync(join(config,"locations.json"),JSON.stringify({[home]:{[id]:config}}));
   const result=JSON.parse(execFileSync(process.execPath,
-    ["scripts/projects.mjs","list","{}","--direct","--dir",home],{env:{...process.env,HOME:home}}));
+    ["src/projects.mjs","list","{}","--direct","--dir",home],{env:{...process.env,HOME:home}}));
   assert.deepEqual(result,[{id,name:"Selected",type:"project",revision}]);
 });
 
@@ -105,7 +105,7 @@ test("malformed and duplicate index entries fail before any plan is selected",t=
   const config=join(home,".config","rudi-projects");
   mkdirSync(config,{recursive:true});
   const file=join(config,"locations.json");
-  const list=()=>execFileSync(process.execPath,["scripts/projects.mjs","list","--registered","--dir",home],
+  const list=()=>execFileSync(process.execPath,["src/projects.mjs","list","--registered","--dir",home],
     {env:{...process.env,HOME:home},stdio:"pipe"});
   for(const raw of [
     `{"${home}":{"music":"/a","music":"/b"}}`,

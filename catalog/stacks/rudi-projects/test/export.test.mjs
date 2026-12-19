@@ -16,7 +16,7 @@ test("CLI exports the reviewed subset once and leaves the source unchanged",t=>{
   const output=join(dir,"view.html");
   writeFileSync(profile,JSON.stringify({title:"Preview",client:"Example",period:"Q2",updated:"2027-03-04",
     activities:[{id:added.plan.tasks[0].id,kind:"work",title:"Review",group:"Start",team:"Planning"}]}));
-  const cli=fileURLToPath(new URL("../scripts/projects.mjs",import.meta.url));
+  const cli=fileURLToPath(new URL("../src/projects.mjs",import.meta.url));
   const render=()=>spawnSync(process.execPath,[cli,"export",JSON.stringify({id:"example",profile,output}),"--dir",dir],{encoding:"utf8"});
   const first=render();
   assert.equal(first.status,0,first.stderr);
