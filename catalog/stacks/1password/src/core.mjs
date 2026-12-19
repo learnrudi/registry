@@ -2,9 +2,9 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execute = promisify(execFile);
-async function runOp(args) {
+async function runOp(args, timeout = 20000) {
   const { stdout } = await execute('op', args, {
-    timeout: 20000, killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024, windowsHide: true
+    timeout, killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024, windowsHide: true
   });
   return stdout;
 }
@@ -18,7 +18,7 @@ function tool(name, description, properties = {}) {
 }
 
 export const tools = [
-  tool('onepassword_status', 'Check CLI authentication without showing account details.'),
+  tool('onepassword_status', 'Check CLI access. Desktop approval may be requested. False means access was not verified.'),
   tool('onepassword_vault_list', 'List accessible vault IDs and names.'),
   tool('onepassword_item_search', 'Find up to 50 items by title in one vault by ID.', { vault: id, query }),
   tool('onepassword_item_metadata', 'Look up title and category by vault and item ID.', { vault: id, item: id })
@@ -38,23 +38,40 @@ function project(row) {
   return { id: identifier(row.id), title: label(row.title), category: label(row.category) };
 }
 
+async function listVaults(run, timeout) {
+  const rows = JSON.parse(await run(['vault', 'list', '--format=json'], timeout));
+  return rows.map(row => ({ id: identifier(row.id), name: label(row.name) }));
+}
+
+async function checkAccess(run) {
+  const deadline = performance.now() + 20000;
+  try {
+    await run(['whoami', '--format=json'], 20000);
+    return { authenticated: true };
+  } catch (error) {
+    // A desktop-authorized request can succeed without a standing CLI session.
+    if (error?.code === 'ENOENT') return { authenticated: false, reason: 'cli_unavailable' };
+    if (error?.killed) return { authenticated: false, reason: 'timeout' };
+    if (error?.code !== 1) return { authenticated: false, reason: 'unverified' };
+  }
+
+  const remaining = Math.floor(deadline - performance.now());
+  if (remaining <= 0) return { authenticated: false, reason: 'timeout' };
+  try {
+    await listVaults(run, remaining);
+    return { authenticated: true };
+  } catch (error) {
+    return { authenticated: false, reason: error?.killed ? 'timeout' : 'unverified' };
+  }
+}
+
 export async function discover(name, input, run = runOp) {
   const schema = tools.find(entry => entry.name === name)?.inputSchema;
   if (!schema || !input || typeof input !== 'object' || Array.isArray(input)
     || Object.keys(input).some(key => !schema.required.includes(key))
     || schema.required.some(key => !Object.hasOwn(input, key))) throw new Error('Invalid request');
-  if (name === 'onepassword_status') {
-    try {
-      await run(['whoami', '--format=json']);
-      return { authenticated: true };
-    } catch {
-      return { authenticated: false };
-    }
-  }
-  if (name === 'onepassword_vault_list') {
-    const rows = JSON.parse(await run(['vault', 'list', '--format=json']));
-    return rows.map(row => ({ id: identifier(row.id), name: label(row.name) }));
-  }
+  if (name === 'onepassword_status') return checkAccess(run);
+  if (name === 'onepassword_vault_list') return listVaults(run);
   const vault = identifier(input.vault);
   const item = name === 'onepassword_item_metadata' ? identifier(input.item) : null;
   const search = item ? null : label(input.query).toLowerCase();
