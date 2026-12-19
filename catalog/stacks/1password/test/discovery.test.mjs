@@ -26,3 +26,39 @@ test('discovery permits only status, vault names and selected item metadata', as
   }
   await assert.rejects(discover('onepassword_run', { vault: 'v', query: 'x' }, run));
 });
+
+test('desktop approval can establish access when whoami has no CLI session', async () => {
+  const calls = [];
+  const result = await discover('onepassword_status', {}, async args => {
+    calls.push(args);
+    if (args[0] === 'whoami') throw Object.assign(new Error('not signed in'), { code: 1 });
+    return '[{"id":"abc","name":"Private vault"}]';
+  });
+  assert.deepEqual(result, { authenticated: true });
+  assert.deepEqual(calls, [['whoami', '--format=json'], ['vault', 'list', '--format=json']]);
+});
+
+test('an approval timeout is inconclusive and never includes command diagnostics', async () => {
+  const result = await discover('onepassword_status', {}, async args => {
+    if (args[0] === 'whoami') throw Object.assign(new Error('not signed in'), { code: 1 });
+    throw Object.assign(new Error('private diagnostic'), { killed: true, signal: 'SIGKILL' });
+  });
+  assert.deepEqual(result, { authenticated: false, reason: 'timeout' });
+});
+
+test('status rejects malformed vault replies and does not retry a missing CLI', async () => {
+  for (const reply of ['not json', '{}', '[{"id":"abc"}]']) {
+    const result = await discover('onepassword_status', {}, async args => {
+      if (args[0] === 'whoami') throw Object.assign(new Error(), { code: 1 });
+      return reply;
+    });
+    assert.deepEqual(result, { authenticated: false, reason: 'unverified' });
+  }
+  let calls = 0;
+  const result = await discover('onepassword_status', {}, async () => {
+    calls++;
+    throw Object.assign(new Error(), { code: 'ENOENT' });
+  });
+  assert.deepEqual(result, { authenticated: false, reason: 'cli_unavailable' });
+  assert.equal(calls, 1);
+});

@@ -3,7 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { discover, tools } from './core.mjs';
 
-const server = new Server({ name: 'rudi-1password', version: '1.0.0' }, { capabilities: { tools: {} } });
+const server = new Server({ name: 'rudi-1password', version: '1.0.1' }, { capabilities: { tools: {} } });
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
   try {
