@@ -1,15 +1,15 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-19T20:08:17.000Z",
+  "generatedAt": "2026-12-19T20:58:37.000Z",
   "stats": {
-    "total": 192,
+    "total": 194,
     "byKind": {
       "agent": 4,
       "binary": 29,
       "runtime": 6,
-      "skill": 100,
-      "stack": 53
+      "skill": 101,
+      "stack": 54
     }
   },
   "packages": {
@@ -3398,6 +3398,32 @@
         ]
       }
     },
+    "skill:rudi-projects": {
+      "id": "skill:rudi-projects",
+      "kind": "skill",
+      "name": "RUDI Projects",
+      "version": "0.3.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-projects"
+      },
+      "requires": {
+        "stacks": [
+          "stack:rudi-projects"
+        ]
+      },
+      "meta": {
+        "description": "Manage private project and campaign briefs, teams, dependencies, schedules, tasks and deliverables through the RUDI Projects stack. Use for reading or updating a selected project plan.",
+        "category": "data",
+        "tags": [
+          "planning",
+          "campaigns",
+          "tasks",
+          "capability:project-management"
+        ]
+      }
+    },
     "skill:rudi-prototype": {
       "id": "skill:rudi-prototype",
       "kind": "skill",
@@ -6684,6 +6710,70 @@
         "skills": [
           "skill:rudi-processor"
         ]
+      }
+    },
+    "stack:rudi-projects": {
+      "id": "stack:rudi-projects",
+      "kind": "stack",
+      "name": "RUDI Projects",
+      "version": "0.3.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/stacks/rudi-projects"
+      },
+      "runtime": "node",
+      "requires": {
+        "binaries": [],
+        "secrets": []
+      },
+      "provides": {
+        "tools": [
+          "projects_list",
+          "projects_read",
+          "projects_create",
+          "projects_brief",
+          "projects_member",
+          "projects_task",
+          "projects_inbox",
+          "projects_prospects",
+          "projects_prospect",
+          "projects_sequences",
+          "projects_sequence",
+          "projects_pipeline",
+          "projects_move",
+          "projects_analytics",
+          "projects_deliverables",
+          "projects_deliverable"
+        ]
+      },
+      "related": {
+        "operatorSkill": "skill:rudi-projects",
+        "skills": [
+          "skill:rudi-projects"
+        ]
+      },
+      "mcp": {
+        "transport": "stdio",
+        "command": "node",
+        "args": [
+          "scripts/projects.mjs",
+          "mcp"
+        ],
+        "cwd": "."
+      },
+      "meta": {
+        "description": "Shared local project and campaign planning for people and AI agents.",
+        "author": "RUDI",
+        "license": "MIT",
+        "category": "data",
+        "tags": [
+          "planning",
+          "campaigns",
+          "tasks",
+          "capability:project-management"
+        ],
+        "icon": "calendar"
       }
     },
     "stack:rudi-share": {
