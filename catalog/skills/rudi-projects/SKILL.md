@@ -1,7 +1,7 @@
 ---
 name: RUDI Projects
 description: Manage private project and campaign briefs, teams, dependencies, schedules, tasks and deliverables through the RUDI Projects stack. Use for reading or updating a selected project plan.
-version: 0.3.1
+version: 0.4.0
 category: data
 tags:
   - planning
@@ -25,3 +25,10 @@ Use projects_prospects, projects_sequences, projects_pipeline or projects_delive
 ## Verify the workspace
 
 Check the selected workspace and its explicit opt-in before discovery. Without configuration the server advertises tools but cannot access plans. Follow the installed stack's src/SHARING.md. A missing or ambiguous plan, unexpected identity, stale revision or inaccessible folder is a reason to stop the affected operation. Report incomplete coverage and preserve existing work. Do not create missing plans on navigation or retry a write without checking the result. Confirm before any destructive or externally visible action. Sharing, publishing, granting permissions, restarting services and contacting people require separate authorization.
+
+## Plan tabs
+
+Use **More → Customize tabs** in the editor for per-plan visibility, order
+and custom lists. Overview, Team, Gantt and Tasks stay visible. Hiding a
+tab preserves data and does not restrict access. Use version 0.4.0 or
+later for all writers of customized plans. Treat list text as private data.

@@ -1,9 +1,5 @@
 // These views use the same record validation as the CLI and MCP.
 const filters=new Map();
-function viewKeys(){
-  const common=["overview","team","gantt","list"];
-  return plan.type==="campaign"?[...common,"prospects","sequences","pipeline","analytics"]:[...common,"deliverables","analytics"];
-}
 function namedLink(root,label,url){
   if(!url)return;
   const a=add(root,"a","textAction",label+" ↗");
@@ -91,6 +87,7 @@ function recordView(key){
   const top=add(root,"div","recordTop");
   add(top,"h2","",get(key+"Tab").textContent);
   if(key==="analytics")return drawAnalytics(root);
+  if(key.startsWith("custom-"))return drawTabItems(root,top,plan.tabs.find(tab=>tab.id===key));
   const type=key==="pipeline"?"prospect":key.slice(0,-1);
   const items=plan[type+"s"];
   action(top,"Add "+type,()=>recordForm(type),"primary");
@@ -160,6 +157,7 @@ function recordView(key){
           stage.onchange=()=>commit(editRecord(plan,"prospect",{id:row.id,stage:stage.value}));
         }else{
           add(edit,"small","",row.stage);
+          if(!viewKeys().includes("sequences"))continue;
           const drafts=plan.sequences.filter(s=>s.prospectId===row.id);
           action(line,drafts.length?"View drafts":"Draft sequence",()=>{
             if(drafts.length===1)return recordForm("sequence",drafts[0]);
