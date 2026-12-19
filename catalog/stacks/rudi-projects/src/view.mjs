@@ -482,12 +482,14 @@ function render() {
   const done=tasks.filter(t=>t.status==="Done").length;
   const issues=tasks.filter(t=>scheduleIssues(t).length).length;
   get("progress").textContent=assigned+" of "+tasks.length+" assigned · "+done+" done"+(issues?" · "+issues+" with date conflicts":"");
+  arrangeTabs();
   drawOverview();drawTeam();selectSection(section);
 }
 get("projectSettings").onclick=()=>showProject();
 get("startCampaign").onclick=()=>showProject("campaign");
 get("newPlan").onclick=()=>{const link=new URL(location.href);link.search="?draft="+crypto.randomUUID();window.open(link,"_blank","noopener")};
 get("exportPlan").onclick=exportPlan;
+get("customizeTabs").onclick=customizeTabs;
 for(const tab of get("workspaceTabs").querySelectorAll("button"))tab.onclick=()=>selectSection(tab.id.slice(0,-3));
 get("addTask").addEventListener("click",()=>showTask());
 get("saveCopy").addEventListener("click",saveCopy);
@@ -616,6 +618,7 @@ function drawOverview(){
   const intro=add(hero,"div");
   if(plan.objective)add(intro,"p","",plan.objective);
   action(intro,"Edit brief",()=>showProject(),"textAction");
+  action(intro,"Customize tabs",customizeTabs);
   const progress=add(hero,"div");
   const done=tasks.filter(t=>t.status==="Done").length;
   add(progress,"h2","completion",done+" of "+tasks.length+" tasks complete");
