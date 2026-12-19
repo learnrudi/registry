@@ -1,0 +1,51 @@
+{
+  "id": "stack:1password",
+  "kind": "stack",
+  "name": "1Password",
+  "version": "1.0.0",
+  "delivery": "remote",
+  "install": {
+    "source": "catalog",
+    "path": "catalog/stacks/1password"
+  },
+  "runtime": "node",
+  "requires": {
+    "binaries": [
+      "binary:op"
+    ],
+    "secrets": []
+  },
+  "provides": {
+    "tools": [
+      "onepassword_status",
+      "onepassword_vault_list",
+      "onepassword_item_search",
+      "onepassword_item_metadata"
+    ]
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "node",
+    "args": [
+      "src/index.mjs"
+    ],
+    "cwd": "."
+  },
+  "meta": {
+    "description": "Read-only 1Password CLI authentication, vault names and item metadata",
+    "author": "RUDI",
+    "license": "MIT",
+    "category": "data",
+    "tags": [
+      "1password",
+      "capability:search",
+      "provider:1password"
+    ]
+  },
+  "related": {
+    "operatorSkill": "skill:1password",
+    "skills": [
+      "skill:1password"
+    ]
+  }
+}

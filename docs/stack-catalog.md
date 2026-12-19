@@ -88,3 +88,7 @@ Without `SOURCE_DATE_EPOCH`, compilation uses the current commit timestamp.
 A later merge commit can therefore change only `generatedAt`; distinguish that
 from package or hash drift. Never hand-edit generated indexes or relax the
 source hygiene and module-size gates to make verification pass.
+
+### 1Password discovery
+
+[1Password](../catalog/stacks/1password/README.md) pairs `stack:1password` with `skill:1password` and the system executable `binary:op`. Its read-only metadata tools are separate from the CLI's stack-scoped credential provider.
