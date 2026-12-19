@@ -1,8 +1,9 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
+const APPROVAL_TIMEOUT_MS = 60_000;
 const execute = promisify(execFile);
-async function runOp(args, timeout = 20000) {
+async function runOp(args, timeout = APPROVAL_TIMEOUT_MS) {
   const { stdout } = await execute('op', args, {
     timeout, killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024, windowsHide: true
   });
@@ -44,9 +45,9 @@ async function listVaults(run, timeout) {
 }
 
 async function checkAccess(run) {
-  const deadline = performance.now() + 20000;
+  const deadline = performance.now() + APPROVAL_TIMEOUT_MS;
   try {
-    await run(['whoami', '--format=json'], 20000);
+    await run(['whoami', '--format=json'], APPROVAL_TIMEOUT_MS);
     return { authenticated: true };
   } catch (error) {
     // A desktop-authorized request can succeed without a standing CLI session.

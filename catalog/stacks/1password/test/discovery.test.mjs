@@ -62,3 +62,14 @@ test('status rejects malformed vault replies and does not retry a missing CLI', 
   assert.deepEqual(result, { authenticated: false, reason: 'cli_unavailable' });
   assert.equal(calls, 1);
 });
+
+test('status shares one 60-second approval window across identity and vault access', async () => {
+  const budgets = [];
+  await discover('onepassword_status', {}, async ([command], timeout) => {
+    budgets.push(timeout);
+    if (command === 'whoami') throw Object.assign(new Error(), { code: 1 });
+    return '[]';
+  });
+  assert.equal(budgets[0], 60000);
+  assert.ok(budgets[1] > 59000 && budgets[1] <= 60000);
+});
