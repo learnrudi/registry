@@ -55,11 +55,36 @@ contract proves the behavior that contract exercises; record MCP initialization
 and tool-list coverage separately from live authenticated provider operations.
 Never infer provider availability from an offline or mocked test.
 
-Generate release hashes and inspect the npm payload in a separate clean source
-checkout, before preparing individual stacks. Ignored local archives and files
-created during verification can affect the hash glob even when npm excludes
-them. Preserve local files; a clean source build avoids carrying that state
-into portable release evidence.
+Run `npm run typecheck`, `npm run indexes:sync` and `npm run release:verify`
+in a clean Git checkout before preparing stack dependencies. The compiler
+takes path membership from Git and hashes the working tree bytes. Source
+fixtures for compilation must also use a Git index. Never add a filesystem
+fallback that could pick up untracked files.
+
+The [stack inventory](../SCHEMA.md#stack-file-inventory) covers all tracked
+portable files below the stack directory. Include nested lockfiles, runtime
+JSON and SQL, editor assets, images, code and portable test fixtures.
+Reviewed hidden authoring files such as `.gitignore`, `.env.example` and
+plugin metadata stay in the source hash tree only. Unknown hidden paths,
+links, generated outputs and secret-like names fail compilation. Keep any
+test fixture that cannot ship outside the stack folder.
+
+Keep `accounts/`, `config.local.json` and `databases.json` out of the stack
+root. Never include private keys or directories named `id_rsa` or
+`id_ed25519` at any depth. The compiler checks all tracked paths before
+reading bytes. npm also excludes these names from the package if they
+appear as untracked state. See the [path rules](../SCHEMA.md#stack-file-inventory).
+
+The release gate checks the actual npm archive against the inventory, including
+binary bytes and permissions. The compiler emits
+[`executablePaths`](../SCHEMA.md#executable-stack-scripts) only for tracked
+executable scripts. Validation rejects missing shebangs. The release check
+expects npm mode `0755` for those files and `0644` for every other inventoried
+file. A checkout with local permission drift can compile the same index but
+fail packaging. The release check verifies the base index, all five target indexes and
+release metadata. Run it again after changing the catalog or npm layout.
+A verified archive establishes local packaging compatibility. Check actual
+CLI installs and MCP behavior separately before rollout.
 
 ## Reproducible generated indexes
 

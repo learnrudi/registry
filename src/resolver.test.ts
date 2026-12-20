@@ -408,6 +408,23 @@ describe("assertEffectivePolicy", () => {
   });
 
   describe("download source constraints", () => {
+    it("rejects malformed selected downloads even with a valid fallback", () => {
+      const valid = minimalBinary.install.platforms!["darwin-arm64"];
+      const ctx: ResolveContext = { os: "darwin", arch: "arm64" };
+      for (const selected of [
+        null, false, { ...valid, url: "file:///tmp/demo" }, { ...valid, url: "https://user@example.org/demo" },
+        { ...valid, checksum: { algo: "sha256", value: "abc" } },
+        { ...valid, checksum: { algo: "md5", value: "a".repeat(64) } },
+        { ...valid, extract: undefined },
+        { ...valid, extract: { type: "invalid" } },
+      ]) {
+        const install = JSON.parse(JSON.stringify({
+          source: "download", platforms: { "darwin-arm64": selected, default: valid },
+        }));
+        expect(() => assertEffectivePolicy(resolve({ ...minimalBinary, install }, ctx))).toThrow(PolicyError);
+      }
+    });
+
     it("should reject version=latest for downloads", () => {
       const pkg: Package = {
         ...minimalBinary,
@@ -666,4 +683,28 @@ describe("platform resolution snapshots", () => {
       });
     }
   });
+});
+
+it("rejects malformed executable declarations on resolved packages", () => {
+  const ctx: ResolveContext = { os: "linux", arch: "arm64" };
+  const record = (path: string) => ({ path, size: 32, sha256: "a".repeat(64) });
+  const inventory: NonNullable<Package["inventory"]> = {
+    version: 1, files: ["bin/a", "bin/b", "manifest.json"].map(record),
+  };
+  const stack = { ...minimalStack, inventory };
+  const check = (pkg: Package) => assertEffectivePolicy(resolve(pkg, ctx));
+  expect(() => check({ ...stack, executablePaths: ["bin/a", "bin/b"] })).not.toThrow();
+  for (const executablePaths of [[], ["bin/a", "bin/a"], ["bin/b", "bin/a"], ["bin/unknown"]]) {
+    expect(() => check({ ...stack, executablePaths })).toThrow(/executablePaths/);
+  }
+  expect(() => check({ ...minimalStack, executablePaths: ["bin/a"] })).toThrow(/executablePaths/);
+  expect(() => check({ ...minimalBinary, inventory, executablePaths: ["bin/a"] })).toThrow(/executablePaths/);
+  for (const unsafe of ["../a", "/a", "bin/.env", "tmp/a", "credentials.json", "bin/a%2fb",
+    "DataBases.json", "accounts/demo", "config.local.json", "bin/ID_ED25519/launch", "bin/id_rsa"]) {
+    expect(() => check({ ...stack, executablePaths: [unsafe],
+      inventory: { version: 1, files: [record(unsafe)] } })).toThrow(/executablePaths/);
+  }
+  for (const value of [null, 493, "bin/a", [{ path: "bin/a", mode: 493 }]]) {
+    expect(() => check(JSON.parse(JSON.stringify({ ...stack, executablePaths: value })))).toThrow(/executablePaths/);
+  }
 });

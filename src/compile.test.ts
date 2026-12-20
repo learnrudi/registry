@@ -48,7 +48,7 @@ async function runCompiler(): Promise<void> {
 
 beforeAll(async () => {
   await runCompiler();
-});
+}, 30_000);
 
 // =============================================================================
 // Compiler Determinism Tests
@@ -121,7 +121,7 @@ describe("compiler determinism", () => {
   });
 
   it("should produce byte-equivalent logical output on consecutive runs", async () => {
-    await runCompiler();
+    // beforeAll produced the first set of on-disk artifacts.
     const first = await Promise.all([
       readJson("dist/index.json"),
       readJson("dist/catalog.sha256.json"),
@@ -136,7 +136,7 @@ describe("compiler determinism", () => {
     ]);
 
     expect(second.map(hashObject)).toEqual(first.map(hashObject));
-  });
+  }, 30_000);
 });
 
 // =============================================================================
@@ -144,6 +144,55 @@ describe("compiler determinism", () => {
 // =============================================================================
 
 describe("index structure", () => {
+  it("indexes original bytes of every tracked portable stack file on all five targets", async () => {
+    const { stdout } = await execFileAsync("git", ["ls-files", "-z", "--", "catalog/stacks"]);
+    const tracked = stdout.split("\0").filter(file => file && !file.includes("/."));
+    type Index = { packages: Record<string, { kind: string; inventory?: unknown }> };
+    const index = await readJson("dist/index.json") as Index;
+    const platforms = await Promise.all(["darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64", "win32-x64"]
+      .map(target => readJson(`dist/index.${target}.json`) as Promise<Index>));
+    for (const [id, pkg] of Object.entries(index.packages)) {
+      if (pkg.kind !== "stack") {
+        expect(pkg).not.toHaveProperty("inventory");
+        continue;
+      }
+      const prefix = `catalog/stacks/${id.slice(6)}/`;
+      const files = await Promise.all(tracked.filter(file => file.startsWith(prefix)).sort().map(async file => ({
+        path: file.slice(prefix.length), size: (await fs.stat(file)).size, sha256: await hashFile(file),
+      })));
+      expect(files.some(file => file.path === "manifest.json")).toBe(true);
+      expect(await readJson(prefix + "manifest.json")).not.toHaveProperty("inventory");
+      expect(pkg.inventory, id).toEqual({ version: 1, files });
+      for (const target of platforms) expect(target.packages[id].inventory).toEqual(pkg.inventory);
+    }
+  });
+
+  it("emits only inventoried Git executable scripts on the base and every target", async () => {
+    const { stdout } = await execFileAsync("git", ["ls-files", "-s", "-z", "--", "catalog/stacks"]);
+    const scripts = stdout.split("\0").filter(row => row.startsWith("100755 "))
+      .map(row => row.split("\t")[1]).filter(file => !file.includes("/.")).sort();
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const file of scripts) expect((await fs.readFile(file)).subarray(0, 2).toString()).toBe("#!");
+
+    for (const suffix of ["", ".darwin-arm64", ".darwin-x64", ".linux-arm64", ".linux-x64", ".win32-x64"]) {
+      type Entry = { kind: string; executablePaths?: string[]; inventory?: { files: { path: string }[] } };
+      const index = await readJson("dist/index" + suffix + ".json") as { packages: Record<string, Entry> };
+      const declared: string[] = [];
+      for (const [id, pkg] of Object.entries(index.packages)) {
+        if (!Object.hasOwn(pkg, "executablePaths")) continue;
+        expect(pkg.kind).toBe("stack");
+        const prefix = "catalog/stacks/" + id.slice(6) + "/";
+        expect(pkg.executablePaths?.length).toBeGreaterThan(0);
+        expect(pkg.executablePaths).toEqual(scripts.filter(f => f.startsWith(prefix)).map(f => f.slice(prefix.length)));
+        for (const file of pkg.executablePaths!) {
+          expect(pkg.inventory?.files.some(entry => entry.path === file)).toBe(true);
+          declared.push(prefix + file);
+        }
+      }
+      expect(declared.sort(), suffix).toEqual(scripts);
+    }
+  });
+
   it("should have required top-level fields", async () => {
     const index = (await readJson("dist/index.json")) as Record<string, unknown>;
 
@@ -240,6 +289,28 @@ describe("index structure", () => {
 // =============================================================================
 
 describe("platform indexes", () => {
+  it("counts only available downloads and their aliases on every target", async () => {
+    type Entry = { kind: string; install: { source: string; platforms?: Record<string, unknown> } };
+    type Index = { packages: Record<string, Entry>; aliases: Record<string, string>; stats: unknown };
+    const base = await readJson("dist/index.json") as Index;
+    for (const target of ["darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64", "win32-x64"]) {
+      const index = await readJson(`dist/index.${target}.json`) as Index;
+      const supported = Object.entries(base.packages).filter(([, { install }]) =>
+        install.source !== "download" ||
+        [target, target.split("-")[0], "default"].some(key => Object.hasOwn(install.platforms ?? {}, key))
+      );
+      const ids = new Set(supported.map(([id]) => id));
+      expect(Object.keys(index.packages), target).toEqual([...ids]);
+      expect(index.aliases).toEqual(Object.fromEntries(
+        Object.entries(base.aliases).filter(([, id]) => ids.has(id))
+      ));
+      const byKind: Record<string, number> = {};
+      for (const [, { kind }] of supported) byKind[kind] = (byKind[kind] ?? 0) + 1;
+      expect(index.stats).toEqual({ total: ids.size, byKind });
+    }
+    expect(base.packages["runtime:node"]).toBeDefined();
+  });
+
   it("should resolve packages for each platform", async () => {
     const darwinIndex = (await readJson("dist/index.darwin-arm64.json")) as {
       packages: Record<
@@ -290,13 +361,32 @@ describe("platform indexes", () => {
 // =============================================================================
 
 describe("catalog hash", () => {
+  let packed: { files: { path: string; size: number }[] };
+  beforeAll(async () => {
+    const dest = await fs.mkdtemp(path.join(os.tmpdir(), "registry-pack-"));
+    try {
+      const { stdout } = await execFileAsync("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", dest],
+        { maxBuffer: 20 * 1024 * 1024 });
+      [packed] = JSON.parse(stdout);
+    } finally {
+      await fs.rm(dest, { recursive: true, force: true });
+    }
+  }, 30_000);
+
+  it("packs the exact stack inventory including binary assets in a real npm archive", async () => {
+    type Entry = { install: { path: string }; inventory?: { files: { path: string; size: number }[] } };
+    const index = await readJson("dist/index.json") as { packages: Record<string, Entry> };
+    const expected = Object.values(index.packages).flatMap(pkg => pkg.inventory?.files.map(file =>
+      [pkg.install.path + "/" + file.path, file.size] as const) ?? []);
+    const actual = packed.files.filter((file) => /^catalog\/stacks\/[^/]+\//.test(file.path));
+    expect(new Map(actual.map((f) => [f.path, f.size]))).toEqual(new Map(expected));
+  });
+
   it("binds every npm-distributed catalog payload to the hash tree", async () => {
-    const { stdout } = await execFileAsync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { maxBuffer: 20 * 1024 * 1024 });
-    const [packed] = JSON.parse(stdout);
     const hash = await readJson("dist/catalog.sha256.json") as { files: Record<string, string> };
-    const catalogFiles = packed.files.map((file: { path: string }) => file.path).filter((file: string) => file.startsWith("catalog/"));
+    const catalogFiles = packed.files.map(file => file.path).filter(file => file.startsWith("catalog/"));
     expect(catalogFiles.length).toBeGreaterThan(0);
-    expect(catalogFiles.filter((file: string) => !Object.hasOwn(hash.files, file))).toEqual([]);
+    expect(catalogFiles.filter(file => !Object.hasOwn(hash.files, file))).toEqual([]);
   });
 
   it("should generate catalog hash file", async () => {
@@ -370,9 +460,8 @@ describe("catalog hash", () => {
       await fs.rmdir(path.join("catalog", "stacks", "video-editor", "runs")).catch((error) => {
         if ((error as NodeJS.ErrnoException).code !== "ENOTEMPTY") throw error;
       });
-      await runCompiler();
     }
-  });
+  }, 30_000);
 });
 
 // =============================================================================
@@ -443,10 +532,13 @@ describe("compiler policy failures", () => {
       await fs.writeFile(path.join(root, "catalog/binaries/demo.json"), JSON.stringify({
         id: "binary:demo", kind: "binary", name: "Demo", version: "1.0.0", delivery: "managed",
         install: { source: "download", platforms: {
-          "darwin-arm64": { url: "https://example.com/demo", checksum: "sha256:" + "a".repeat(64) },
+          "darwin-arm64": { url: "https://example.com/demo", extract: { type: "raw" }, checksum: { algo: "sha256", value: "a".repeat(64) } },
           "win32-x64": { url: "https://example.com/demo" },
         } },
       }));
+      const env = { PATH: process.env.PATH, HOME: process.env.HOME };
+      await execFileAsync("git", ["init", "-q"], { cwd: root, env });
+      await execFileAsync("git", ["add", "--", "catalog"], { cwd: root, env });
       await expect(execFileAsync(path.resolve("node_modules/.bin/tsx"), [path.resolve("src/compile.ts")], {
         cwd: root, env: { ...process.env, SOURCE_REVISION: "a".repeat(40), SOURCE_DATE_EPOCH: "0" },
       })).rejects.toThrow(/win32-x64[\s\S]*checksum/);

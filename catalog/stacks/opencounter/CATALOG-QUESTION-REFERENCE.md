@@ -275,7 +275,7 @@ remain prohibited until the requester explicitly authorizes the exact
 ## Source
 
 The canonical packaged catalog is
-[`catalog/cincinnati-opencounter-zoning-use-catalog-v1.json`](catalog/cincinnati-opencounter-zoning-use-catalog-v1.json).
+[`src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json`](src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json).
 
 When recounting entries, include both direct and grouped entries:
 

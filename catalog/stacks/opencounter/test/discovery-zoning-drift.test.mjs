@@ -19,7 +19,7 @@ import { buildObservedQuestionGraph } from "../src/discovery-question-graph.mjs"
 import { loadZoningCatalog } from "../src/zoning-catalog.mjs";
 
 const catalog = loadZoningCatalog(new URL(
-  "../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "../src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 ));
 const discoveryDefinition = JSON.parse(readFileSync(new URL(

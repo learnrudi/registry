@@ -158,7 +158,18 @@
       "then": {
         "properties": {
           "version": { "not": { "const": "latest" } },
-          "install": { "required": ["platforms"] }
+          "install": {
+            "required": ["platforms"],
+            "properties": {
+              "platforms": {
+                "minProperties": 1,
+                "additionalProperties": {
+                  "if": { "not": { "required": ["source"] } },
+                  "then": { "required": ["url", "checksum", "extract"] }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -277,7 +288,7 @@
             "properties": { "source": { "const": "download" } },
             "required": ["source"]
           },
-          "then": { "required": ["url", "checksum"] }
+          "then": { "required": ["url", "checksum", "extract"] }
         },
         {
           "if": {

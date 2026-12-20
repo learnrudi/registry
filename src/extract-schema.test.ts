@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
-import Ajv, { type ValidateFunction } from "ajv";
+import { Ajv, type ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
 import {
   resolve,
@@ -31,7 +31,7 @@ beforeAll(async () => {
   const schema = JSON.parse(await fs.readFile(schemaPath, "utf8"));
 
   const ajv = new Ajv({ allErrors: true, strict: false });
-  addFormats(ajv);
+  addFormats.default(ajv);
   validate = ajv.compile(schema);
 });
 
@@ -404,4 +404,20 @@ describe("common archive patterns", () => {
 
     expect(validate(manifest)).toBe(true);
   });
+});
+
+it("rejects absent extraction on a selected download in schema and effective policy", async () => {
+  const node: Package = JSON.parse(await fs.readFile("catalog/runtimes/node.json", "utf8"));
+  const platforms = node.install.platforms!;
+  delete platforms["darwin-arm64"].extract;
+  platforms.default = platforms["linux-x64"];
+  expect.soft(validate(node)).toBe(false);
+  expect.soft(() => assertEffectivePolicy(resolve(node, { os: "darwin", arch: "arm64" })))
+    .toThrow(/extract/i);
+
+  const sqlite: Package = JSON.parse(await fs.readFile("catalog/binaries/sqlite.json", "utf8"));
+  delete sqlite.install.platforms!["win32-x64"].extract;
+  expect.soft(validate(sqlite)).toBe(false);
+  expect.soft(() => assertEffectivePolicy(resolve(sqlite, { os: "win32", arch: "x64" })))
+    .toThrow(/extract/i);
 });

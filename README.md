@@ -166,15 +166,26 @@ Read `catalog/runtimes/node.json` and the consumer's declared `engines` before
 selecting an execution runtime; a validated catalog download is not application
 compatibility proof.
 
-At the October 20, 2026 source review, Registry `2ad101b` selects Node 24.21.0,
-while CLI `22d5c1d` requires Node 22 or 24.22+. That combination is incompatible
-with the CLI's Node 24 requirement. Use a consumer-supported runtime and retain
-the compatibility gap until a separately verified runtime update is accepted.
-This documentation review does not update the manifest or installed runtimes.
+The default [Node manifest](catalog/runtimes/node.json) selects 24.24.0 for
+Darwin and Linux on arm64 and x64. It meets the CLI's Node 24 floor of 24.22.
+The separate versioned Node 20 package remains available to its own consumers.
+The [upstream checksums](https://nodejs.org/dist/v24.24.0/SHASUMS256.txt)
+cover all four archives. This change leaves already installed runtimes alone.
+
+### Stack delivery
+
+Each official stack in the base and target indexes carries an
+[inventory of original files](SCHEMA.md#stack-file-inventory).
+Build in a Git checkout. Review and track new catalog paths before running
+`indexes:sync`. Use `release:verify` to compare the indexes with the catalog
+and the bytes and [script permissions](SCHEMA.md#executable-stack-scripts)
+inside a real npm archive. See the
+[stack release guide](docs/stack-catalog.md#verification-and-release-identity).
 
 ### Repository verification
 
 ```bash
+npm run typecheck
 npm test
 npm run validate
 npm run indexes:sync
@@ -191,8 +202,8 @@ npm pack --dry-run --json
 
 [Registry CI](.github/workflows/registry.yml) runs for every pull request to
 `main` and every push to `main`, including documentation-only changes, and can
-also be dispatched manually. Its existing test, build, provenance, readiness,
-index, catalog, changed-stack, debt and package checks remain in place.
+also be dispatched manually. It runs strict type checking, tests, build, provenance, readiness,
+index, catalog, changed-stack, debt and package checks.
 Ubuntu 22.04 runs the full verification job to preserve nested native sandbox
 qualification. The manifest-validation matrix covers Ubuntu, macOS and Windows;
 all matrix jobs are allowed to finish even when another platform fails. All three

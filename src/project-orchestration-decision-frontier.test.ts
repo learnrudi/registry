@@ -11,7 +11,7 @@ import {
   setupTmpDir,
   writeInput,
   writePlan,
-} from "./project-orchestration.test.helpers";
+} from "./project-orchestration.test.helpers.js";
 
 beforeEach(setupTmpDir);
 afterEach(cleanupTmpDir);
@@ -29,10 +29,10 @@ function openFrontierPlan() {
           introducedAtFrontierRevision: 1,
           question: "Which workflow owns durable execution state?",
           status: "open",
-          resolution: null,
-          decisionIds: [],
-          approvalRef: null,
-          decidedAt: null,
+          resolution: null as string | null,
+          decisionIds: [] as string[],
+          approvalRef: null as string | null,
+          decidedAt: null as string | null,
         },
       ],
       decisions: [
@@ -41,18 +41,18 @@ function openFrontierPlan() {
           introducedAtFrontierRevision: 1,
           question: "Should discovery create a second orchestrator?",
           recommendation: "Keep Chief of Staff authoritative.",
-          resolution: null,
+          resolution: null as string | null,
           status: "proposed",
-          approvalRef: null,
-          decidedAt: null,
+          approvalRef: null as string | null,
+          decidedAt: null as string | null,
         },
       ],
-      promotions: [],
+      promotions: [] as Array<Record<string, unknown>>,
     },
   };
 }
 
-function closedFrontierPlan() {
+function closedFrontierPlan(): ReturnType<typeof openFrontierPlan> {
   const plan = openFrontierPlan();
   const decision = {
     ...plan.decisionFrontier.decisions[0],

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import fg from "fast-glob";
@@ -75,8 +76,7 @@ function isSkillMarkdownPath(file: string): boolean {
   );
 }
 
-async function readJson(file: string): Promise<unknown> {
-  const raw = await fs.readFile(file, "utf8");
+function parseJson(file: string, raw: string): unknown {
   try {
     return JSON.parse(raw);
   } catch (error) {
@@ -404,13 +404,14 @@ function packageFromSkillMarkdown(file: string, content: string): Package {
   };
 }
 
-export async function discoverCatalogPackageFiles(root = process.cwd()): Promise<string[]> {
-  const versionSuffixed = await fg(VERSION_SUFFIXED_METADATA_PATTERNS, {
-    cwd: root,
-    dot: false,
-    onlyFiles: true,
-    ignore: ["**/node_modules/**"],
-  });
+export async function discoverCatalogPackageFiles(
+  root = process.cwd(),
+  trackedHashes?: Readonly<Record<string, string>>,
+): Promise<string[]> {
+  const select = async (patterns: string[]) => trackedHashes
+    ? Object.keys(trackedHashes).filter(file => patterns.some(pattern => path.posix.matchesGlob(file, pattern)))
+    : fg(patterns, { cwd: root, dot: false, onlyFiles: true, ignore: ["**/node_modules/**"] });
+  const versionSuffixed = await select(VERSION_SUFFIXED_METADATA_PATTERNS);
   if (versionSuffixed.length > 0) {
     throw new CatalogPackageError(
       `Version-suffixed catalog metadata is not allowed: ${versionSuffixed.sort().join(", ")}`,
@@ -418,12 +419,7 @@ export async function discoverCatalogPackageFiles(root = process.cwd()): Promise
     );
   }
 
-  const files = await fg(CATALOG_PACKAGE_PATTERNS, {
-    cwd: root,
-    dot: false,
-    onlyFiles: true,
-    ignore: ["**/node_modules/**"],
-  });
+  const files = await select(CATALOG_PACKAGE_PATTERNS);
 
   return files
     .filter((file) => isCanonicalManifestPath(file) || isSkillMarkdownPath(file))
@@ -432,35 +428,37 @@ export async function discoverCatalogPackageFiles(root = process.cwd()): Promise
 
 export async function readCatalogPackage(
   file: string,
-  root = process.cwd()
+  root = process.cwd(),
+  expectedHash?: string,
 ): Promise<CatalogPackageFile> {
   const normalizedFile = toPosixPath(file);
-  const absoluteFile = path.join(root, normalizedFile);
-
-  if (isSkillMarkdownPath(normalizedFile)) {
-    const content = await fs.readFile(absoluteFile, "utf8");
-    return {
-      path: normalizedFile,
-      manifest: packageFromSkillMarkdown(normalizedFile, content),
-    };
+  const isSkill = isSkillMarkdownPath(normalizedFile);
+  if (!isSkill && !isCanonicalManifestPath(normalizedFile)) {
+    throw new CatalogPackageError("Unsupported catalog package file: " + file, normalizedFile);
   }
 
-  if (isCanonicalManifestPath(normalizedFile)) {
-    return {
-      path: normalizedFile,
-      manifest: await readJson(absoluteFile) as Package,
-    };
+  const bytes = await fs.readFile(path.join(root, normalizedFile));
+  if (expectedHash !== undefined && createHash("sha256").update(bytes).digest("hex") !== expectedHash) {
+    throw new CatalogPackageError("Catalog package changed during compilation: " + file, normalizedFile);
   }
-
-  throw new CatalogPackageError(`Unsupported catalog package file: ${file}`, normalizedFile);
+  const content = bytes.toString("utf8");
+  return {
+    path: normalizedFile,
+    manifest: isSkill
+      ? packageFromSkillMarkdown(normalizedFile, content)
+      : parseJson(normalizedFile, content) as Package,
+  };
 }
 
-export async function discoverCatalogPackages(root = process.cwd()): Promise<CatalogPackageFile[]> {
-  const files = await discoverCatalogPackageFiles(root);
+export async function discoverCatalogPackages(
+  root = process.cwd(),
+  trackedHashes?: Readonly<Record<string, string>>,
+): Promise<CatalogPackageFile[]> {
+  const files = await discoverCatalogPackageFiles(root, trackedHashes);
   const packages: CatalogPackageFile[] = [];
 
   for (const file of files) {
-    packages.push(await readCatalogPackage(file, root));
+    packages.push(await readCatalogPackage(file, root, trackedHashes?.[file]));
   }
 
   return packages.sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
@@ -476,12 +474,22 @@ function assertPrimitiveCategory(item: CatalogPackageFile): void {
   }
 }
 
+export function assertStackLocation({ manifest, path: file }: CatalogPackageFile): string {
+  const slug = manifest.id.slice("stack:".length);
+  const directory = "catalog/stacks/" + slug;
+  if (!/^stack:[a-z0-9][a-z0-9_-]*$/.test(manifest.id) || file !== directory + "/manifest.json") {
+    throw new CatalogPackageError("Authored stacks require a same-ID folder with manifest.json", file, manifest.id);
+  }
+  if (manifest.install?.source !== "catalog" || manifest.install.path !== directory
+    || manifest.install.platforms !== undefined) {
+    throw new CatalogPackageError("Stack install.path must match its canonical id", file, manifest.id);
+  }
+  return slug;
+}
+
 function assertCanonicalStack(item: CatalogPackageFile): void {
   if (item.manifest.kind !== "stack") return;
-  const slug = item.manifest.id.slice("stack:".length);
-  if (item.path !== `catalog/stacks/${slug}/manifest.json`) {
-    throw new CatalogPackageError("Authored stacks require a same-ID folder with manifest.json", item.path, item.manifest.id);
-  }
+  assertStackLocation(item);
   assertPrimitiveCategory(item);
   assertFacetTags(item);
 }

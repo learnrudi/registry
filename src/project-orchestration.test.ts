@@ -18,7 +18,7 @@ import {
   writeRun,
   setupTmpDir,
   cleanupTmpDir,
-} from "./project-orchestration.test.helpers";
+} from "./project-orchestration.test.helpers.js";
 
 beforeEach(setupTmpDir);
 afterEach(cleanupTmpDir);

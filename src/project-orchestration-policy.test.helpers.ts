@@ -38,11 +38,12 @@ function nodeRecord() {
     executionSurface: "subagent",
     resourceLocks: ["files:implementation"],
     target: {
+      modelSelection: undefined as ReturnType<typeof exactModelSelection> | undefined,
       project: { projectId: "demo-target" },
       workspaceMode: "isolated_worktree",
       startingState: { policy: "current_revision" },
     },
-    review: null,
+    review: null as { kind: string; sequence: number; authorizationRef: string | null; unresolvedBlockerRef: string | null } | null,
     reconciliations: [],
   };
 }
@@ -56,8 +57,8 @@ function planRecord() {
     objective: "Coordinate the demo project.",
     requestedMaxParallel: 2,
     resourceEnvelope: {
-      maxElapsedSeconds: null,
-      maxTokens: null,
+      maxElapsedSeconds: null as number | null,
+      maxTokens: null as number | null,
       softCheckpointElapsedSeconds: 1800,
       softCheckpointTokens: 100000,
     },
@@ -78,8 +79,8 @@ function exactModelSelection() {
     reasoningProfile: "high",
     selectionSource: "plan",
     fallbackAuthorized: false,
-    fallbackAuthorizationRef: null,
-    fallbackUnresolvedBlockerRef: null,
+    fallbackAuthorizationRef: null as string | null,
+    fallbackUnresolvedBlockerRef: null as string | null,
   };
 }
 

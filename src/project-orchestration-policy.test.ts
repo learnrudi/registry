@@ -14,7 +14,7 @@ import {
   writePlan,
   setupTmpDir,
   cleanupTmpDir,
-} from "./project-orchestration-policy.test.helpers";
+} from "./project-orchestration-policy.test.helpers.js";
 
 beforeEach(setupTmpDir);
 afterEach(cleanupTmpDir);
@@ -180,8 +180,8 @@ describe("project orchestration runtime policy", () => {
   it("requires a first-class resource envelope with default soft checkpoints", async () => {
     const plan = planRecord();
     plan.nodes[0].target.modelSelection = exactModelSelection();
-    delete plan.resourceEnvelope;
-    const planPath = await writePlan(plan);
+    const { resourceEnvelope, ...incomplete } = plan;
+    const planPath = await writePlan(incomplete);
 
     await expect(
       execFileAsync("node", [scriptPath, "validate", "--plan", planPath]),
@@ -193,8 +193,7 @@ describe("project orchestration runtime policy", () => {
   it("requires a bounded review policy with one independent review and one confirmation by default", async () => {
     const plan = planRecord();
     plan.nodes[0].target.modelSelection = exactModelSelection();
-    plan.reviewPolicy = undefined;
-    const planPath = await writePlan(plan);
+    const planPath = await writePlan({ ...plan, reviewPolicy: undefined });
 
     await expect(
       execFileAsync("node", [scriptPath, "validate", "--plan", planPath]),

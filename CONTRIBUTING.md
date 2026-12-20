@@ -6,7 +6,8 @@ unversioned even though the documents use schema version 2.
 
 ## Setup
 
-Prerequisites: Node.js 20 or later and the RUDI CLI.
+Use Git and Node.js 24.24.0 with its bundled npm to reproduce the registry checks.
+CLI smoke tests also require the RUDI CLI.
 
 ```bash
 git clone https://github.com/learnrudi/registry.git
@@ -29,9 +30,16 @@ npm install
 7. Test installation with an isolated RUDI home and local registry checkout.
 
 The manifest must identify the package as `stack:{stack-id}`, use
-`kind:"stack"`, declare `install.source:"catalog"`, expose real MCP tools, and
+`kind:"stack"`, declare `install.source:"catalog"` and the exact path
+`catalog/stacks/<id>`, expose real MCP tools, and
 list all required binaries and secret names. See [SCHEMA.md](SCHEMA.md) for the
 complete shape.
+
+For a directly executable script, include a shebang and verify that
+`git ls-files --stage -- <path>` reports `100755`. Leave other files at
+`100644`. Never add `executablePaths` to a manifest. The
+[compiler and release checks](SCHEMA.md#executable-stack-scripts) enforce
+the executable list and npm archive permissions.
 
 The operator skill is part of the stack contract, not an optional example. It
 must tell an agent when to use the stack, use real manifest-declared tools,
@@ -49,6 +57,8 @@ Never publish a manifest for an implementation that does not exist.
 
 Never hardcode secrets or commit `.env`, credentials, browser profiles, user
 state, downloads, rendered outputs, dependency folders, or runtime artifacts.
+Check the [reserved path names](SCHEMA.md#stack-file-inventory) before
+adding nested assets or fixtures.
 
 ### Stack verification contract
 
@@ -126,7 +136,14 @@ them in package discovery or release payloads. See [worker status](docs/proposal
 
 ## Required Checks
 
+Build from Git with the reviewed catalog files tracked. The compiler uses
+Git for membership and the checked-out files for bytes. Add new files and
+record renames and deletions in the Git index before regeneration. Keep generated
+output, dependencies and private state outside the catalog. See the
+[stack inventory contract](SCHEMA.md#stack-file-inventory).
+
 ```bash
+npm run typecheck
 npm test
 npm run validate
 npm run indexes:sync
@@ -149,8 +166,13 @@ regeneration in the current revision’s CI evidence.
 registry kernel. Error findings block CI; warning findings must be fixed when in
 scope or documented as accepted debt.
 
-`release:verify` checks that every generated release artifact still matches the
-SHA-256 value and source revision context recorded in `dist/release.json`.
+`release:verify` checks the provenance hashes, regenerates the expected
+catalog hash tree and all six indexes in memory, and compares them with the
+root and distribution files. It reads a real npm tarball in a temporary
+directory and rejects missing, changed or extra stack payloads. Normal
+`npm pack` runs this gate through `prepack`. Build and sync first. If a new
+asset type fails packaging, extend the root `files` allowlist and test the
+archive. Keep package checks ahead of dependency preparation on clean builds.
 
 For local CLI smoke tests, isolate all installed state:
 

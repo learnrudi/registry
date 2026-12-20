@@ -34,14 +34,15 @@ function nodeRecord(id: string, dependencies: string[] = []) {
       },
     ],
     risk: "medium",
-    blockingReason: null,
+    blockingReason: null as string | null,
     status: "ready",
     executionSurface: "subagent",
     resourceLocks: [`files:${id}`],
     target: {
+      host: undefined as { selector?: string; requiredCapabilities: string[] } | undefined,
       project: { projectId: "demo-target" },
       workspaceMode: "isolated_worktree",
-      startingState: { policy: "current_revision" },
+      startingState: { policy: "current_revision" } as { policy: string; ref?: string },
       modelSelection: {
         provider: "openai",
         model: "gpt-5.6-sol",
@@ -53,11 +54,14 @@ function nodeRecord(id: string, dependencies: string[] = []) {
       },
     },
     review: null,
-    reconciliations: [],
+    reconciliations: [] as Array<Record<string, unknown>>,
   };
 }
 
-function planRecord(nodes: ReturnType<typeof nodeRecord>[]) {
+type FixtureNode = ReturnType<typeof nodeRecord>;
+
+// Invalid-input cases deliberately supply incomplete targets.
+function planRecord<T extends Omit<FixtureNode, "target"> & { target: Partial<FixtureNode["target"]> }>(nodes: T[]) {
   return {
     schemaVersion: 1,
     projectId: "demo-project",
@@ -77,7 +81,7 @@ function planRecord(nodes: ReturnType<typeof nodeRecord>[]) {
       additionalReviewRule: "unresolved_blocker_or_explicit_authorization",
     },
     nodes,
-    handoffs: [],
+    handoffs: [] as Array<Record<string, unknown>>,
   };
 }
 
@@ -130,12 +134,12 @@ function runRecord(attempts: unknown[] = [], maxConcurrency = 3) {
     projects: [
       {
         projectBindingId: "project-local",
-        hostBindingId: "host-local",
+        hostBindingId: "host-local" as string | null,
         locator: { projectId: "demo-target" },
         nativeSavedProjectId: null,
         repositoryIdentity: null,
         resolvedRoot: "/tmp/demo-target",
-        startingState: { policy: "current_revision" },
+        startingState: { policy: "current_revision" } as { policy: string; ref?: string },
         observedRevision: "abc123",
         defaultBranch: "main",
         discoveredAt: "2026-08-11T12:00:00.000Z",
@@ -144,7 +148,7 @@ function runRecord(attempts: unknown[] = [], maxConcurrency = 3) {
     hosts: [
       {
         hostBindingId: "host-local",
-        selector: null,
+        selector: null as string | null,
         nativeHostId: "local",
         capabilities: ["desktop_tasks", "git_worktrees", "subagents"],
         modelProfiles: [
@@ -161,7 +165,12 @@ function runRecord(attempts: unknown[] = [], maxConcurrency = 3) {
     ],
     attempts,
     usageReports: [],
-    lineage: [],
+    lineage: [] as Array<{
+      lineageId: string;
+      handoffId: string;
+      source: { nodeId: string; attemptId: string; resultId: string; acceptedPlanRevision: number; uri: string; digest: string; mediaType: string };
+      destination: { nodeId: string; attemptId: string | null; projectBindingId: string };
+    }>,
   };
 }
 

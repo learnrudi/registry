@@ -2,16 +2,16 @@
   "id": "runtime:node",
   "kind": "runtime",
   "name": "Node.js",
-  "version": "24.21.0",
+  "version": "24.24.0",
   "delivery": "remote",
   "install": {
     "source": "download",
     "platforms": {
       "darwin-arm64": {
-        "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-darwin-arm64.tar.gz",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz",
         "checksum": {
           "algo": "sha256",
-          "value": "bed7eea5325e1108f32ce5228ddd6a5f0f08a499ee42aa7442aea583702f6057"
+          "value": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14"
         },
         "extract": {
           "type": "tar.gz",
@@ -19,10 +19,10 @@
         }
       },
       "darwin-x64": {
-        "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-darwin-x64.tar.gz",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz",
         "checksum": {
           "algo": "sha256",
-          "value": "1462cb3b3046b815cf8ea436d3da450ec1a9f11dac7e5a46b0ada5305d7e8097"
+          "value": "584e8ea7a28ae61bd74d550c23883026b6febf7c0def35588a0ff62128875272"
         },
         "extract": {
           "type": "tar.gz",
@@ -30,10 +30,10 @@
         }
       },
       "linux-x64": {
-        "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.gz",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz",
         "checksum": {
           "algo": "sha256",
-          "value": "6e1db87ef58b8819e5d5402eff1536491b18edd8eb7bee5ef7897876e88dc5ff"
+          "value": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937"
         },
         "extract": {
           "type": "tar.gz",
@@ -41,10 +41,10 @@
         }
       },
       "linux-arm64": {
-        "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-arm64.tar.gz",
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.gz",
         "checksum": {
           "algo": "sha256",
-          "value": "724282c3b43aec998aa9527380465b45d229e021b58035f5f4f63095eabfe5d5"
+          "value": "b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8"
         },
         "extract": {
           "type": "tar.gz",

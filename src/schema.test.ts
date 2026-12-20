@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
-import Ajv, { type ValidateFunction } from "ajv";
+import { Ajv, type ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
 
 // =============================================================================
@@ -24,7 +24,7 @@ beforeAll(async () => {
   const schema = JSON.parse(await fs.readFile(schemaPath, "utf8"));
 
   const ajv = new Ajv({ allErrors: true, strict: false });
-  addFormats(ajv);
+  addFormats.default(ajv);
   validate = ajv.compile(schema);
 });
 
@@ -170,6 +170,7 @@ describe("schema validation - valid manifests", () => {
         platforms: {
           "darwin-arm64": {
             url: "https://example.com/test.zip",
+            extract: { type: "zip" },
             checksum: {
               algo: "sha256",
               value: "a".repeat(64),
@@ -641,6 +642,7 @@ describe("schema validation - edge cases", () => {
         platforms: {
           "darwin-arm64": {
             url: "https://example.com/test.zip",
+            extract: { type: "zip" },
             checksum: { algo: "sha256", value: "a".repeat(64) },
           },
         },
@@ -664,6 +666,7 @@ describe("schema validation - edge cases", () => {
         platforms: {
           "darwin-arm64": {
             url: "https://example.com/test.zip",
+            extract: { type: "zip" },
             checksum: { algo: "sha256", value: "a".repeat(64) },
           },
         },
