@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audio Tools Operator"
+  short_description: "Transcribe audio and search or analyze transcripts"
+  default_prompt: "Use $audio-tools to transcribe this recording and flag gaps in coverage."

@@ -250,7 +250,7 @@ describe("RUDI Design Rulebook", () => {
     ]);
     const report = JSON.parse(stdout);
 
-    expect(report.summary.filesScanned).toBe(4);
+    expect(report.summary.filesScanned).toBe(6);
     expect(report.summary.strong).toBe(0);
   });
 

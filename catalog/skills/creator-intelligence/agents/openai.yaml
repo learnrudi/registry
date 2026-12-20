@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creator Intelligence Operator"
+  short_description: "Research creators and compare video styles"
+  default_prompt: "Use $creator-intelligence to compare the supplied creator references and show recurring visual choices."

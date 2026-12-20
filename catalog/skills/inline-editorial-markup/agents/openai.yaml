@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inline Editorial Markup"
+  short_description: "Show proposed edits as redlines with notes"
+  default_prompt: "Use $inline-editorial-markup to show proposed edits to this draft as redlines with brief notes."

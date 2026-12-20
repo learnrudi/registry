@@ -1,14 +1,14 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-19T21:20:59.000Z",
+  "generatedAt": "2026-12-20T01:39:08.000Z",
   "stats": {
-    "total": 194,
+    "total": 173,
     "byKind": {
       "agent": 4,
       "binary": 29,
       "runtime": 6,
-      "skill": 101,
+      "skill": 80,
       "stack": 54
     }
   },
@@ -1720,7 +1720,7 @@
       "id": "skill:1password",
       "kind": "skill",
       "name": "1Password Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1732,7 +1732,7 @@
         ]
       },
       "meta": {
-        "description": "Check 1Password CLI access and find vault or item metadata for an authorized RUDI integration.",
+        "description": "Check 1Password CLI access or locate vault and item metadata for an authorized integration. Keep secret values private.",
         "category": "data",
         "tags": [
           "rudi",
@@ -1747,7 +1747,7 @@
       "id": "skill:agent-hosts",
       "kind": "skill",
       "name": "Agent Hosts Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1759,7 +1759,7 @@
         ]
       },
       "meta": {
-        "description": "Governed synchronous MCP gateway for a fixed local DeepSeek, Claude Code, and Codex Agent Host fleet.",
+        "description": "Check availability or run one explicitly delegated task through the local Agent Host gateway. Use orchestration for coordinated workers.",
         "category": "agents",
         "tags": [
           "rudi",
@@ -1773,7 +1773,7 @@
       "id": "skill:audio-tools",
       "kind": "skill",
       "name": "Audio Tools Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1785,7 +1785,7 @@
         ]
       },
       "meta": {
-        "description": "Transcribe, enrich, and query audio or video-linked speech. Accepts local files, direct media URLs, supported video-page URLs, or base64 input.",
+        "description": "Transcribe audio from files or links, analyze transcripts and search indexed speech. Use Whisper for a specifically local transcription.",
         "category": "media",
         "tags": [
           "rudi",
@@ -1799,7 +1799,7 @@
       "id": "skill:brand-assets",
       "kind": "skill",
       "name": "Brand Assets Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1827,7 +1827,7 @@
       "id": "skill:brave-search",
       "kind": "skill",
       "name": "Brave Search Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1839,7 +1839,7 @@
         ]
       },
       "meta": {
-        "description": "Operate Brave Search through RUDI's stack tools when a user asks for current web discovery supported by stack:brave-search. Read-only provider search with RUDI-mediated credentials and explicit storage-rights boundaries.",
+        "description": "Use Brave Search for current web results when the user selects Brave or the task requires its search API. Keep searches read-only.",
         "category": "web",
         "tags": [
           "rudi",
@@ -1856,16 +1856,17 @@
       "id": "skill:business",
       "kind": "skill",
       "name": "business",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/business"
       },
       "meta": {
-        "description": "Navigate an organization's business context, map its authoritative sources, or prepare a source-linked review across business areas. Use for organization setup, business briefs, or requests spanning several domains.",
+        "description": "Map an organization’s sources or find records across company, legal, operations, growth, product, education and research. Keep client and personal records separate.",
         "category": "agents",
         "tags": [
+          "operations",
           "organizational-context",
           "capability:retrieve",
           "capability:review",
@@ -1877,7 +1878,7 @@
       "id": "skill:business-communication-secretary",
       "kind": "skill",
       "name": "Business Communication Secretary",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1910,7 +1911,7 @@
       "id": "skill:cagis",
       "kind": "skill",
       "name": "CAGIS Public Data Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1922,7 +1923,7 @@
         ]
       },
       "meta": {
-        "description": "Read-only Cincinnati and Hamilton County parcel, complete provider-native zoning context, and property activity lookup through the configured public-data API.",
+        "description": "Look up Cincinnati and Hamilton County parcels, zoning layers and property activity in CAGIS. Use the county auditor for ownership and sales.",
         "category": "data",
         "tags": [
           "rudi",
@@ -1937,7 +1938,7 @@
       "id": "skill:client-engagement-intake",
       "kind": "skill",
       "name": "Client Engagement Intake",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1962,7 +1963,7 @@
       "id": "skill:cloudinary",
       "kind": "skill",
       "name": "Cloudinary Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -1974,7 +1975,7 @@
         ]
       },
       "meta": {
-        "description": "Upload local media to Cloudinary and return public HTTPS URLs for social publishing workflows.",
+        "description": "Upload selected media to Cloudinary when authorized and verify the resulting HTTPS URL. Posting to social channels needs separate permission.",
         "category": "media",
         "tags": [
           "rudi",
@@ -1989,14 +1990,14 @@
       "id": "skill:codex-tasks",
       "kind": "skill",
       "name": "Codex Tasks",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/codex-tasks"
       },
       "meta": {
-        "description": "Manage Codex Desktop tasks, saved projects, and sidebar sections through a closed command grammar with exact target resolution, explicit authority, and verified native-tool receipts. Use when the user explicitly invokes `$codex-tasks`; do not use it to infer task-management actions from ordinary conversation or to choose a review workflow for the user.",
+        "description": "Manage Codex chats, projects and sidebar sections on request. Review project archive candidates and archive only approved task IDs.",
         "category": "agents",
         "tags": [
           "capability:manage",
@@ -2004,39 +2005,18 @@
         ]
       }
     },
-    "skill:company": {
-      "id": "skill:company",
-      "kind": "skill",
-      "name": "company",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/company"
-      },
-      "meta": {
-        "description": "Navigate an organization's company context, governance routes, and reusable templates. Use for company-level briefs or routing finance, legal and corporate, and operations work.",
-        "category": "agents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
-        ]
-      }
-    },
     "skill:compute-task": {
       "id": "skill:compute-task",
       "kind": "skill",
-      "name": "compute-task",
-      "version": "1.0.2",
+      "name": "Compute Jobs and Schedules",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/compute-task"
       },
       "meta": {
-        "description": "Prepare an identity-selected Codex or Claude Compute job, review its model, effort, task, schedule and file permissions, then activate only the approved revision.",
+        "description": "Prepare a Compute job for a selected identity or inspect, pause or revise a schedule. Review the exact job before activation or a manual run.",
         "category": "agents",
         "tags": [
           "capability:schedule",
@@ -2050,16 +2030,17 @@
       "id": "skill:content-and-brand",
       "kind": "skill",
       "name": "content-and-brand",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/content-and-brand"
       },
       "meta": {
-        "description": "Navigate an organization's brand authority, story source, and content production workflow. Use for brand or editorial briefs and work on an existing content item.",
+        "description": "Review brand assets, content or prose against the selected organization’s sources. Preserve the author’s intent and voice.",
         "category": "documents",
         "tags": [
+          "capability:edit",
           "organizational-context",
           "capability:retrieve",
           "capability:review",
@@ -2071,7 +2052,7 @@
       "id": "skill:content-extractor",
       "kind": "skill",
       "name": "Content Extractor Operator",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2083,7 +2064,7 @@
         ]
       },
       "meta": {
-        "description": "Extract content from YouTube, Reddit, TikTok, web articles, GitHub, and link batches",
+        "description": "Extract articles, transcripts, posts or repository content from web, YouTube, Reddit, TikTok and GitHub links. Flag incomplete or blocked sources.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2097,7 +2078,7 @@
       "id": "skill:creator-intelligence",
       "kind": "skill",
       "name": "Creator Intelligence Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2109,7 +2090,7 @@
         ]
       },
       "meta": {
-        "description": "Creator audit and style-reference tooling for shortform research, contact sheets, keyframe sheets, and local audit inventory.",
+        "description": "Audit a creator’s short videos, collect style references or build contact sheets and keyframe comparisons. Use a video editor for production edits.",
         "category": "media",
         "tags": [
           "rudi",
@@ -2124,7 +2105,7 @@
       "id": "skill:data-analysis",
       "kind": "skill",
       "name": "Data Analysis Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2136,7 +2117,7 @@
         ]
       },
       "meta": {
-        "description": "Analyze data with Python, pandas, numpy, and matplotlib. Generate charts and insights.",
+        "description": "Use RUDI’s data tools to inspect and analyze selected CSV, Excel or JSON files. Routine calculations can be handled directly.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2150,14 +2131,14 @@
       "id": "skill:design-system-extractor",
       "kind": "skill",
       "name": "Design System Extractor",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/design-system-extractor"
       },
       "meta": {
-        "description": "Extract a website's visual system and marketing language into a validated design-system JSON file, rendered HTML and DOCX references, image-generation prompts, and a provenance-aware marketing-copy library. Use when a user supplies a website and wants reusable brand guidance or source material for social, campaign, presentation, or Canva assets.",
+        "description": "Extract typography, colors, components and marketing language from a website into reusable design references, prompts or a sourced copy library.",
         "category": "web",
         "tags": [
           "capability:extract"
@@ -2167,8 +2148,8 @@
     "skill:document-processor": {
       "id": "skill:document-processor",
       "kind": "skill",
-      "name": "Document Processor Operator",
-      "version": "1.0.1",
+      "name": "PDF and Slide Images",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2180,7 +2161,7 @@
         ]
       },
       "meta": {
-        "description": "Extract PDF slides as images, remove watermarks, and process presentations.",
+        "description": "Extract PDF pages or presentation slides as images, or process a selected watermark on request. Use Word and Excel extraction for document text.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -2193,8 +2174,8 @@
     "skill:document-qa": {
       "id": "skill:document-qa",
       "kind": "skill",
-      "name": "Document QA Operator",
-      "version": "1.0.1",
+      "name": "Document Layout QA",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2206,7 +2187,7 @@
         ]
       },
       "meta": {
-        "description": "Visual QA inspection for HTML documents using screenshots and Claude Vision.",
+        "description": "Inspect rendered documents or screenshots for clipping, overlap, bad page breaks and unreadable text. Use HTML export to create the final PDF or PNG.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -2219,8 +2200,8 @@
     "skill:dwellow-mcp": {
       "id": "skill:dwellow-mcp",
       "kind": "skill",
-      "name": "Dwellow MCP Operator",
-      "version": "1.1.1",
+      "name": "Dwellow Hosted Feasibility",
+      "version": "1.1.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2232,7 +2213,7 @@
         ]
       },
       "meta": {
-        "description": "Bridge to the hosted Dwellow real-estate development feasibility MCP server.",
+        "description": "Use hosted Dwellow to resolve a parcel, compare development concepts or check site feasibility.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2240,27 +2221,6 @@
           "dwellow-mcp",
           "capability:analyze",
           "domain:real-estate"
-        ]
-      }
-    },
-    "skill:education-and-programs": {
-      "id": "skill:education-and-programs",
-      "kind": "skill",
-      "name": "education-and-programs",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/education-and-programs"
-      },
-      "meta": {
-        "description": "Find, review, or draft an organization's reusable curriculum, programs, and facilitator source. Use for teaching-material discovery or work on a selected course or program.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
         ]
       }
     },
@@ -2289,7 +2249,7 @@
       "id": "skill:github",
       "kind": "skill",
       "name": "GitHub Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2301,7 +2261,7 @@
         ]
       },
       "meta": {
-        "description": "Manage GitHub repositories, branches, contents, collaborators, issues, pull requests, releases, Actions, artifacts, and direct REST API calls",
+        "description": "Inspect or manage GitHub repositories, branches, pull requests, issues, Actions and releases. Keep review requests read-only.",
         "category": "code",
         "tags": [
           "rudi",
@@ -2316,7 +2276,7 @@
       "id": "skill:google-ai",
       "kind": "skill",
       "name": "Google AI Suite Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2328,7 +2288,7 @@
         ]
       },
       "meta": {
-        "description": "Provider-specific operator for explicit Google AI requests or an already-selected provider route within media generation.",
+        "description": "Use Google AI for a selected Google image or video model. For a request without a provider, choose the relevant media workflow first.",
         "category": "media",
         "tags": [
           "rudi",
@@ -2343,7 +2303,7 @@
       "id": "skill:google-workspace",
       "kind": "skill",
       "name": "Google Workspace Tools Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2355,7 +2315,7 @@
         ]
       },
       "meta": {
-        "description": "Workflow-focused tools for Gmail, Google Sheets, Docs, Slides, Drive, Calendar, and Tasks",
+        "description": "Use Google Workspace tools across Gmail, Drive, Calendar, Tasks, Docs, Sheets and Slides. Honor the selected account and preview proposed Gmail filters.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -2366,81 +2326,11 @@
         ]
       }
     },
-    "skill:grill-with-docs": {
-      "id": "skill:grill-with-docs",
-      "kind": "skill",
-      "name": "Grill With Docs",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/grill-with-docs"
-      },
-      "meta": {
-        "description": "Stress-test a plan against the existing domain model, sharpen terminology, and update CONTEXT.md or ADRs as decisions crystallize",
-        "category": "code",
-        "tags": [
-          "architecture",
-          "domain-modeling",
-          "glossary",
-          "adr",
-          "documentation",
-          "grill-me",
-          "capability:review"
-        ]
-      }
-    },
-    "skill:grill-with-docs-loop": {
-      "id": "skill:grill-with-docs-loop",
-      "kind": "skill",
-      "name": "Grill With Docs Loop",
-      "version": "2.2.2",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/grill-with-docs-loop"
-      },
-      "meta": {
-        "description": "Resolve repo domain questions with isolated agents, update CONTEXT.md and ADRs, and preserve reviewable audit trails",
-        "category": "code",
-        "tags": [
-          "architecture",
-          "domain-modeling",
-          "glossary",
-          "adr",
-          "documentation",
-          "multi-agent",
-          "repo-analysis",
-          "capability:review"
-        ]
-      }
-    },
-    "skill:growth-and-revenue": {
-      "id": "skill:growth-and-revenue",
-      "kind": "skill",
-      "name": "growth-and-revenue",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/growth-and-revenue"
-      },
-      "meta": {
-        "description": "Find, brief, or draft an organization's offers, sales, partnership, and commercial strategy source. Use for growth context or documented opportunity follow-through; financial verification uses Finance.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
-        ]
-      }
-    },
     "skill:hamilton-county-auditor": {
       "id": "skill:hamilton-county-auditor",
       "kind": "skill",
       "name": "Hamilton County Auditor Public Data Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2452,7 +2342,7 @@
         ]
       },
       "meta": {
-        "description": "Read-only authoritative parcel ownership, assessed value, characteristics, and sales facts through the configured public-data API.",
+        "description": "Look up Hamilton County parcel ownership, assessed values, property details and recorded sales. Use CAGIS for zoning and activity.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2467,45 +2357,18 @@
       "id": "skill:handoff",
       "kind": "skill",
       "name": "Handoff",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/handoff"
       },
       "meta": {
-        "description": "Create a focused handoff brief so another agent or a fresh session can continue from verified context. Use when the user asks to hand off work, change agents, or restart with a concise record of the current task.",
+        "description": "Prepare a continuation note or a human recovery runbook on request. Deliver it elsewhere only with explicit authorization.",
         "category": "agents",
         "tags": [
+          "capability:document",
           "capability:handoff"
-        ]
-      }
-    },
-    "skill:horizontal-engineering-review": {
-      "id": "skill:horizontal-engineering-review",
-      "kind": "skill",
-      "name": "Horizontal Engineering Review",
-      "version": "1.1.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/horizontal-engineering-review"
-      },
-      "requires": {
-        "stacks": [
-          "stack:swe-engineering"
-        ]
-      },
-      "meta": {
-        "description": "Assess repository-wide architectural coherence across multiple changes, assign evidence-backed dispositions to semantic duplication and shared-contract drift, and plan or execute authorized consolidation. Use for horizontal architecture reviews, repeated mechanisms, consolidation obligations, or cross-module drift; do not use for ordinary single-change code review or Git worktree cleanup.",
-        "category": "code",
-        "tags": [
-          "architecture",
-          "consolidation",
-          "codebase-stewardship",
-          "technical-debt",
-          "engineering",
-          "capability:review"
         ]
       }
     },
@@ -2513,7 +2376,7 @@
       "id": "skill:image-generator",
       "kind": "skill",
       "name": "Image Generator Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2525,7 +2388,7 @@
         ]
       },
       "meta": {
-        "description": "Agent-safe API and bounded Midjourney browser image generation for content creation workflows.",
+        "description": "Generate images from a brief or references when the user leaves the provider open. Honor the host’s required image tool and any explicit provider choice.",
         "category": "media",
         "tags": [
           "rudi",
@@ -2539,7 +2402,7 @@
       "id": "skill:inline-editorial-markup",
       "kind": "skill",
       "name": "Inline Editorial Markup",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2551,7 +2414,7 @@
         ]
       },
       "meta": {
-        "description": "Create static or interactive editorial markup documents with visible deletions, insertions, notes, accept/reject review controls, and clean-copy export. Use when a user asks for track-changes-style editing in HTML, Word-like review markup, inline redline proposals, transcript cleanup review, or an interactive editor for accepting changes.",
+        "description": "Show edits to a draft or transcript as visible insertions, deletions and comments. Use for track-changes review, interactive decisions or clean-copy export.",
         "category": "documents",
         "tags": [
           "writing",
@@ -2565,32 +2428,11 @@
         ]
       }
     },
-    "skill:legal-and-corporate": {
-      "id": "skill:legal-and-corporate",
-      "kind": "skill",
-      "name": "legal-and-corporate",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/legal-and-corporate"
-      },
-      "meta": {
-        "description": "Find, brief, or draft an organization's agreement, corporate, and policy source using its adopted forms and approval rules. Use for legal-workspace context and documented obligations.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
-        ]
-      }
-    },
     "skill:macos-automation": {
       "id": "skill:macos-automation",
       "kind": "skill",
       "name": "macOS Automation Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2602,7 +2444,7 @@
         ]
       },
       "meta": {
-        "description": "Guarded macOS automation tools for apps, Finder, Reminders, Shortcuts, notifications, and System Events permission checks.",
+        "description": "Use macOS automation to inspect apps, operate Finder, manage reminders or run selected shortcuts. Verify the Mac and relevant permissions first.",
         "category": "agents",
         "tags": [
           "rudi",
@@ -2617,7 +2459,7 @@
       "id": "skill:managed-ai",
       "kind": "skill",
       "name": "RUDI Managed AI Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2640,42 +2482,18 @@
         ]
       }
     },
-    "skill:map-change-impact": {
-      "id": "skill:map-change-impact",
-      "kind": "skill",
-      "name": "Map Change Impact",
-      "version": "1.1.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/map-change-impact"
-      },
-      "meta": {
-        "description": "Map the exact repository paths a proposed feature, fix, refactor, migration, or remediation will affect and print the ordered actions, risks, dependencies, and verification needed before implementation. Use when a user asks what file paths will be impacted, what needs to change, what has already been implemented, what remains to do, what the blast radius is, or wants an implementation-ready change map without starting the edits.",
-        "category": "code",
-        "tags": [
-          "rudi",
-          "impact-analysis",
-          "scope",
-          "repository",
-          "planning",
-          "verification",
-          "capability:review"
-        ]
-      }
-    },
     "skill:map-my-work": {
       "id": "skill:map-my-work",
       "kind": "skill",
       "name": "map-my-work",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/map-my-work"
       },
       "meta": {
-        "description": "Interview someone one focused question at a time to turn recurring work into a confirmed task and microstep map, matching Mermaid workflow, and one small reversible AI-assisted test. Use when a person wants to explain, document, hand off, or find responsible AI support for how work actually gets done; do not use it to execute the mapped workflow.",
+        "description": "Interview someone one question at a time and map their recurring work in a table and Mermaid diagram. Propose a reversible test without executing the workflow.",
         "category": "documents",
         "tags": [
           "workflow-mapping",
@@ -2689,8 +2507,8 @@
     "skill:microsoft-365": {
       "id": "skill:microsoft-365",
       "kind": "skill",
-      "name": "Microsoft 365",
-      "version": "0.3.0",
+      "name": "Outlook via Microsoft Graph",
+      "version": "0.3.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2702,7 +2520,7 @@
         ]
       },
       "meta": {
-        "description": "Read Outlook mail, extract XLSX/PDF attachments and send approved direct replies with files through Microsoft Graph on explicitly enabled accounts.",
+        "description": "Use Microsoft Graph for enabled Outlook accounts, attachment extraction and approved direct replies. Select the mailbox first. New messages and reply-all are unsupported.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -2718,8 +2536,8 @@
     "skill:ms-office": {
       "id": "skill:ms-office",
       "kind": "skill",
-      "name": "MS Office Operator",
-      "version": "1.0.1",
+      "name": "Word and Excel Extraction",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2731,7 +2549,7 @@
         ]
       },
       "meta": {
-        "description": "Read and extract content from Microsoft Word (.docx) and Excel (.xlsx) documents",
+        "description": "Read Word DOCX documents and Excel XLSX workbooks to extract text, sheets and tables. Report any missing or unsupported content.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -2746,7 +2564,7 @@
       "id": "skill:municode",
       "kind": "skill",
       "name": "Municode Public Codes Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2758,7 +2576,7 @@
         ]
       },
       "meta": {
-        "description": "Read-only, fixed-job reviewed baseline zoning-code evidence bundles for Cincinnati from release-configured mappings and complete CAGIS zoning context.",
+        "description": "Find Cincinnati zoning code evidence for a parcel using the reviewed Municode mappings and complete CAGIS zoning context. Flag gaps in coverage.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2773,7 +2591,7 @@
       "id": "skill:neon",
       "kind": "skill",
       "name": "Neon Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2785,7 +2603,7 @@
         ]
       },
       "meta": {
-        "description": "Guarded Neon platform operations for projects, branches, connection URI retrieval, and MCP config generation.",
+        "description": "Inspect or manage Neon projects and branches and prepare authorized connection settings. Keep credentials private. Use Postgres for SQL queries.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2800,7 +2618,7 @@
       "id": "skill:newsletter-extractor",
       "kind": "skill",
       "name": "Newsletter Extractor Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2812,7 +2630,7 @@
         ]
       },
       "meta": {
-        "description": "Extract newsletter email bodies, normalize newsletter links, and read RSS/Atom feeds",
+        "description": "Read newsletter content, normalize article links or extract entries from RSS and Atom feeds. Use the edition writer for RUDI Daily copy.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -2827,7 +2645,7 @@
       "id": "skill:notion-workspace",
       "kind": "skill",
       "name": "Notion Workspace Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2839,7 +2657,7 @@
         ]
       },
       "meta": {
-        "description": "Search, create, and manage Notion pages and databases",
+        "description": "Search or update selected Notion pages and databases. Verify the workspace, page or data source before a requested change.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -2854,7 +2672,7 @@
       "id": "skill:openai",
       "kind": "skill",
       "name": "OpenAI Suite Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2866,7 +2684,7 @@
         ]
       },
       "meta": {
-        "description": "Provider-specific operator for explicit OpenAI requests or an already-selected provider route within media generation.",
+        "description": "Use the selected OpenAI media tools for images, video, transcription or speech. Direct Codex and API documentation questions to OpenAI Docs.",
         "category": "media",
         "tags": [
           "rudi",
@@ -2881,7 +2699,7 @@
       "id": "skill:opencounter",
       "kind": "skill",
       "name": "OpenCounter Cincinnati Guidance Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2893,7 +2711,7 @@
         ]
       },
       "meta": {
-        "description": "Guarded, headless browser guidance for Cincinnati zoning, business permits and fees, special events, and residential permitting.",
+        "description": "Use OpenCounter for Cincinnati zoning, business permit, fee, event or residential guidance. Distinguish guidance from an approved permit.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2904,32 +2722,11 @@
         ]
       }
     },
-    "skill:operations": {
-      "id": "skill:operations",
-      "kind": "skill",
-      "name": "operations",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/operations"
-      },
-      "meta": {
-        "description": "Find, review, or draft an organization's internal procedures, process ownership, and operational follow-through. Use for documented company operations rather than direct runtime administration.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
-        ]
-      }
-    },
     "skill:otter-mcp": {
       "id": "skill:otter-mcp",
       "kind": "skill",
-      "name": "Otter MCP Operator",
-      "version": "1.0.1",
+      "name": "Otter Meeting Transcripts",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2941,7 +2738,7 @@
         ]
       },
       "meta": {
-        "description": "Search and fetch Otter meeting transcripts through Otter's hosted OAuth MCP server.",
+        "description": "Find an Otter meeting by date, title or participants and retrieve its transcript with timestamps. Verify the account and exact meeting first.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -2956,7 +2753,7 @@
       "id": "skill:plaid",
       "kind": "skill",
       "name": "Plaid Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -2968,7 +2765,7 @@
         ]
       },
       "meta": {
-        "description": "Connect bank accounts through Plaid, list accounts and balances, and sync transactions.",
+        "description": "Use Plaid for authorized bank connections, account balances or transaction sync. Keep tokens private and use stored finance records for historical reviews.",
         "category": "data",
         "tags": [
           "rudi",
@@ -2984,14 +2781,14 @@
       "id": "skill:plan-and-route",
       "kind": "skill",
       "name": "Plan and Route",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/plan-and-route"
       },
       "meta": {
-        "description": "Plan a goal across focused chats in the proper Codex project, recommend all chat assignments, models, and efforts together for one approval, then create and coordinate them from the original chat. Also supports inline work and temporary subagents. Use for goal-to-execution planning, model routing, or requested project-chat coordination; use Compute only when its execution capabilities are needed.",
+        "description": "Plan explicitly requested chat assignments, model choices and effort. Wait for approval before creating or coordinating chats.",
         "category": "agents",
         "tags": [
           "capability:coordinate"
@@ -3002,7 +2799,7 @@
       "id": "skill:postgres",
       "kind": "skill",
       "name": "PostgreSQL Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3014,7 +2811,7 @@
         ]
       },
       "meta": {
-        "description": "Query and manage PostgreSQL databases. Works with Neon, Railway, Supabase, and any PostgreSQL connection.",
+        "description": "Inspect schemas and query or manage the selected PostgreSQL database. Verify the server, database and environment before executing a change.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3028,38 +2825,17 @@
       "id": "skill:presentation-design",
       "kind": "skill",
       "name": "Presentation Design",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/presentation-design"
       },
       "meta": {
-        "description": "Plan, create, or refine editorial business presentations with varied layouts, source-grounded content, and a supplied brand profile. Use when a user wants stronger PowerPoint composition, a reusable presentation standard, or a less boxy generated deck.",
+        "description": "Plan or refine a business presentation using supplied sources and brand guidance. Vary layouts to match the editorial purpose of each slide.",
         "category": "documents",
         "tags": [
           "capability:design"
-        ]
-      }
-    },
-    "skill:product-and-technology": {
-      "id": "skill:product-and-technology",
-      "kind": "skill",
-      "name": "product-and-technology",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/product-and-technology"
-      },
-      "meta": {
-        "description": "Find and review an organization's product plans, specifications, and implementation ownership. Use for product context or routing a feature to its authoritative technical repository.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
         ]
       }
     },
@@ -3067,14 +2843,14 @@
       "id": "skill:publish-task-changes",
       "kind": "skill",
       "name": "Publish Task Changes",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/publish-task-changes"
       },
       "meta": {
-        "description": "Safely stage and commit only the current task's verified changes, with push and draft pull-request steps only when each endpoint is explicitly requested. Use when the user asks to commit, push, open a PR, or publish the current task from a cleanly attributable diff; do not use merely because implementation finished or when task-owned paths cannot be separated from unrelated work.",
+        "description": "Publish only a verified task-owned diff to the explicitly requested Git endpoint.",
         "category": "code",
         "tags": [
           "capability:publish"
@@ -3085,7 +2861,7 @@
       "id": "skill:reddit-saved-link-enrichment",
       "kind": "skill",
       "name": "Saved Link Enrichment",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3115,14 +2891,14 @@
       "id": "skill:repo-red-team-review",
       "kind": "skill",
       "name": "RUDI Repo Red-Team Review",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/repo-red-team-review"
       },
       "meta": {
-        "description": "Run RUDI evidence-backed LLM-led red-team reviews of software repositories. Use when the user asks to red-team a repo, perform an adversarial security review, map attack surfaces, threat-model implementation risks, review auth/tenant isolation/webhooks/billing/LLM tools/MCP surfaces, or run a goal-driven security pass with checklist documentation and optional subagents.",
+        "description": "Review repository safeguards, trust boundaries and defensive test coverage on an explicit security review request.",
         "category": "code",
         "tags": [
           "rudi",
@@ -3137,39 +2913,18 @@
         ]
       }
     },
-    "skill:research-and-intelligence": {
-      "id": "skill:research-and-intelligence",
-      "kind": "skill",
-      "name": "research-and-intelligence",
-      "version": "1.0.0",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/research-and-intelligence"
-      },
-      "meta": {
-        "description": "Find, brief, or extend an organization's reusable market, platform, audience, and tooling research. Use for saved research or explicitly requested source refreshes with citations and dates.",
-        "category": "documents",
-        "tags": [
-          "organizational-context",
-          "capability:retrieve",
-          "capability:review",
-          "domain:organizational-context"
-        ]
-      }
-    },
     "skill:rudi-ai-policy-assessor": {
       "id": "skill:rudi-ai-policy-assessor",
       "kind": "skill",
       "name": "RUDI AI Policy Assessor",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-ai-policy-assessor"
       },
       "meta": {
-        "description": "Assess, score, and upgrade organizational AI acceptable-use policies using RUDI's completeness rubric. Use when reviewing a client AI policy, creating a gap report, comparing a draft against RUDI standards, advising on Claude/ChatGPT/Copilot connectors and data permissions, or turning current AI practices into a policy/training rollout.",
+        "description": "Assess an organization’s AI acceptable-use policy against the RUDI rubric. Identify gaps in data permissions, connector access and training.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -3188,14 +2943,14 @@
       "id": "skill:rudi-chief-of-staff",
       "kind": "skill",
       "name": "RUDI Chief of Staff",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-chief-of-staff"
       },
       "meta": {
-        "description": "Coordinate complex single- or multi-project objectives from the initiating agent through an acceptance-led task graph, exact provider/model routing, durable run lifecycle, resource and review limits, explicit handoffs, bounded workers, and evidence-backed integration with human oversight. Use when the user asks to delegate dependent work, run a crew, act as a chief of staff or first mate, coordinate multiple agents or desktop tasks, or keep a long-running project moving predictably across worktrees, projects, or hosts.",
+        "description": "Coordinate explicitly delegated work across agents, revisions and worktrees. Use a durable plan for resumable projects. Ordinary planning stays with the current agent.",
         "category": "agents",
         "tags": [
           "capability:coordinate"
@@ -3206,16 +2961,17 @@
       "id": "skill:rudi-code-review",
       "kind": "skill",
       "name": "RUDI Code Review",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-code-review"
       },
       "meta": {
-        "description": "Review a snippet, file or diff in quick mode, or assess a completed change against Standards, Spec and Proof for formal acceptance. Read-only by default; use for code review, not initial implementation, unknown-cause debugging or repository-wide consolidation.",
+        "description": "Review a diff or shared architecture read-only. Use a focused review by default and formal checks for acceptance, release, high risk or required gates.",
         "category": "code",
         "tags": [
+          "architecture",
           "capability:review"
         ]
       }
@@ -3224,14 +2980,14 @@
       "id": "skill:rudi-context-gardener",
       "kind": "skill",
       "name": "RUDI Context Gardener",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-context-gardener"
       },
       "meta": {
-        "description": "Audit and right-size durable agent instructions across AGENTS.md, CLAUDE.md, and other repository guidance. Use when instructions feel bloated, duplicated, contradictory, stale, host-specific, or poorly divided between global guidance, repository guidance, nested guidance, skills, configuration, and executable stacks.",
+        "description": "Audit AGENTS.md, CLAUDE.md and related guidance for conflicting, duplicated or stale instructions. Recommend where each rule belongs.",
         "category": "agents",
         "tags": [
           "rudi",
@@ -3246,8 +3002,8 @@
     "skill:rudi-crm": {
       "id": "skill:rudi-crm",
       "kind": "skill",
-      "name": "RUDI CRM Operator",
-      "version": "1.0.1",
+      "name": "CRM Engagement History",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3259,7 +3015,7 @@
         ]
       },
       "meta": {
-        "description": "Controlled MCP interface for RUDI CRM engagement memory, discovery, triage, validators, and correspondence context.",
+        "description": "Look up historical engagements, contacts and correspondence in the selected RUDI CRM database. Keep discovery read-only.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3270,38 +3026,21 @@
         ]
       }
     },
-    "skill:rudi-decision-canvas": {
-      "id": "skill:rudi-decision-canvas",
-      "kind": "skill",
-      "name": "RUDI Decision Canvas",
-      "version": "1.1.2",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-decision-canvas"
-      },
-      "meta": {
-        "description": "Turn an ambiguous product, architecture, workflow, or design question into a self-contained visual options artifact, collect structured feedback, and convert approved choices into a written task contract. Use when prose alone makes alternatives hard to compare or when stakeholders need to annotate and decide before implementation.",
-        "category": "documents",
-        "tags": [
-          "capability:design"
-        ]
-      }
-    },
     "skill:rudi-decision-frontier": {
       "id": "skill:rudi-decision-frontier",
       "kind": "skill",
-      "name": "RUDI Decision Frontier",
-      "version": "1.0.2",
+      "name": "Plan Feature",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-decision-frontier"
       },
       "meta": {
-        "description": "Resolve the exact product, architecture, workflow, or delivery decisions that separate an ambiguous initiative from execution-ready work, then promote an approved decision snapshot into proposed Chief-of-Staff plan nodes. Use when important choices, stakeholder knowledge, feasibility evidence, or scope boundaries are still unresolved; do not use for a small task whose contract is already stable or to dispatch implementation.",
+        "description": "Plan a feature with the user before coding. Inspect the repository, resolve consequential choices and stop at the proposed plan.",
         "category": "agents",
         "tags": [
+          "capability:plan",
           "capability:coordinate"
         ]
       }
@@ -3310,14 +3049,14 @@
       "id": "skill:rudi-design-rulebook",
       "kind": "skill",
       "name": "RUDI Design Rulebook",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-design-rulebook"
       },
       "meta": {
-        "description": "Audit or build an interface, slide deck, or web page against a two-part rulebook. Part one is twenty visual and copy tells that mark a design as machine-generated, such as gradient hero text, Lucide icon sprinkles, glass cards, em dashes, and the Space Grotesk plus Instrument Serif pairing. Part two is twenty-one reconciled UX principles (Hick, Fitts, Jakob, Miller, Doherty, Von Restorff, peak-end, Zeigarnik, Tesler, Postel, and more) turned into checkable rules. Use when a user asks whether something looks AI-generated or vibe-coded, wants a design, deck, landing page, or app screen reviewed for generic patterns, asks which UX principles to apply, or wants a new build to avoid default AI aesthetics.",
+        "description": "Design or audit interfaces, pages and reports on request, including Apple interaction design and motion.",
         "category": "web",
         "tags": [
           "design",
@@ -3336,47 +3075,11 @@
         "icon": "📐"
       }
     },
-    "skill:rudi-diagnose": {
-      "id": "skill:rudi-diagnose",
-      "kind": "skill",
-      "name": "RUDI Diagnose",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-diagnose"
-      },
-      "meta": {
-        "description": "Investigate a reproducible defect, failed check, degraded workflow, or unexplained system behavior by locating the first incorrect state through falsifiable hypotheses and tight feedback loops. Use when the cause is unknown and evidence must precede a fix; do not use for implementing a known change, broad architecture review, or speculative cleanup.",
-        "category": "code",
-        "tags": [
-          "capability:diagnose"
-        ]
-      }
-    },
-    "skill:rudi-human-runbook": {
-      "id": "skill:rudi-human-runbook",
-      "kind": "skill",
-      "name": "RUDI Human Runbook",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-human-runbook"
-      },
-      "meta": {
-        "description": "Produce a safe, copyable, checkpointed runbook for setup or recovery work that a person must perform because it depends on interactive consent, physical access, account ownership, hardware, or an unavailable automation boundary. Use for human-only OAuth, vendor-console, device, release, or recovery steps; do not use to disguise an automatable agent workflow or embed secret values.",
-        "category": "documents",
-        "tags": [
-          "capability:write"
-        ]
-      }
-    },
     "skill:rudi-processor": {
       "id": "skill:rudi-processor",
       "kind": "skill",
-      "name": "RUDI Processor Operator",
-      "version": "1.0.1",
+      "name": "File Search and Audit",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3388,7 +3091,7 @@
         ]
       },
       "meta": {
-        "description": "Local file metadata extraction, workspace audit, and indexed content search.",
+        "description": "Search the local file index, inspect metadata or audit a workspace. Ordinary code navigation can use the repository directly.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3401,8 +3104,8 @@
     "skill:rudi-projects": {
       "id": "skill:rudi-projects",
       "kind": "skill",
-      "name": "RUDI Projects",
-      "version": "0.4.0",
+      "name": "RUDI Projects Tools",
+      "version": "0.4.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3414,7 +3117,7 @@
         ]
       },
       "meta": {
-        "description": "Manage private project and campaign briefs, teams, dependencies, schedules, tasks and deliverables through the RUDI Projects stack. Use for reading or updating a selected project plan.",
+        "description": "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace.",
         "category": "data",
         "tags": [
           "planning",
@@ -3424,29 +3127,11 @@
         ]
       }
     },
-    "skill:rudi-prototype": {
-      "id": "skill:rudi-prototype",
-      "kind": "skill",
-      "name": "RUDI Prototype",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-prototype"
-      },
-      "meta": {
-        "description": "Build a deliberately disposable logic, interaction, or integration prototype to answer one named uncertainty before committing to production architecture. Use when feasibility, workflow shape, UX behavior, or a provider boundary cannot be decided cheaply from existing evidence; do not use for production-ready implementation, migrations, or general feature delivery.",
-        "category": "code",
-        "tags": [
-          "capability:prototype"
-        ]
-      }
-    },
     "skill:rudi-repo-steward": {
       "id": "skill:rudi-repo-steward",
       "kind": "skill",
-      "name": "RUDI Repo Steward",
-      "version": "0.3.2",
+      "name": "Repository Maintenance",
+      "version": "0.4.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3459,9 +3144,10 @@
         ]
       },
       "meta": {
-        "description": "Enroll a user-provided folder, discover all nested Git worktrees, and coordinate continuous improvement across that dynamic repository fleet using safe status scans, bounded leases, targeted commits, and an evidence-backed action ledger. Use when a user asks to steward every repo below a path, catch repositories up, review agent work, plan targeted commits, monitor divergence, or maintain repositories continuously without blindly mutating them.",
+        "description": "Handle requested repository enrollment, maintenance, monitoring or worktree closeout. Routine coding and status checks do not require enrollment.",
         "category": "code",
         "tags": [
+          "capability:closeout",
           "git",
           "github",
           "repositories",
@@ -3474,15 +3160,15 @@
     "skill:rudi-rundown-writer": {
       "id": "skill:rudi-rundown-writer",
       "kind": "skill",
-      "name": "RUDI Rundown Writer",
-      "version": "1.0.1",
+      "name": "RUDI Daily Writer",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/rudi-rundown-writer"
       },
       "meta": {
-        "description": "Write the editorial layer of a RUDI Rundown daily AI news page — the newsletter open, the query-phrased \"What People Are Asking\" Q&A, the dek, and card blurbs — grounded strictly in that day's story data. Use when writing, backfilling, or editing RUDI Rundown pages, a daily AI news roundup, or when reviewing rundown copy for voice, trust, or structure problems.",
+        "description": "Draft or review a dated daily briefing from verified discovery annotations. Cover the opening, Q&A, summary and story blurbs.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -3497,55 +3183,11 @@
         ]
       }
     },
-    "skill:rudi-stakeholder-questionnaire": {
-      "id": "skill:rudi-stakeholder-questionnaire",
-      "kind": "skill",
-      "name": "RUDI Stakeholder Questionnaire",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-stakeholder-questionnaire"
-      },
-      "meta": {
-        "description": "Create a concise, neutral questionnaire that obtains missing product, policy, workflow, domain, or acceptance knowledge from a named stakeholder and turns partial responses into explicit decision evidence. Use when another person holds information required to proceed; do not use to ask the stakeholder questions the agent can answer from available evidence or to fabricate answers.",
-        "category": "documents",
-        "tags": [
-          "capability:write"
-        ]
-      }
-    },
-    "skill:rudi-swe-issue-loop": {
-      "id": "skill:rudi-swe-issue-loop",
-      "kind": "skill",
-      "name": "RUDI SWE Issue Loop",
-      "version": "1.2.2",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-swe-issue-loop"
-      },
-      "meta": {
-        "description": "Create and execute an evidence-backed GitHub issue and PR ledger for engineering work across supported agent hosts using the SWE checklist skill, including task contracts, risk tiers, phase-gated tests, independent review, branches, commits, pull requests, CI verification, merges, and branch cleanup.",
-        "category": "code",
-        "tags": [
-          "rudi",
-          "github",
-          "swe",
-          "issues",
-          "pull-requests",
-          "ci",
-          "checklist",
-          "capability:coordinate"
-        ],
-        "icon": "🔁"
-      }
-    },
     "skill:rudi-video-editor": {
       "id": "skill:rudi-video-editor",
       "kind": "skill",
       "name": "RUDI Video Editor",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3557,7 +3199,7 @@
         ]
       },
       "meta": {
-        "description": "Use RUDI video editing stack tools to inspect, trim, remove silence, caption, render, and verify edited video from a user prompt. Use when the user asks to edit a clip, tighten a video, add captions, create rough cuts, apply overlays, produce thumbnails, resize media, or run video QA through RUDI.",
+        "description": "Edit existing footage with RUDI video tools. Trim clips, remove silence, add captions or overlays, create thumbnails and check the rendered output.",
         "category": "media",
         "tags": [
           "rudi",
@@ -3571,65 +3213,11 @@
         ]
       }
     },
-    "skill:rudi-worktree-closeout": {
-      "id": "skill:rudi-worktree-closeout",
-      "kind": "skill",
-      "name": "RUDI Worktree Closeout",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/rudi-worktree-closeout"
-      },
-      "requires": {
-        "stacks": [
-          "stack:repo-steward"
-        ]
-      },
-      "meta": {
-        "description": "Classify an agent-development worktree at a delivery boundary and persist a non-mutating closeout receipt through Repo Steward. Use when accepted, superseded, retained, or archive-candidate work needs explicit lineage, preservation, disposition, and cleanup-approval evidence without changing Git state.",
-        "category": "code",
-        "tags": [
-          "rudi",
-          "git",
-          "worktrees",
-          "closeout",
-          "receipts",
-          "lineage",
-          "preservation",
-          "capability:review"
-        ]
-      }
-    },
-    "skill:set-goal-and-execute": {
-      "id": "skill:set-goal-and-execute",
-      "kind": "skill",
-      "name": "Set Goal And Execute",
-      "version": "1.0.2",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/set-goal-and-execute"
-      },
-      "meta": {
-        "description": "Turn an explicitly approved brief into a durable active goal and execute it end to end through implementation and verification. Use when the user says \"set the goal and execute,\" invokes $set-goal-and-execute, or unmistakably requests this exact goal-driven execution mode; do not use for planning-only, review-only, or ordinary task requests.",
-        "category": "agents",
-        "tags": [
-          "rudi",
-          "goals",
-          "execution",
-          "verification",
-          "authority",
-          "workflow",
-          "capability:coordinate"
-        ]
-      }
-    },
     "skill:share-web-app": {
       "id": "skill:share-web-app",
       "kind": "skill",
       "name": "Share Web App",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3641,7 +3229,7 @@
         ]
       },
       "meta": {
-        "description": "Publish or privately preview a local vanilla, Vite, or React-Vite static app through RUDI Share when a user asks to share, publish, host, preview, or open an app on a tailnet-connected mobile device.",
+        "description": "Preview or publish a local static, Vite or React-Vite app with RUDI Share. Verify the audience and permission before sharing.",
         "category": "web",
         "tags": [
           "sharing",
@@ -3654,45 +3242,21 @@
         ]
       }
     },
-    "skill:shortform-publish-copy": {
-      "id": "skill:shortform-publish-copy",
-      "kind": "skill",
-      "name": "Shortform Publish Copy",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/shortform-publish-copy"
-      },
-      "meta": {
-        "description": "Create platform-ready short-form video publish copy with a viewer-facing title, SEO title, conversational description, CTA, hashtags, and platform notes",
-        "category": "communication",
-        "tags": [
-          "video",
-          "shortform",
-          "social-media",
-          "seo",
-          "captions",
-          "publishing",
-          "capability:write",
-          "domain:content-production"
-        ]
-      }
-    },
     "skill:shortform-social-publish-package": {
       "id": "skill:shortform-social-publish-package",
       "kind": "skill",
       "name": "Shortform Social Publish Package",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/shortform-social-publish-package"
       },
       "meta": {
-        "description": "Generate platform-ready social publishing packages for short-form story folders, including Instagram Reels captions, Facebook captions, YouTube Shorts metadata, TikTok manual captions, media URL placeholders, and publish checklists before using social-media-publisher.",
+        "description": "Draft a master caption or prepare platform-specific files for approved short video variants. Keep uploads, scheduling and posting separate.",
         "category": "communication",
         "tags": [
+          "capability:draft",
           "video",
           "shortform",
           "social-media",
@@ -3710,14 +3274,14 @@
       "id": "skill:shortform-your-words-script",
       "kind": "skill",
       "name": "Shortform Your-Words Script",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/shortform-your-words-script"
       },
       "meta": {
-        "description": "Create short-form video scripts and teleprompter files from raw thoughts, voice memo transcripts, inbox notes, rough drafts, article reactions, or recorded takes while preserving the original author's voice and words",
+        "description": "Turn raw thoughts, transcripts or recorded takes into short video scripts and teleprompter text. Preserve the speaker’s wording and point of view.",
         "category": "documents",
         "tags": [
           "video",
@@ -3735,8 +3299,8 @@
     "skill:site-planner": {
       "id": "skill:site-planner",
       "kind": "skill",
-      "name": "Site Planner Operator",
-      "version": "1.0.1",
+      "name": "Lot Site Planner",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3748,7 +3312,7 @@
         ]
       },
       "meta": {
-        "description": "Fixed-root MCP adapter for inspecting, generating, optimizing, previewing, forking, and applying changes to a pinned local Site Planner workspace.",
+        "description": "Use the pinned Site Planner workspace to inspect concepts, generate lot layouts and preview or apply authorized revisions. Verify the selected site first.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3763,14 +3327,14 @@
       "id": "skill:site-zoning-envelope-review",
       "kind": "skill",
       "name": "Site Zoning Envelope Review",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/site-zoning-envelope-review"
       },
       "meta": {
-        "description": "Run the site-engine workflow through zoning and buildable-envelope review using either a local Pre Dev Intel checkout or the RUDI Dwellow MCP stack. Use when the user asks whether a parcel's zoning can be determined, how zoning feeds the site envelope, what the net buildable area or largest rectangle is, or when frontage review is needed before shell frontier, building type fit, or parking feasibility. Stop before building-type fit, shell frontier, parking feasibility, site-option-set, or concept generation unless the user explicitly asks to continue.",
+        "description": "Check parcel zoning, frontage, buildable area and largest rectangles with the local site engine or hosted Dwellow. Stop before building fit or parking unless requested.",
         "category": "data",
         "tags": [
           "zoning",
@@ -3788,7 +3352,7 @@
       "id": "skill:slack",
       "kind": "skill",
       "name": "Slack Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3800,7 +3364,7 @@
         ]
       },
       "meta": {
-        "description": "Send messages, search channels, upload files, and manage reactions in Slack",
+        "description": "Search Slack channels and threads, or send approved messages, files and reactions in the verified workspace. Preserve the intended audience.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -3815,7 +3379,7 @@
       "id": "skill:social-media-publisher",
       "kind": "skill",
       "name": "Social Media Publisher Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3827,7 +3391,7 @@
         ]
       },
       "meta": {
-        "description": "Post to Twitter, LinkedIn, Facebook, Instagram, TikTok, and YouTube with readiness checks and unified publisher validation",
+        "description": "Validate content, media and destinations for social posts. Check readiness before approved publishing and verify the platform receipt.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -3842,7 +3406,7 @@
       "id": "skill:speech-generator",
       "kind": "skill",
       "name": "Speech Generator Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3854,7 +3418,7 @@
         ]
       },
       "meta": {
-        "description": "Validated multi-provider text-to-speech generation with OpenAI, ElevenLabs, and Gemini.",
+        "description": "Generate spoken audio from supplied text with a compatible provider, model and voice. Use transcription tools to convert speech to text.",
         "category": "media",
         "tags": [
           "rudi",
@@ -3867,8 +3431,8 @@
     "skill:sports-stats": {
       "id": "skill:sports-stats",
       "kind": "skill",
-      "name": "Sports Stats Operator",
-      "version": "1.0.1",
+      "name": "NBA Stats",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3880,7 +3444,7 @@
         ]
       },
       "meta": {
-        "description": "Extract and query sports statistics from Basketball Reference, ESPN, and other sports sites",
+        "description": "Find NBA player statistics, splits and team data for a specified season. Check the live tools for supported sources and projections.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3895,7 +3459,7 @@
       "id": "skill:sqlite",
       "kind": "skill",
       "name": "SQLite Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3907,7 +3471,7 @@
         ]
       },
       "meta": {
-        "description": "Query and manage the exact local SQLite database selected by the user, with schema inspection and verified results.",
+        "description": "Inspect tables, schemas and records in the selected local SQLite database. Keep inspection read-only and verify the exact file before any change.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3921,7 +3485,7 @@
       "id": "skill:stripe",
       "kind": "skill",
       "name": "Stripe Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3933,7 +3497,7 @@
         ]
       },
       "meta": {
-        "description": "Create and inspect Stripe products, one-time prices, and Payment Links through guarded RUDI MCP tools",
+        "description": "Find or create authorized Stripe products, one-time prices and Payment Links. Verify the account, environment, currency and amount first.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3949,7 +3513,7 @@
       "id": "skill:supabase-mcp",
       "kind": "skill",
       "name": "Supabase MCP Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3961,7 +3525,7 @@
         ]
       },
       "meta": {
-        "description": "Connect agents to Supabase's hosted OAuth MCP server for database, project, Edge Functions, docs, and development tools.",
+        "description": "Use the hosted Supabase connection to inspect or manage projects, databases, migrations and Edge Functions. Verify the target before changes.",
         "category": "data",
         "tags": [
           "rudi",
@@ -3976,7 +3540,7 @@
       "id": "skill:swe-compliance-checklist",
       "kind": "skill",
       "name": "RUDI SWE Compliance Checklist",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3988,9 +3552,10 @@
         ]
       },
       "meta": {
-        "description": "Create and execute a RUDI phase-gated engineering checklist for software changes that must comply with the SWE Operating Manual, including scope, tests, proof commands, smoke checks, documentation gates, accepted debt, and Definition of Done",
+        "description": "Run a requested or required SWE compliance checklist, optionally with a reviewed GitHub issue and PR ledger.",
         "category": "code",
         "tags": [
+          "capability:coordinate",
           "rudi",
           "swe",
           "compliance",
@@ -4003,35 +3568,11 @@
         "icon": "✅"
       }
     },
-    "skill:synthetic-cadence-editor": {
-      "id": "skill:synthetic-cadence-editor",
-      "kind": "skill",
-      "name": "Synthetic Cadence Editor",
-      "version": "1.0.1",
-      "delivery": "remote",
-      "install": {
-        "source": "catalog",
-        "path": "catalog/skills/synthetic-cadence-editor"
-      },
-      "meta": {
-        "description": "Write or revise analytical prose without the AI-coded thought-leadership voice that sounds insightful through contrast and abstraction but skips the mechanism. Use when generating, editing, or auditing essays, blog posts, newsletters, LinkedIn posts, op-eds, captions, scripts, or any analytical prose where the goal is to sound specific, grounded, and human.",
-        "category": "documents",
-        "tags": [
-          "writing",
-          "editing",
-          "prose",
-          "style",
-          "analysis",
-          "captions",
-          "capability:edit"
-        ]
-      }
-    },
     "skill:tally": {
       "id": "skill:tally",
       "kind": "skill",
       "name": "Tally Forms Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4043,7 +3584,7 @@
         ]
       },
       "meta": {
-        "description": "Create, manage, and analyze Tally forms and submissions",
+        "description": "Find or edit Tally forms, inspect fields and analyze submissions for the selected form and date range. Verify the form before changes.",
         "category": "data",
         "tags": [
           "rudi",
@@ -4058,16 +3599,17 @@
       "id": "skill:trace-feature-lineage",
       "kind": "skill",
       "name": "Trace Feature Lineage",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "delivery": "remote",
       "install": {
         "source": "catalog",
         "path": "catalog/skills/trace-feature-lineage"
       },
       "meta": {
-        "description": "Perform end-to-end feature and data-lineage traces across software repositories. Use when investigating where a user-visible page, command, API result, record, workflow, or behavior comes from; why data appears, is missing, stale, filtered, duplicated, or mismatched; or when planning refactors, onboarding, incident response, deprecation cleanup, architecture reviews, or test coverage for an existing feature.",
+        "description": "Map feature origins, data lineage or downstream change impact on request. Use a full trace only when requested or required.",
         "category": "code",
         "tags": [
+          "capability:assess",
           "feature-trace",
           "data-lineage",
           "debugging",
@@ -4082,7 +3624,7 @@
       "id": "skill:twilio-sms",
       "kind": "skill",
       "name": "Twilio SMS Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4094,7 +3636,7 @@
         ]
       },
       "meta": {
-        "description": "Send SMS messages and inspect recent Twilio messages through a guarded MCP interface.",
+        "description": "Inspect Twilio SMS history or send an explicitly approved text. Verify the sender, recipient and final message before delivery.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -4109,7 +3651,7 @@
       "id": "skill:vercel",
       "kind": "skill",
       "name": "Vercel Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4121,7 +3663,7 @@
         ]
       },
       "meta": {
-        "description": "Deploy to Vercel, manage environment variables, and monitor deployments",
+        "description": "Inspect Vercel projects, deployments and environment settings. Verify the team and target environment before approved deployment or promotion.",
         "category": "web",
         "tags": [
           "rudi",
@@ -4136,7 +3678,7 @@
       "id": "skill:video-generator",
       "kind": "skill",
       "name": "Video Generator Operator",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4148,7 +3690,7 @@
         ]
       },
       "meta": {
-        "description": "Agent-safe multi-provider video generation for content creation workflows.",
+        "description": "Generate new video from text, images or references with a supported model. Use the video editor to change existing footage.",
         "category": "media",
         "tags": [
           "rudi",
@@ -4161,8 +3703,8 @@
     "skill:web-export": {
       "id": "skill:web-export",
       "kind": "skill",
-      "name": "Web Export Operator",
-      "version": "1.0.1",
+      "name": "HTML to PDF or PNG",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4174,7 +3716,7 @@
         ]
       },
       "meta": {
-        "description": "Export HTML to PDF/PNG with mode detection, artifact verification, and structured diagnostics.",
+        "description": "Render selected HTML as PDF, PNG or both and verify the output files. Use document layout QA to check visual defects.",
         "category": "documents",
         "tags": [
           "rudi",
@@ -4188,7 +3730,7 @@
       "id": "skill:whisper",
       "kind": "skill",
       "name": "Local Whisper Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4200,7 +3742,7 @@
         ]
       },
       "meta": {
-        "description": "Transcribe audio locally with faster-whisper. No API key needed - runs on your machine.",
+        "description": "Transcribe recordings with faster-whisper on the selected machine. Use for local speech recognition without an external transcription service.",
         "category": "media",
         "tags": [
           "rudi",
@@ -4214,7 +3756,7 @@
       "id": "skill:zoho-mail",
       "kind": "skill",
       "name": "Zoho Mail Operator",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -4226,7 +3768,7 @@
         ]
       },
       "meta": {
-        "description": "Zoho Mail tools for OAuth accounts, folder and message search, email send, draft, reply, deletion, threads, and attachments",
+        "description": "Search Zoho Mail, inspect folders and messages, or manage drafts and approved delivery. Verify the account and requested action first.",
         "category": "communication",
         "tags": [
           "rudi",
@@ -8952,7 +8494,7 @@
       "id": "stack:repo-steward",
       "kind": "stack",
       "name": "Repo Steward",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -8986,9 +8528,7 @@
         "operatorSkill": "skill:rudi-repo-steward",
         "skills": [
           "skill:rudi-repo-steward",
-          "skill:rudi-worktree-closeout",
           "skill:github",
-          "skill:rudi-swe-issue-loop",
           "skill:swe-compliance-checklist"
         ]
       },
@@ -9029,18 +8569,18 @@
           },
           {
             "path": "manifest.json",
-            "size": 1753,
-            "sha256": "4e4b87b1a2dc61c47df647dee69053ab79ab38ef51918ea0f903845ad3aa0184"
+            "size": 1680,
+            "sha256": "3ea17f4fad55967f8a2afb4a395629284573fa0339ad344dddf32a1d1e1bc56b"
           },
           {
             "path": "package-lock.json",
             "size": 41705,
-            "sha256": "a9d15c416aa80e3b01c9a7daf7988091d5eda66b895a6471242c4b2dfc25ee73"
+            "sha256": "0b47286ad43a0ee4fc8c9d9972ed1d13511b77253f529d3812ebb5e2dce03453"
           },
           {
             "path": "package.json",
             "size": 483,
-            "sha256": "061c3db14ef7fd96ad70286007d5f1d4ace64fe07363717dd0a80b1d3f0350af"
+            "sha256": "2aa1a4b09ae35685e7c8b9a7f6c4becef028d5f85d72d2538d4a2e07f1f9d124"
           },
           {
             "path": "src/closeout-store.js",
@@ -9070,7 +8610,7 @@
           {
             "path": "src/index.js",
             "size": 15403,
-            "sha256": "8ad3b4920c0ae78b3caa0a9ea51fa220f031118662206698f881a0475495ed34"
+            "sha256": "dd4f739edc274fca228bb0ba9c4ac89a81f61bb5114010691daab8e14246a4c3"
           },
           {
             "path": "test/core.test.js",
@@ -9094,8 +8634,8 @@
           },
           {
             "path": "test/package-contract.test.js",
-            "size": 3891,
-            "sha256": "e7f5bb66b0f1870d6a05dfe03efe8ed1cbadad99e3a23ed626406db1514aa229"
+            "size": 3953,
+            "sha256": "21001d6e4be4d33c57b307f46dba86c6c578b70eb6cdfdb7c1ae77e46fb758dd"
           },
           {
             "path": "test/root-policy.test.js",
@@ -10421,7 +9961,7 @@
       "id": "stack:social-media-publisher",
       "kind": "stack",
       "name": "Social Media Publisher",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -10655,7 +10195,7 @@
         "operatorSkill": "skill:social-media-publisher",
         "skills": [
           "skill:social-media-publisher",
-          "skill:shortform-publish-copy"
+          "skill:shortform-social-publish-package"
         ]
       },
       "mcp": {
@@ -10705,8 +10245,8 @@
           },
           {
             "path": "manifest.json",
-            "size": 6481,
-            "sha256": "31a3340a90748b998bdb90522b9c17b68ab5508ab345dab522674cbe56d68e98"
+            "size": 6491,
+            "sha256": "f818b452f401ab18f1c6ee804d86e39352a71dea1ea8550465793c9a96a332d6"
           },
           {
             "path": "migrations/001_initial_schema.sql",
@@ -10716,12 +10256,12 @@
           {
             "path": "package-lock.json",
             "size": 70630,
-            "sha256": "c6b97e503d4308935678ef4e43b1df1c703afa2b858be1a67887a51bce598502"
+            "sha256": "061a057dd366c0ca5d6f1cc638211289adbc3eccdd96aa90a88d0fd7626f4936"
           },
           {
             "path": "package.json",
             "size": 1494,
-            "sha256": "768bea0f1ce0749737d742bbb7c8cf9dddbeb17b5108d4a3476cee91b4e59c0b"
+            "sha256": "8d85ccb12a8c1972508deb2623f60bfc268e1a959ae36ddc3fbe458dab4631b4"
           },
           {
             "path": "scripts/import-linkedin-token.js",
@@ -10971,7 +10511,7 @@
           {
             "path": "src/index.ts",
             "size": 77915,
-            "sha256": "88d57b35197222fa6475d345be64cc272e610eb7c59ba141cf62120c4b36dc79"
+            "sha256": "b0f82fd240f76dd8b665b5c525e0c652248622bec01a5b40e17243733ec7f088"
           },
           {
             "path": "src/security/README.md",
@@ -11661,7 +11201,7 @@
       "id": "stack:swe-engineering",
       "kind": "stack",
       "name": "SWE Engineering",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -11691,11 +11231,10 @@
         "operatorSkill": "skill:swe-compliance-checklist",
         "skills": [
           "skill:swe-compliance-checklist",
-          "skill:map-change-impact",
+          "skill:trace-feature-lineage",
           "skill:rudi-chief-of-staff",
-          "skill:horizontal-engineering-review",
-          "skill:rudi-repo-steward",
-          "skill:rudi-worktree-closeout"
+          "skill:rudi-code-review",
+          "skill:rudi-repo-steward"
         ]
       },
       "mcp": {
@@ -11732,18 +11271,18 @@
           },
           {
             "path": "manifest.json",
-            "size": 1465,
-            "sha256": "554f7e3f21275f16d115ac97b000a16346117613763a32d583ede32fbfe4e776"
+            "size": 1418,
+            "sha256": "7353b49953af39a54ca3089b47dbf8819a1f141c6ad5dd6b53ac31468ce93e36"
           },
           {
             "path": "package-lock.json",
             "size": 42854,
-            "sha256": "6e1cbb7a760370f5b56b861e18aab6e8fbad6c77a685e1965bf7f1388a9487cf"
+            "sha256": "1b9b4d135bc7fc18e8602a23c17aef25d9ffb4b64caaf58b4980308a35761682"
           },
           {
             "path": "package.json",
             "size": 827,
-            "sha256": "d6a1060a15d3170b5e2a0a6570fa3e93a83b4d0c4e18d12bfb407fecbde366af"
+            "sha256": "ed7639c9ae7d2ce77661014ffc5fb556d8a3f17f769aa9a14eb33880c057292f"
           },
           {
             "path": "src/core.js",
@@ -11758,7 +11297,7 @@
           {
             "path": "src/index.js",
             "size": 4854,
-            "sha256": "dc814c16811d52b908e3cb4faa7a5feb099b39d0ac7aae03635ed2a38f615676"
+            "sha256": "bef618a0430abd5eb02ecd62feaecd0f40418c9feee0acdac3724f6218f5bb29"
           },
           {
             "path": "src/manual.js",
@@ -11822,13 +11361,13 @@
           },
           {
             "path": "src/manual/12-Horizontal-Engineering-and-Codebase-Stewardship-Standard.md",
-            "size": 9946,
-            "sha256": "f370130d571da90932eb3ad0d1e1b4da1c9cd962e6c87d868ba13643f38bd335"
+            "size": 9950,
+            "sha256": "e556991bc807db66d59c090ff7e54b417b35aebf93388851a0f00f62a8e6cd1e"
           },
           {
             "path": "src/manual/13-RUDI-Agentic-Engineering-Standard.md",
-            "size": 9530,
-            "sha256": "4cb350a1e69c26cd094526ca81f5d1ec15524580780bed20cd4730dba1a26f06"
+            "size": 9644,
+            "sha256": "36da8fc84a3338d41aa2acd763dd1422352b852ea42e7fcbedb97b1c787c4d01"
           },
           {
             "path": "src/tools/agent-debt-scan.cjs",
@@ -11837,8 +11376,8 @@
           },
           {
             "path": "test/core.test.js",
-            "size": 5226,
-            "sha256": "828258dd6e91f574c15d182ba8bf8b45176b4a4d8ac1a9b5b91fc72aa81bb3e3"
+            "size": 5233,
+            "sha256": "6422e481c4225f50a6239f5f69d0803b09d9bedec6b9756677d54acdc9e44525"
           },
           {
             "path": "test/hosted.test.js",
@@ -11847,8 +11386,8 @@
           },
           {
             "path": "test/package-contract.test.js",
-            "size": 2795,
-            "sha256": "6903036a3f940727b7e09a9622281f2badbc9f93c452f92672a755571cedd7aa"
+            "size": 2750,
+            "sha256": "1b1a2ec85470b1d7bf1ac2f25f191da406e267a32bf9bc138a33bfac862248bc"
           }
         ]
       }
@@ -12211,7 +11750,7 @@
       "id": "stack:video-editor",
       "kind": "stack",
       "name": "Video Editor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -12275,7 +11814,6 @@
         "skills": [
           "skill:rudi-video-editor",
           "skill:shortform-your-words-script",
-          "skill:shortform-publish-copy",
           "skill:shortform-social-publish-package"
         ]
       },
@@ -12509,18 +12047,18 @@
           },
           {
             "path": "manifest.json",
-            "size": 2350,
-            "sha256": "d34fad5cbeb6b02e777c614a25a235f24238e3532240c62e1f8e531b598b7dc6"
+            "size": 2312,
+            "sha256": "b8f49f7487e3f3b266fc7f302f1657aabda096a04411afb52e3d27886135d9c2"
           },
           {
             "path": "package-lock.json",
             "size": 152390,
-            "sha256": "576d1579d83affdecb44939c5d955f86cc37f795007c0fb38a09cbd6cabcbb6f"
+            "sha256": "8ce7a95fb06bc6f64c10df38571e3c83677193011033baa31e9c96c2f842a69c"
           },
           {
             "path": "package.json",
             "size": 1316,
-            "sha256": "57c3edbdaa26b196de159893b96d7e14968fdec0eeb72f7abe66ed899f0fd916"
+            "sha256": "8672b4d3a02054359267331b5a8bbea395f647ba6b98c7f1eb92f6cd32fe5076"
           },
           {
             "path": "schemas/apply-overlays.schema.json",
@@ -12590,7 +12128,7 @@
           {
             "path": "src/index.ts",
             "size": 19032,
-            "sha256": "bdd0f68530f41e25423f89f68824c8a92daafc7924aca55fd7052daa38aca652"
+            "sha256": "2bf4acbbd4702dd8f65d45c942718d8e5a2f54ec29d369c02ae725db3a48e4d1"
           },
           {
             "path": "src/legacy-cli-tools.ts",

@@ -131,7 +131,7 @@ describe("catalog package discovery", () => {
   it("keeps draft-only shortform skills installable without publishing or video stacks", async () => {
     const packages = await discoverCatalogPackages(path.resolve(import.meta.dirname, ".."));
     const byId = new Map(packages.map(item => [item.manifest.id, item.manifest]));
-    for (const id of ["shortform-your-words-script", "shortform-publish-copy", "shortform-social-publish-package"]) {
+    for (const id of ["shortform-your-words-script", "shortform-social-publish-package"]) {
       expect(byId.get(`skill:${id}`)?.requires?.stacks || []).toEqual([]);
       expect(byId.get("stack:video-editor")?.related?.skills).toContain(`skill:${id}`);
     }

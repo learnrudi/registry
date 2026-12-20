@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Hosts Operator"
+  short_description: "Check or call a selected local agent host"
+  default_prompt: "Use $agent-hosts to check which local agent hosts are available for this task."

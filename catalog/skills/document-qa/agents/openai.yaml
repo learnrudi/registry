@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Layout QA"
+  short_description: "Check pagination, overflow and page readability"
+  default_prompt: "Use $document-qa to inspect the rendered pages and report findings by page and region."

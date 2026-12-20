@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenAI Suite Operator"
+  short_description: "Use OpenAI image, audio and video tools"
+  default_prompt: "Use $openai to check which OpenAI media tools support this request."

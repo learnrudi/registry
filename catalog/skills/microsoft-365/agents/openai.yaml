@@ -1,0 +1,4 @@
+interface:
+  display_name: "Outlook via Microsoft Graph"
+  short_description: "Read Outlook and handle replies through Graph"
+  default_prompt: "Use $microsoft-365 to inspect the selected Outlook message and its attachments through Microsoft Graph."

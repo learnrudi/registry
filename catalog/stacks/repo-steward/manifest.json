@@ -2,7 +2,7 @@
   "id": "stack:repo-steward",
   "kind": "stack",
   "name": "Repo Steward",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -36,9 +36,7 @@
     "operatorSkill": "skill:rudi-repo-steward",
     "skills": [
       "skill:rudi-repo-steward",
-      "skill:rudi-worktree-closeout",
       "skill:github",
-      "skill:rudi-swe-issue-loop",
       "skill:swe-compliance-checklist"
     ]
   },

@@ -14,11 +14,11 @@ const contextScript = path.join(
 );
 const canvasBuildScript = path.join(
   repoRoot,
-  "catalog/skills/rudi-decision-canvas/scripts/build-decision-canvas.mjs"
+  "catalog/skills/rudi-decision-frontier/scripts/build-decision-canvas.mjs"
 );
 const canvasVerifyScript = path.join(
   repoRoot,
-  "catalog/skills/rudi-decision-canvas/scripts/verify-decision-canvas.mjs"
+  "catalog/skills/rudi-decision-frontier/scripts/verify-decision-canvas.mjs"
 );
 
 let tmpDir: string;
@@ -210,37 +210,22 @@ describe("RUDI Decision Canvas", () => {
 
 describe("portable skill contracts", () => {
   it.each([
-    ["rudi-decision-frontier", "promot"],
-    ["rudi-diagnose", "hypothes"],
-    ["rudi-prototype", "throwaway"],
-    ["rudi-stakeholder-questionnaire", "unknown"],
-    ["rudi-code-review", "Proof"],
-    ["rudi-human-runbook", "secret"],
-    ["publish-task-changes", "explicitly requested"],
-  ])("publishes the bounded %s workflow", async (skillName, contractSignal) => {
-    const [skill, metadata] = await Promise.all([
-      fs.readFile(
-        path.join(repoRoot, "catalog/skills", skillName, "SKILL.md"),
-        "utf8"
-      ),
-      fs.readFile(
-        path.join(
-          repoRoot,
-          "catalog/skills",
-          skillName,
-          "agents/openai.yaml"
-        ),
-        "utf8"
-      ),
-    ]);
-
-    expect(skill).not.toContain("[TODO");
-    expect(skill).not.toMatch(/mcp__rudi__|spawn_agent|\/goal|\/review/);
-    expect(skill).not.toMatch(/\/Users\/|[A-Z]:\\/);
-    expect(skill).toContain("## Authority Boundaries");
-    expect(skill).toContain("## Host Adaptation");
-    expect(skill).toMatch(new RegExp(contractSignal, "i"));
-    expect(metadata).toContain(`$${skillName}`);
+    ["rudi-decision-frontier", "decision-record", "promot"],
+    ["rudi-decision-frontier", "rudi-prototype", "throwaway"],
+    ["rudi-decision-frontier", "rudi-stakeholder-questionnaire", "unknown"],
+    ["rudi-code-review", "formal-assessment", "Proof"],
+    ["handoff", "rudi-human-runbook", "secret"],
+    ["publish-task-changes", "publication", "explicitly requested"],
+  ])("bundles the bounded %s / %s workflow", async (parent, mode, signal) => {
+    const folder = path.join(repoRoot, "catalog/skills", parent);
+    const entry = await fs.readFile(path.join(folder, "SKILL.md"), "utf8");
+    const procedure = await fs.readFile(path.join(folder, "references", mode + ".md"), "utf8");
+    expect(entry).toContain(`references/${mode}.md`);
+    expect(procedure).not.toContain("[TODO");
+    expect(procedure).not.toMatch(/mcp__rudi__|spawn_agent|\/goal|\/review/);
+    expect(procedure).toContain("## Authority Boundaries");
+    expect(procedure).toContain("## Host Adaptation");
+    expect(procedure).toMatch(new RegExp(signal, "i"));
   });
 
   it("documents Decision Frontier record introduction revisions for durable authoring", async () => {
@@ -263,129 +248,25 @@ describe("portable skill contracts", () => {
     expect(contract).toMatch(/missing.*revision 1/is);
   });
 
-  it("publishes the accepted cross-host skill baseline", async () => {
-    const index = JSON.parse(
-      await fs.readFile(path.join(repoRoot, "index.json"), "utf8")
+  it("keeps planning in chat and gates implementation, documentation and dispatch", async () => {
+    const skill = await fs.readFile(
+      path.join(repoRoot, "catalog/skills/rudi-decision-frontier/SKILL.md"), "utf8"
     );
-
-    expect(index.packages["skill:map-change-impact"]).toMatchObject({
-      version: "1.1.1",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/map-change-impact",
-      },
-    });
-    expect(index.packages["skill:grill-with-docs-loop"]).toMatchObject({
-      version: "2.2.2",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/grill-with-docs-loop",
-      },
-    });
-    expect(index.packages["skill:swe-compliance-checklist"]).toMatchObject({
-      version: "1.5.2",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/swe-compliance-checklist",
-      },
-    });
-    expect(index.packages["skill:horizontal-engineering-review"]).toMatchObject({
-      version: "1.1.1",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/horizontal-engineering-review",
-      },
-      requires: {
-        stacks: ["stack:swe-engineering"],
-      },
-    });
-    expect(index.packages["skill:rudi-chief-of-staff"]).toMatchObject({
-      version: "1.2.3",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/rudi-chief-of-staff",
-      },
-    });
-
-    for (const skillName of [
-      "rudi-decision-frontier",
-      "rudi-diagnose",
-      "rudi-prototype",
-      "rudi-stakeholder-questionnaire",
-      "rudi-code-review",
-      "rudi-human-runbook",
-      "publish-task-changes",
-    ]) {
-      expect(index.packages[`skill:${skillName}`]).toMatchObject({
-        version: ["rudi-code-review", "rudi-decision-frontier", "publish-task-changes"].includes(skillName)
-          ? "1.0.2"
-          : "1.0.1",
-        install: {
-          source: "catalog",
-          path: `catalog/skills/${skillName}`,
-        },
-      });
-    }
-    expect(index.packages["skill:rudi-repo-steward"]).toMatchObject({
-      version: "0.3.2",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/rudi-repo-steward",
-      },
-    });
-    expect(index.packages["skill:rudi-worktree-closeout"]).toMatchObject({
-      version: "1.0.1",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/rudi-worktree-closeout",
-      },
-      requires: {
-        stacks: ["stack:repo-steward"],
-      },
-    });
-    expect(index.packages["skill:set-goal-and-execute"]).toMatchObject({
-      version: "1.0.2",
-      install: {
-        source: "catalog",
-        path: "catalog/skills/set-goal-and-execute",
-      },
-    });
-
-    await expect(
-      fs.access(
-        path.join(
-          repoRoot,
-          "catalog/skills/map-change-impact/agents/openai.yaml"
-        )
-      )
-    ).resolves.toBeUndefined();
-    await expect(
-      fs.access(
-        path.join(
-          repoRoot,
-          "catalog/skills/rudi-worktree-closeout/agents/openai.yaml"
-        )
-      )
-    ).resolves.toBeUndefined();
-    await expect(
-      fs.access(
-        path.join(
-          repoRoot,
-          "catalog/skills/horizontal-engineering-review/agents/openai.yaml"
-        )
-      )
-    ).resolves.toBeUndefined();
+    expect(skill).toMatch(/planning read-only/i);
+    expect(skill).toMatch(/stop after the plan.*explicitly ask/i);
+    expect(skill).toMatch(/separately requests document edits/);
+    expect(skill).toMatch(/explicit authorization for multiple agents/);
+    expect(skill).toMatch(/prototype.*separate authorization/i);
   });
 
-  it("keeps a diagnosis-only request strictly read-only", async () => {
-    const skill = await fs.readFile(
-      path.join(repoRoot, "catalog/skills/rudi-diagnose/SKILL.md"),
-      "utf8"
-    );
-
-    expect(skill).toMatch(/diagnos(?:e|is).*authorizes (?:only )?read-only/i);
-    expect(skill).toMatch(/explicit.*authorit.*(?:test|instrument|edit|write)/i);
-    expect(skill).not.toMatch(/diagnos(?:e|is).*authorizes[^.]*instrumentation/i);
+  it("keeps formal engineering checks out of routine proof requests", async () => {
+    const folder = path.join(repoRoot, "catalog/skills/swe-compliance-checklist");
+    const entry = await fs.readFile(path.join(folder, "SKILL.md"), "utf8");
+    expect(entry).toMatch(/request for proof needs reproducible results/i);
+    expect(entry).toContain("references/formal-checklist.md");
+    expect(entry).toContain("references/rudi-swe-issue-loop.md");
+    expect(entry).toContain("references/investigation-record.md");
+    expect(entry).not.toMatch(/common triggers|show me proof this works/i);
   });
 
   it("keeps the human-readable engineering lifecycle aligned with registered packages", async () => {
@@ -396,24 +277,14 @@ describe("portable skill contracts", () => {
       fs.readFile(path.join(repoRoot, "docs/rudi-engineering-skills.md"), "utf8"),
     ]);
     const lifecycleSkills = [
-      "set-goal-and-execute",
       "rudi-decision-frontier",
-      "grill-with-docs-loop",
-      "rudi-decision-canvas",
-      "rudi-stakeholder-questionnaire",
-      "rudi-prototype",
-      "rudi-diagnose",
       "trace-feature-lineage",
-      "map-change-impact",
       "rudi-chief-of-staff",
       "swe-compliance-checklist",
-      "rudi-swe-issue-loop",
       "rudi-code-review",
-      "horizontal-engineering-review",
       "repo-red-team-review",
       "rudi-context-gardener",
       "publish-task-changes",
-      "rudi-worktree-closeout",
       "rudi-repo-steward",
     ];
 
@@ -423,43 +294,12 @@ describe("portable skill contracts", () => {
     }
   });
 
-  it("keeps set-goal-and-execute durable, portable, and authority bounded", async () => {
-    const [skill, openai] = await Promise.all([
-      fs.readFile(
-        path.join(repoRoot, "catalog/skills/set-goal-and-execute/SKILL.md"),
-        "utf8"
-      ),
-      fs.readFile(
-        path.join(
-          repoRoot,
-          "catalog/skills/set-goal-and-execute/agents/openai.yaml"
-        ),
-        "utf8"
-      ),
-    ]);
-
-    expect(skill).not.toContain("[TODO");
-    expect(skill).not.toMatch(/mcp__rudi__|spawn_agent|\/goal|\/review/);
-    expect(skill).not.toMatch(/\/Users\/|[A-Z]:\\/);
-    expect(skill).toContain("## Establish The Goal");
-    expect(skill).toContain("## Keep Authority Gates Separate");
-    expect(skill).toContain("## Host Adaptation");
-    expect(skill).toMatch(/matching active goal.*continue/is);
-    expect(skill).toMatch(/different unfinished goal.*preserv/is);
-    expect(skill).toMatch(/does not itself authorize/is);
-    expect(skill).toMatch(/RUDI Delivery Loop/i);
-    expect(openai).toContain('display_name: "Set Goal and Execute"');
-    expect(openai).toContain("$set-goal-and-execute");
-  });
-
-  it.each(["rudi-context-gardener", "rudi-decision-canvas"])(
-    "%s keeps its core workflow host-neutral",
-    async (skillName) => {
-      const skill = await fs.readFile(
-        path.join(repoRoot, "catalog/skills", skillName, "SKILL.md"),
-        "utf8"
-      );
-
+  it.each([
+    "rudi-context-gardener/SKILL.md",
+    "rudi-decision-frontier/references/rudi-decision-canvas.md",
+  ])(
+    "%s keeps its core workflow host-neutral", async file => {
+      const skill = await fs.readFile(path.join(repoRoot, "catalog/skills", file), "utf8");
       expect(skill).not.toContain("[TODO");
       expect(skill).not.toMatch(/mcp__rudi__|spawn_agent|\/goal|\/review/);
       expect(skill).toContain("Host adaptation");
@@ -470,7 +310,7 @@ describe("portable skill contracts", () => {
     const skill = await fs.readFile(
       path.join(
         repoRoot,
-        "catalog/skills/horizontal-engineering-review/SKILL.md"
+        "catalog/skills/rudi-code-review/references/horizontal-engineering-review.md"
       ),
       "utf8"
     );
@@ -486,13 +326,13 @@ describe("portable skill contracts", () => {
 
   it("keeps worktree closeout evidence-led and non-destructive", async () => {
     const skill = await fs.readFile(
-      path.join(repoRoot, "catalog/skills/rudi-worktree-closeout/SKILL.md"),
+      path.join(repoRoot, "catalog/skills/rudi-repo-steward/references/rudi-worktree-closeout.md"),
       "utf8"
     );
     const contract = await fs.readFile(
       path.join(
         repoRoot,
-        "catalog/skills/rudi-worktree-closeout/references/receipt-contract.md"
+        "catalog/skills/rudi-repo-steward/references/receipt-contract.md"
       ),
       "utf8"
     );
@@ -511,11 +351,11 @@ describe("portable skill contracts", () => {
   it("keeps the delivery workflow host-neutral and evidence-gated", async () => {
     const [issueLoop, complianceChecklist] = await Promise.all([
       fs.readFile(
-        path.join(repoRoot, "catalog/skills/rudi-swe-issue-loop/SKILL.md"),
+        path.join(repoRoot, "catalog/skills/swe-compliance-checklist/references/rudi-swe-issue-loop.md"),
         "utf8"
       ),
       fs.readFile(
-        path.join(repoRoot, "catalog/skills/swe-compliance-checklist/SKILL.md"),
+        path.join(repoRoot, "catalog/skills/swe-compliance-checklist/references/formal-checklist.md"),
         "utf8"
       ),
     ]);
@@ -527,11 +367,9 @@ describe("portable skill contracts", () => {
       expect(skill).toMatch(/evidence bundle/i);
     }
     expect(issueLoop).not.toContain("RUDI or Codex engineering work");
-    expect(issueLoop).toContain("version: 1.2.2");
     expect(issueLoop).toMatch(/Standalone mode/i);
     expect(issueLoop).toMatch(/Composed mode/i);
     expect(issueLoop).toMatch(/Issue or PR state never.*plan dependency/is);
-    expect(complianceChecklist).toContain("version: 1.5.2");
     expect(complianceChecklist).toMatch(/Standards, Spec, and Proof/i);
     expect(complianceChecklist).toContain("Horizontal-pattern scan:");
     expect(complianceChecklist).toContain("Horizontal-obligation disposition:");

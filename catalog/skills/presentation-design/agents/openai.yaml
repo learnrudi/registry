@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Design"
+  short_description: "Plan a slide deck from approved sources and brand guidance"
+  default_prompt: "Use $presentation-design to plan an editorial presentation from these sources."

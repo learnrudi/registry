@@ -1,0 +1,4 @@
+interface:
+  display_name: "1Password Operator"
+  short_description: "Check 1Password access and locate vault items"
+  default_prompt: "Use $1password to check whether the selected vault is accessible without revealing secrets."

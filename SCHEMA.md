@@ -55,7 +55,7 @@ binary:ffmpeg
 binary:vercel
 agent:claude
 stack:video-editor
-skill:grill-with-docs
+skill:rudi-decision-frontier
 ```
 
 ### `kind` (required)

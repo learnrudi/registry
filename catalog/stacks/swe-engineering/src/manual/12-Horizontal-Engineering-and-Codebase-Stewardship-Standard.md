@@ -217,7 +217,7 @@ discovery hints, not quality metrics.
 ## Agent-Assisted Operating Contract
 
 The SWE compliance checklist detects and records horizontal obligations at the
-change boundary. The `horizontal-engineering-review` skill performs the finite
+change boundary. The architecture review in `rudi-code-review` performs the finite
 repository-level assessment and, when explicitly authorized, remediation. The
 repository-management workflow owns Git integration state.
 

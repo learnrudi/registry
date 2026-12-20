@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Operator"
+  short_description: "Review GitHub code, pull requests, issues and CI"
+  default_prompt: "Use $github to review this pull request against its current head and report failing or missing checks."

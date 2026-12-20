@@ -1,0 +1,4 @@
+interface:
+  display_name: "File Search and Audit"
+  short_description: "Search indexed files and audit local workspaces"
+  default_prompt: "Use $rudi-processor to search the local file index for the requested material and verify the matching paths."

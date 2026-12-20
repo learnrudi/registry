@@ -1,0 +1,4 @@
+interface:
+  display_name: "CAGIS Public Data Operator"
+  short_description: "Look up Cincinnati parcels, zoning and activity"
+  default_prompt: "Use $cagis to look up this parcel’s zoning and recorded activity."

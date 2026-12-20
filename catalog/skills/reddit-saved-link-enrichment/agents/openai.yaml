@@ -1,0 +1,4 @@
+interface:
+  display_name: "Saved Link Enrichment"
+  short_description: "Summarize saved links for the Notion inbox"
+  default_prompt: "Use $reddit-saved-link-enrichment to prepare summaries for unprocessed saved links."

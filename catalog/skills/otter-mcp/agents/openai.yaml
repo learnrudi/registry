@@ -1,0 +1,4 @@
+interface:
+  display_name: "Otter Meeting Transcripts"
+  short_description: "Find Otter meetings and read transcripts"
+  default_prompt: "Use $otter-mcp to find this meeting in Otter and show the relevant transcript passages."

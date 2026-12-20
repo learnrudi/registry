@@ -86,7 +86,7 @@ workflow. Task-oriented skills such as editorial markup and the SWE checklist
 can be primary operators even when their names do not end in “Operator.”
 
 Drafting a script or publication copy from supplied text does not require
-installing video, upload or publishing tools. The three shortform drafting
+installing video, upload or publishing tools. The two shortform drafting
 skills remain related to Video Editor for discovery and describe when those
 optional tools become necessary. Actual uploads and publication retain their
 separate authorization boundaries.
@@ -113,16 +113,16 @@ recommendations based on distinct output and scope, not measured popularity:
 
 | Need | Starting point |
 |---|---|
-| Map a proposed change before implementation | `skill:map-change-impact` |
+| Map a proposed change before implementation | `skill:trace-feature-lineage` impact map |
 | Trace a feature and its data across repositories | `skill:trace-feature-lineage` |
 | Reduce bloated or conflicting agent instructions | `skill:rudi-context-gardener` |
 | Extract a website's visual system | `skill:design-system-extractor` |
-| Make a decision reviewable through a visual artifact | `skill:rudi-decision-canvas` |
+| Make a decision reviewable through a visual artifact | `skill:rudi-decision-frontier` visual comparison |
 | Review visible editorial changes | `skill:inline-editorial-markup` |
 | Structure and refine a presentation | `skill:presentation-design` |
 | Edit and verify video | `skill:rudi-video-editor` |
 | Preserve an author's words in a shortform script | `skill:shortform-your-words-script` |
-| Remove vague synthetic prose patterns | `skill:synthetic-cadence-editor` |
+| Remove vague synthetic prose patterns | `skill:content-and-brand` prose guide |
 | Assess an organizational AI use policy | `skill:rudi-ai-policy-assessor` |
 
 Keep public skills generic. Resolve repository owners, workspace roots and
@@ -130,6 +130,58 @@ account context from the user's request or configured workspace. Personal names,
 private state and brand defaults belong in local/private configuration. Never
 change an existing repository's visibility merely because the workflow prefers
 a private destination.
+
+## What Codex reads
+
+The registry supplies portable packages. The CLI installs canonical bundles in
+`$RUDI_HOME/skills` and can project them into the selected host’s skill directory.
+Codex discovers its native `SKILL.md` files and reads the selected instructions
+and supporting material as needed. The CLI preserves bundled `agents/openai.yaml`
+for Codex, including `allow_implicit_invocation: false` for opt-in workflows.
+Other hosts have their own discovery rules. Keep the approval boundaries in
+the instructions as well. The RUDI MCP router exposes installed stack tools.
+A skill alone cannot install a tool, authenticate an account or approve an action.
+
+### Native names and private overrides
+
+By default the native name is the public package slug. The
+[example native naming policy](native-skills.example.json) maps stable IDs to
+the shorter or more descriptive names, including `skill:rudi-decision-frontier`
+to `plan-feature`. The example also excludes retired IDs from future projection
+when a previous package is still installed. It is optional and has no effect
+until adopted locally. Package lookup, stack links and receipt IDs stay stable.
+
+Review individual rules against the private `$RUDI_HOME/native-skills.json`.
+Preserve existing host restrictions, disabled packages and local variants.
+Never replace that file wholesale or force a sync over private instructions.
+Check for alias collisions, unmanaged targets and previous names before
+adoption. An exclusion does not delete an existing copy. Preview the approved
+host with `rudi skills sync codex --dry-run`. Reload the host after approved
+changes. Keep identity shortcuts, provider defaults, execution profiles,
+private endpoints, account settings and global instructions out of the catalog.
+
+## Moving to the consolidated skills
+
+New installs use the parent package. Existing installations need a separate
+review before switching. Keep any local edits, resolve renamed references
+and verify the parent’s files and opt-in policy before retiring a local copy.
+Do not assume a stack upgrade removes old companions.
+
+| Former standalone names | Current package | Where to find the work |
+| --- | --- | --- |
+| `horizontal-engineering-review` | `skill:rudi-code-review` | Architecture review |
+| `map-change-impact` | `skill:trace-feature-lineage` | Downstream impact map |
+| `rudi-swe-issue-loop` | `skill:swe-compliance-checklist` | Issue and PR ledger |
+| `rudi-worktree-closeout` | `skill:rudi-repo-steward` | Worktree disposition and receipt |
+| `grill-with-docs`, `grill-with-docs-loop`, `rudi-decision-canvas`, `rudi-stakeholder-questionnaire`, `rudi-prototype` | `skill:rudi-decision-frontier` | Design interview, independent documentation review, visual comparison, questionnaire and prototype |
+| `rudi-human-runbook` | `skill:handoff` | Human runbook |
+| `company`, `operations`, `legal-and-corporate`, `growth-and-revenue`, `product-and-technology`, `research-and-intelligence`, `education-and-programs` | `skill:business` | Selected organization topic |
+| `shortform-publish-copy` | `skill:shortform-social-publish-package` | Editable master caption |
+| `synthetic-cadence-editor` | `skill:content-and-brand` | Prose guide |
+
+Use host-native goal handling for `set-goal-and-execute` and ordinary read-only
+investigation for `rudi-diagnose`. The formal checklist retains an investigation
+template. Diagnose before editing and obtain authority for instrumentation.
 
 ## Delivery and compatibility
 

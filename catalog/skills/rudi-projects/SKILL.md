@@ -1,7 +1,7 @@
 ---
-name: RUDI Projects
-description: Manage private project and campaign briefs, teams, dependencies, schedules, tasks and deliverables through the RUDI Projects stack. Use for reading or updating a selected project plan.
-version: 0.4.0
+name: "RUDI Projects Tools"
+description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
+version: 0.4.1
 category: data
 tags:
   - planning
@@ -13,7 +13,7 @@ requires:
     - stack:rudi-projects
 ---
 
-# RUDI Projects
+# RUDI Projects Tools
 
 
 Resolve ownership and verify the current directory before opening plans. For an isolated owner such as a client, use the scoped CLI with --direct and --dir pointing to the selected folder for every operation. Never use an internal router for client work. A plan ID is unique within its workspace only. Read before opening an editor because an unknown direct ID can start a blank plan.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dwellow Hosted Feasibility"
+  short_description: "Assess development feasibility in hosted Dwellow"
+  default_prompt: "Use $dwellow-mcp to assess this site in hosted Dwellow and separate property facts from assumptions."

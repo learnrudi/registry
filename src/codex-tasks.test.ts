@@ -417,7 +417,7 @@ describe("Codex task command validator", () => {
 describe("Codex tasks skill contract", () => {
   it("keeps task control explicit, fail-closed, and separate from orchestration", async () => {
     const [skill, contract, metadata] = await Promise.all([
-      fs.readFile(path.join(skillRoot, "SKILL.md"), "utf8"),
+      fs.readFile(path.join(skillRoot, "references/native-operations.md"), "utf8"),
       fs.readFile(path.join(skillRoot, "references/task-command-contract.md"), "utf8"),
       fs.readFile(path.join(skillRoot, "agents/openai.yaml"), "utf8"),
     ]);

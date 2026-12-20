@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Projects Tools"
+  short_description: "Read and update selected RUDI project plans"
+  default_prompt: "Use $rudi-projects to inspect this verified project plan and report its tasks and dependencies."

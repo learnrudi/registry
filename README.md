@@ -141,6 +141,11 @@ name its required stack in frontmatter, use the live MCP tool schema as the
 parameter authority, define mutation confirmation and failure behavior, and
 verify externally visible changes when the stack supports a read-back.
 
+Keep entrypoints concise. Place detailed procedures in the owning bundle’s
+references and include a complete picker description. See [native names,
+Codex discovery and migration](docs/skill-catalog.md#what-codex-reads) before
+changing public IDs or adopting optional aliases.
+
 ## Adding a Binary, Runtime, or Agent
 
 Create one JSON manifest in the matching unversioned directory. Downloaded

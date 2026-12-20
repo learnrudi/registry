@@ -1,7 +1,7 @@
 ---
 name: RUDI Video Editor
-description: Use RUDI video editing stack tools to inspect, trim, remove silence, caption, render, and verify edited video from a user prompt. Use when the user asks to edit a clip, tighten a video, add captions, create rough cuts, apply overlays, produce thumbnails, resize media, or run video QA through RUDI.
-version: 1.0.1
+description: "Edit existing footage with RUDI video tools. Trim clips, remove silence, add captions or overlays, create thumbnails and check the rendered output."
+version: 1.0.2
 category: media
 tags:
   - rudi

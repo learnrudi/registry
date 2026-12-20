@@ -1,0 +1,4 @@
+interface:
+  display_name: "Share Web App"
+  short_description: "Preview or share a local static web app"
+  default_prompt: "Use $share-web-app to check whether this local app is ready for a private preview."

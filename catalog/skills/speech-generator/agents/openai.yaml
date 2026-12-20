@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speech Generator Operator"
+  short_description: "Turn text into speech with a selected voice"
+  default_prompt: "Use $speech-generator to turn the supplied text into speech using the requested voice."

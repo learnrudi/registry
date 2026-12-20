@@ -1,4 +1,4 @@
 interface:
   display_name: "Business"
-  short_description: "Review organization context and source evidence"
-  default_prompt: "Use $business to review the selected organization's sources and documented next steps."
+  short_description: "Find the right organization records and source owners"
+  default_prompt: "Use $business to brief me on the relevant local source, documented status, and open questions."

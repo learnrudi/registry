@@ -1,0 +1,4 @@
+interface:
+  display_name: "Site Zoning Envelope Review"
+  short_description: "Check site zoning and buildable area"
+  default_prompt: "Use $site-zoning-envelope-review to run a parcel through zoning, envelope, MapLibre frontage review, and stop before fit/parking."

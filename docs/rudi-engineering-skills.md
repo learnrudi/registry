@@ -1,56 +1,31 @@
-# RUDI Engineering Skills
+# RUDI engineering skills
 
-RUDI's engineering suite is a lifecycle, not a bag of overlapping prompts. Each
-skill owns one primary responsibility and composes with adjacent skills through
-explicit artifacts, evidence, and authority gates.
+Start with the requested outcome, scope, authority and proof. Ordinary changes
+can stay in the current conversation. Honor the repository’s required gates.
+A request for proof calls for reproducible checks. Use a formal workflow when
+requested or required by the project.
 
-## Lifecycle
+## Choose a workflow
 
-| Phase | Primary skill | Owns | Does not own |
-|---|---|---|---|
-| Start | `skill:set-goal-and-execute` | Durable objective, continuation, and completion posture | Engineering task decomposition or publication |
-| Route | `skill:plan-and-route` | Focused assignments, model selection, and authorized chat coordination | A second acceptance ledger or implicit dispatch approval |
-| Discover | `skill:rudi-decision-frontier` | Unresolved areas, decision evidence, promotion readiness | Durable execution DAG or dispatch |
-| Interrogate | `skill:grill-with-docs-loop` | Repo-evident domain and architecture questions with adversarial checking | Human product decisions or plan mutation |
-| Compare | `skill:rudi-decision-canvas` | Visual options, structured feedback, and task-contract input | Approval or implementation authority |
-| Ask | `skill:rudi-stakeholder-questionnaire` | Missing stakeholder knowledge and response evidence | Answers the stakeholder did not provide |
-| Experiment | `skill:rudi-prototype` | One disposable feasibility or interaction experiment | Production implementation or proof |
-| Diagnose | `skill:rudi-diagnose` | Reproduction, first incorrect state, and falsifiable root-cause evidence | Unrequested fixes or broad refactors |
-| Trace | `skill:trace-feature-lineage` | End-to-end feature/data lineage through implementation and runtime boundaries | Scope approval or implementation |
-| Scope | `skill:map-change-impact` | Exact paths, ordered actions, risks, and proof plan | Edits in a mapping-only request |
-| Coordinate | `skill:rudi-chief-of-staff` | Authoritative DAG, promotion receipts, routing, resources, handoffs, and acceptance | Git lifecycle or specialized phase logic |
-| Govern | `skill:swe-compliance-checklist` | Phase gates, red/green proof, debt, docs, review, and Definition of Done | Cross-project orchestration |
-| Project to GitHub | `skill:rudi-swe-issue-loop` | Issue/PR delivery ledger and CI loop | Parent-plan dependency satisfaction in composed mode |
-| Review change | `skill:rudi-code-review` | Independent Standards, Spec, and Proof verdicts | Edits or repository-wide consolidation by default |
-| Review coherence | `skill:horizontal-engineering-review` | Semantic duplication, seam quality, and consolidation dispositions | Ordinary single-change review or Git cleanup |
-| Red-team | `skill:repo-red-team-review` | Adversarial repository risk review | Normal implementation acceptance |
-| Curate context | `skill:rudi-context-gardener` | Durable instruction placement and progressive disclosure | Runtime tools or live operational state |
-| Hand off | `skill:handoff` | A focused continuation brief with source identity, pending work, and next owner | Starting another session or accepting unfinished work |
-| Publish | `skill:publish-task-changes` | Task-owned stage/commit and separately authorized push/PR | Merge, deploy, or cleanup without explicit authority |
-| Close worktree | `skill:rudi-worktree-closeout` | Non-mutating disposition and closeout receipt | Cleanup or deletion |
-| Steward fleet | `skill:rudi-repo-steward` | Repository identity, leases, status truth, and continuous fleet stewardship | Product or architecture decisions |
+| Request | Registry package | Boundary |
+| --- | --- | --- |
+| Plan a feature or challenge an assumption | `skill:rudi-decision-frontier` | Explore the code, resolve decisions and stop at a plan. Prototypes, documentation edits and delegation each need authority. |
+| Trace a feature or map downstream impact | `skill:trace-feature-lineage` | Cite paths, active wiring and tests. Keep mapping read-only. |
+| Review a change or shared architecture | `skill:rudi-code-review` | Start with concrete findings. Preserve required independent acceptance checks. |
+| Run a formal checklist or an issue and PR ledger | `skill:swe-compliance-checklist` | Ledger writes and Git operations each require permission. |
+| Audit defensive controls | `skill:repo-red-team-review` | Keep the review local and read-only. |
+| Review durable instructions | `skill:rudi-context-gardener` | Separate recommendations from authorized edits. |
+| Propose chat assignments | `skill:plan-and-route` | Agree on destinations and model choices before dispatch. |
+| Coordinate delegated work | `skill:rudi-chief-of-staff` | Use one source of acceptance and reconcile attempts before retrying. |
+| Prepare a continuation note or runbook | `skill:handoff` | A transfer cannot expand authority. |
+| Publish a task-owned diff | `skill:publish-task-changes` | Stop at the authorized Git endpoint. |
+| Inspect a fleet or record worktree closeout | `skill:rudi-repo-steward` | A receipt cannot authorize deletion. |
 
-## Core Compositions
-
-### Ambiguous initiative
-
-`set-goal-and-execute` → `rudi-decision-frontier` → evidence probes →
-`map-change-impact` → guarded Chief-of-Staff promotion.
-
-### Behavior-bearing change
-
-Chief task node → `swe-compliance-checklist` → red/green implementation →
-`rudi-code-review` → focused confirmation → accepted evidence.
-
-### GitHub delivery
-
-Accepted task contract → `rudi-swe-issue-loop` in standalone or composed mode →
-CI/review evidence → `publish-task-changes` at the explicitly requested endpoint.
-
-### Repository closure
-
-Accepted integration → `rudi-worktree-closeout` receipt → Repo Steward lifecycle
-state. Archive eligibility and cleanup approval are not proof of cleanup.
+The [migration table](skill-catalog.md#moving-to-the-consolidated-skills)
+maps former entrypoints to the current packages. With the example naming
+policy, use `$plan-feature` for a conversational plan. Without aliases, use
+`$rudi-decision-frontier`. The durable decision record remains optional.
+Promotion creates proposed nodes and grants no implementation permission.
 
 ## Shared context and continuity
 
@@ -90,19 +65,3 @@ already loaded chat context, install a release, or deploy a service.
    Standards, Spec, and Proof.
 6. Git operations, publication, deployment, external writes, and cleanup remain
    separate explicit authority gates.
-
-## Selection Guide
-
-- If the task is already precise, skip Decision Frontier and start with impact
-  mapping or the appropriate implementation workflow.
-- If the cause is unknown, diagnose before editing.
-- If one uncertainty is expensive to debate but cheap to test, prototype it.
-- If another person owns missing knowledge, send a questionnaire rather than
-  guessing.
-- If alternatives are hard to compare in prose, use Decision Canvas.
-- If work is dependent, resumable, cross-project, or multi-agent, use Chief of
-  Staff; do not create a second orchestrator.
-- If work changes behavior, use SWE Compliance and independent Code Review.
-- If several changes expose repeated mechanisms, run Horizontal Engineering
-  Review without silently widening the current feature.
-- If the user has not asked to publish, stop after verified local delivery.

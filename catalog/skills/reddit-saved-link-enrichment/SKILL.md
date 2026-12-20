@@ -1,7 +1,7 @@
 ---
 name: "Saved Link Enrichment"
 description: "Enrich saved-link inboxes across Reddit, YouTube, TikTok and articles, with source extraction, concise notes and idempotent authorized Notion updates."
-version: 1.0.2
+version: 1.0.3
 category: data
 tags:
   - reddit

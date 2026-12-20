@@ -1,7 +1,7 @@
 ---
 name: "Brave Search Operator"
-description: "Operate Brave Search through RUDI's stack tools when a user asks for current web discovery supported by stack:brave-search. Read-only provider search with RUDI-mediated credentials and explicit storage-rights boundaries."
-version: 1.0.1
+description: "Use Brave Search for current web results when the user selects Brave or the task requires its search API. Keep searches read-only."
+version: 1.0.2
 category: "web"
 tags:
   - rudi

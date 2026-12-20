@@ -1,0 +1,4 @@
+interface:
+  display_name: "Managed AI"
+  short_description: "Review context and approvals for a selected tenant"
+  default_prompt: "Use $managed-ai to review the selected tenant’s context and pending approvals."

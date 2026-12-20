@@ -1,7 +1,7 @@
 interface:
   display_name: "Codex Tasks"
-  short_description: "Control Codex Desktop tasks explicitly"
-  default_prompt: "Use $codex-tasks to inspect an exact task or perform one explicit Codex Desktop task-management command."
+  short_description: "Manage Codex chats, projects, and sidebar sections"
+  default_prompt: "Use $codex-tasks to create or organize my chats, projects, and sidebar sections, resolving exact targets and verifying each requested change."
 
 policy:
   allow_implicit_invocation: false

@@ -1,10 +1,10 @@
 ---
 name: Presentation Design
-description: Plan, create, or refine editorial business presentations with varied layouts, source-grounded content, and a supplied brand profile. Use when a user wants stronger PowerPoint composition, a reusable presentation standard, or a less boxy generated deck.
+description: "Plan or refine a business presentation using supplied sources and brand guidance. Vary layouts to match the editorial purpose of each slide."
 category: documents
 tags:
   - capability:design
-version: 1.0.1
+version: 1.0.2
 ---
 
 # Presentation Design

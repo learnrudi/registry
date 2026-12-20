@@ -1,7 +1,7 @@
 ---
-name: "Microsoft 365"
-description: "Read Outlook mail, extract XLSX/PDF attachments and send approved direct replies with files through Microsoft Graph on explicitly enabled accounts."
-version: 0.3.0
+name: "Outlook via Microsoft Graph"
+description: "Use Microsoft Graph for enabled Outlook accounts, attachment extraction and approved direct replies. Select the mailbox first. New messages and reply-all are unsupported."
+version: 0.3.1
 category: "communication"
 tags:
   - rudi
@@ -16,7 +16,7 @@ requires:
     - stack:microsoft-365
 ---
 
-# Microsoft 365 operator
+# Outlook via Microsoft Graph
 
 Use `stack:microsoft-365` for authorized Outlook reads and approved direct
 replies with attachments. Discover installed tools first. Versions before

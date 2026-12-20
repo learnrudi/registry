@@ -2,7 +2,7 @@
   "id": "stack:swe-engineering",
   "kind": "stack",
   "name": "SWE Engineering",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -32,11 +32,10 @@
     "operatorSkill": "skill:swe-compliance-checklist",
     "skills": [
       "skill:swe-compliance-checklist",
-      "skill:map-change-impact",
+      "skill:trace-feature-lineage",
       "skill:rudi-chief-of-staff",
-      "skill:horizontal-engineering-review",
-      "skill:rudi-repo-steward",
-      "skill:rudi-worktree-closeout"
+      "skill:rudi-code-review",
+      "skill:rudi-repo-steward"
     ]
   },
   "mcp": {

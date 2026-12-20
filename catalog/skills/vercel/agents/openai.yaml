@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vercel Operator"
+  short_description: "Inspect Vercel projects and deployments"
+  default_prompt: "Use $vercel to check the selected project’s latest deployment and report its status."

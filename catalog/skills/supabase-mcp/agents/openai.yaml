@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supabase MCP Operator"
+  short_description: "Use Supabase database and project tools"
+  default_prompt: "Use $supabase-mcp to inspect the selected Supabase project and report its database structure."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zoho Mail Operator"
+  short_description: "Search and manage the selected Zoho mailbox"
+  default_prompt: "Use $zoho-mail to find the requested thread in Zoho Mail and summarize its latest message."

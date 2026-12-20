@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word and Excel Extraction"
+  short_description: "Extract text and tables from Word and Excel"
+  default_prompt: "Use $ms-office to extract the relevant text and tables from this document or workbook."

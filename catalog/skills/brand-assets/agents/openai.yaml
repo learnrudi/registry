@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand Assets"
+  short_description: "Inspect, normalize or validate a selected brand asset"
+  default_prompt: "Use $brand-assets to inspect the supplied logo and identify required variants."

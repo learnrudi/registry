@@ -1,6 +1,6 @@
 {
   "name": "social-media-publisher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Social media MCP and unified publisher core",
   "type": "module",
   "main": "src/index.ts",

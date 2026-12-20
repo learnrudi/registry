@@ -1,0 +1,7 @@
+interface:
+  display_name: "Trace Feature Lineage"
+  short_description: "Map feature flows and data lineage"
+  default_prompt: "Use $trace-feature-lineage to trace this feature from user-visible entry point through runtime flow, data producers, live data, tests, and gaps."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Generator Operator"
+  short_description: "Generate video from a prompt or reference"
+  default_prompt: "Use $video-generator to check the requested video settings and generate the clip from my brief."

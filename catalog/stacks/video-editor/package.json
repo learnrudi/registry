@@ -1,6 +1,6 @@
 {
   "name": "@rudi/video-editor-stack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Comprehensive RUDI video editing stack for quick ffmpeg operations, structured runs, captions, rendering, and QA.",
   "type": "module",
   "main": "src/index.ts",

@@ -1,7 +1,7 @@
 ---
 name: Inline Editorial Markup
-description: Create static or interactive editorial markup documents with visible deletions, insertions, notes, accept/reject review controls, and clean-copy export. Use when a user asks for track-changes-style editing in HTML, Word-like review markup, inline redline proposals, transcript cleanup review, or an interactive editor for accepting changes.
-version: 1.0.1
+description: "Show edits to a draft or transcript as visible insertions, deletions and comments. Use for track-changes review, interactive decisions or clean-copy export."
+version: 1.0.2
 category: documents
 tags:
   - writing

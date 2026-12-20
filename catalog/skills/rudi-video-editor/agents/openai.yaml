@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Video Editor"
+  short_description: "Trim, caption, render and check video clips"
+  default_prompt: "Use $rudi-video-editor to inspect the source clip and prepare the requested edit for review."

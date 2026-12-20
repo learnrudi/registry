@@ -1,9 +1,10 @@
 ---
 name: business
-description: Navigate an organization's business context, map its authoritative sources, or prepare a source-linked review across business areas. Use for organization setup, business briefs, or requests spanning several domains.
-version: 1.0.0
+description: "Map an organization’s sources or find records across company, legal, operations, growth, product, education and research. Keep client and personal records separate."
+version: 1.1.0
 category: agents
 tags:
+  - operations
   - organizational-context
   - capability:retrieve
   - capability:review
@@ -18,20 +19,19 @@ instructions; no filesystem path, mailbox, vendor, or database is implicit.
 
 ## Domain vocabulary
 
-The following companion skills are optional, independently installable domain
-entrypoints. Installing this skill does not install them or connect providers.
+Read only the relevant guide. Finance and content remain optional, separately installed skills.
 
 | Entry | Responsibility |
 | --- | --- |
-| `$company` | Company context, governance routes, reusable templates |
+| [Company](references/company.md) | Company context, governance routes, reusable templates |
 | `$finance` | Financial source authority and evidence-backed review |
-| `$legal-and-corporate` | Agreement, corporate, and policy source |
-| `$operations` | Internal procedures, ownership, and operational follow-through |
+| [Legal and corporate](references/legal-and-corporate.md) | Agreement, corporate, and policy source |
+| [Operations](references/operations.md) | Internal procedures, ownership, and operational follow-through |
 | `$content-and-brand` | Brand authority and content production source |
-| `$education-and-programs` | Curriculum, programs, and delivery source |
-| `$growth-and-revenue` | Offers, sales, partnerships, and commercial context |
-| `$product-and-technology` | Product plans and implementation ownership |
-| `$research-and-intelligence` | Reusable research, citations, and freshness |
+| [Education and programs](references/education-and-programs.md) | Curriculum, programs, and delivery source |
+| [Growth and revenue](references/growth-and-revenue.md) | Offers, sales, partnerships, and commercial context |
+| [Product and technology](references/product-and-technology.md) | Product plans and implementation ownership |
+| [Research and intelligence](references/research-and-intelligence.md) | Reusable research, citations, and freshness |
 
 Load an installed domain skill when it applies, respecting local specialization.
 If absent, a bounded brief can use the selected domain's own instructions and

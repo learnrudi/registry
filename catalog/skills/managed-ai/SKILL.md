@@ -1,7 +1,7 @@
 ---
 name: "RUDI Managed AI Operator"
 description: "Operate the unified RUDI Managed AI platform through stack:managed-ai's authenticated, tenant-scoped API tools for bounded context, review candidates, approvals, and projection preparation."
-version: 1.0.1
+version: 1.0.2
 category: "agents"
 tags:
   - rudi
@@ -19,7 +19,7 @@ requires:
 Use `stack:managed-ai` as the agent-facing boundary for unified Managed AI
 context and review workflows. The stack-configured tenant is fixed. Never
 substitute standalone CRM tools, raw SQL, a PostgreSQL tunnel, or direct access
-to Admin-Mac runtime files.
+to the service host’s runtime files.
 
 ## Workflow
 

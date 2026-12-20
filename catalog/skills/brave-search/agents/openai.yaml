@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brave Search Operator"
+  short_description: "Find current web sources with Brave Search"
+  default_prompt: "Use $brave-search to find current sources on this topic and link the most useful results."

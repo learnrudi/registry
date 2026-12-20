@@ -1,0 +1,4 @@
+interface:
+  display_name: "Municode Public Codes Operator"
+  short_description: "Find reviewed Cincinnati zoning code sections"
+  default_prompt: "Use $municode to find the zoning code sections supported by this parcel’s verified zoning context."
