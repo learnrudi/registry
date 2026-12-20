@@ -95,31 +95,81 @@ Human-readable display name.
 "install": {
   "source": "download" | "npm" | "pip" | "system" | "catalog",
   "package": "pkg-name",           // npm/pip only
-  "path": "catalog/stacks/...",    // catalog only (optional, derived from id)
+  "path": "catalog/stacks/...",    // explicit for official stacks
   "platforms": { ... }             // download/system, or overrides
 }
 ```
 
 | Source | Used For | Required Fields |
 |--------|----------|-----------------|
-| `download` | Tarballs, zips from URLs | `platforms.{key}.url`, `platforms.{key}.checksum` |
+| `download` | Tarballs, zips from URLs | `platforms.{key}.url`, `platforms.{key}.checksum`, `platforms.{key}.extract.type` |
 | `npm` | npm packages | `package`, optionally `version` |
 | `pip` | pip packages | `package`, optionally `version` |
 | `system` | Pre-installed or OS package manager | `detect.command`, `installHints` recommended |
-| `catalog` | In-repo packages (stacks, skills, prompts) | `path` (optional, derived from `id`) |
+| `catalog` | In-repo packages (stacks, skills, prompts) | `path` matching the id for official stacks |
 
 ### Catalog Source
 
-For `source: "catalog"`, the payload lives inside the registry itself:
-- Installing = sync from registry cache → local install directory
-- If `path` omitted, derived from `id`:
-  - `stack:video-editor` → `catalog/stacks/video-editor`
-  - `skill:grill-with-docs` → `catalog/skills/grill-with-docs.md`
-  - bundled `skill:design-system-extractor` → `catalog/skills/design-system-extractor`
-  - `prompt:code-review` → `catalog/prompts/code-review.md`
-- Integrity handled at registry-release artifact level (no per-file checksum)
+Official stacks use `install.source` equal to `catalog` and an explicit
+`install.path` of `catalog/stacks/<slug>` for `stack:<slug>`. Stack platform
+overrides are unsupported. Bundled skills use `catalog/skills/<slug>`.
+The resolver still understands older catalog entries with derived paths.
+
+### Stack file inventory
+
+The compiler adds `inventory` only to official stack objects in the schema
+version `"2"` base and platform indexes. Keep it out of authored manifests.
+The complete object has exactly two fields, `version` equal to the number
+`1` and `files` containing a nonempty array. Each record has exactly three
+fields.
+
+| Field | Contract |
+| --- | --- |
+| `path` | Unique relative POSIX path below the stack folder |
+| `size` | Integer byte length of the original file |
+| `sha256` | Lowercase SHA-256 digest as 64 hex characters |
+
+Sort by JavaScript code units. Include `manifest.json` unchanged and hash
+raw bytes before any install-time normalization. Limit each stack to 4,096
+files, 32 MiB per file and 128 MiB total. Portable names use ASCII letters,
+digits, underscore, hyphen and dot. Start each segment with a letter, digit
+or underscore. Reject trailing dots, device names, case collisions including
+directory names, symlinks, traversal, URLs and local state. See
+[stack source selection](docs/stack-catalog.md#verification-and-release-identity).
+
+An inventory-aware consumer must verify every entry before replacing the
+installed stack. A missing or corrupt file, duplicate entry or unsupported
+inventory fails the install. Never retry such a failure as a legacy install.
+Older v2 indexes may lack the field during migration. Only explicit bounded
+legacy handling applies to those inputs. Publish compatible registry data
+before relying on new CLI behavior. Checksums bind bytes to an index and
+do not establish publisher identity.
 
 Catalog source must remain portable. Do not publish generated runtime state, local account state, dependency installs, downloaded media, rendered outputs, browser profiles, or private workflow artifacts under `catalog/`. Stack state belongs under `~/.rudi/state/stacks/{stack-id}` by default, and registry checks exclude forbidden stack-local paths such as `node_modules`, `runs`, `downloads`, `tmp`, `.chrome-profiles`, `.test-rudi`, `clips`, `output`, `outputs`, and `composer/public/media`.
+
+At the stack root, reserve `databases.json`, `accounts` and `config.local.json`
+for install-local state. Reject those names and their descendants. Reject
+private names such as `id_rsa`, `id_ed25519`, `token.json` and `credentials.json`
+in any path component. These checks ignore case and apply to both inventory
+paths and executable declarations.
+
+### Executable stack scripts
+
+An official stack package may carry `executablePaths` alongside `inventory`.
+For example, `"executablePaths": ["bin/launcher", "scripts/start.sh"]`.
+The compiler emits this field in all indexes only when the list is nonempty.
+It derives membership from Git mode `100755` on inventoried files and
+requires a shebang with an absolute interpreter path at the start of each
+script. A shebang alone does not grant execution. The three fields of each
+inventory file record remain unchanged.
+
+Paths must be unique, relative, strictly sorted in the same order as the
+inventory and present in that inventory. Reject non-stack declarations,
+missing inventories, empty lists, unknown paths and numeric modes. Never
+author either generated field in a manifest. On POSIX, the consumer may
+create only the verified listed scripts with mode `0755` subject to umask.
+Other files remain nonexecutable. Older indexes may omit the field and
+older clients may ignore it.
 
 ## Package Lifecycle
 
@@ -225,7 +275,9 @@ A platform can override `source` (e.g., system on mac, download on win):
   },
   "win32-x64": {
     "source": "download",
-    "url": "https://..."
+    "url": "https://...",
+    "checksum": { "algo": "sha256", "value": "..." },
+    "extract": { "type": "zip" }
   }
 }
 ```
@@ -241,8 +293,16 @@ When resolving a package for installation, the resolver MUST follow these steps:
 1. Try exact match: darwin-arm64
 2. Try OS only: darwin
 3. Try default: default
-4. If no match: error (platform unsupported)
+4. No download match means the target is unsupported
 ```
+
+The base index retains every canonical package. Each generated target index
+omits unmatched downloads, their aliases and their contribution to total and
+per-kind counts. A selected download must supply a usable HTTPS URL without
+credentials, a nonzero SHA-256 checksum and a supported `extract.type`.
+A malformed selection fails the
+build before any index is written. System packages can still override their
+source to download on a matching platform.
 
 ### 2. Field Merge Order
 ```
@@ -272,7 +332,8 @@ Given this manifest:
         "source": "download",
         "delivery": "remote",
         "url": "https://...",
-        "checksum": {...}
+        "checksum": {...},
+        "extract": { "type": "zip" }
       }
     }
   }
@@ -280,7 +341,7 @@ Given this manifest:
 ```
 
 **On darwin-arm64:** effective = `{ source: "system", delivery: "system", preinstalled: true }`
-**On win32-x64:** effective = `{ source: "download", delivery: "remote", url: "...", checksum: {...} }`
+**On win32-x64:** effective = `{ source: "download", delivery: "remote", url: "...", checksum: {...}, extract: { type: "zip" } }`
 
 ---
 
@@ -342,6 +403,11 @@ Given this manifest:
 ---
 
 ## Extraction
+
+Each effective download requires an explicit `extract.type`, including
+downloads inherited from the top-level source and platform overrides.
+Use `raw` for a file needing no unpacking. An absent extraction setting is
+invalid even when a lower-priority platform entry would be valid.
 
 ```json
 "extract": {
@@ -731,11 +797,11 @@ Validation applies to the **effective resolved config** (after platform merge):
 
 | Effective Source | Required | Recommended |
 |------------------|----------|-------------|
-| `download` | `url`, `checksum`, pinned `version` | `extract`, `detect` |
+| `download` | `url`, `checksum`, `extract.type`, pinned `version` | `detect` |
 | `npm` | `package` | `version` (warn if "latest") |
 | `pip` | `package` | `version` (warn if "latest") |
 | `system` | `detect.command` | `installHints`, `preinstalled` |
-| `catalog` | (none, path derived from id) | explicit `path` |
+| `catalog` | canonical `path` for official stacks | explicit `path` |
 
 ### By Kind
 
@@ -750,7 +816,7 @@ Validation applies to the **effective resolved config** (after platform merge):
 
 ### Conditional Rules
 
-1. **If effective `source == "download"`**: `checksum` required, `version` must be pinned (not "latest")
+1. **Effective downloads** require a pinned version, HTTPS URL, SHA-256 checksum and supported extraction type.
 2. **If effective `source == "system"`**: `detect.command` required
 3. **If effective `source in ("npm", "pip")`**: `package` required, warn if `version == "latest"`
 4. **If effective `source == "catalog"`**: no checksum required (registry-level integrity)

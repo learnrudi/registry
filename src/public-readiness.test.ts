@@ -102,6 +102,17 @@ describe("validatePublicReadiness", () => {
     expect(report.summary.errors).toBeGreaterThanOrEqual(4);
   });
 
+  it("flags tracked install state and private directory names before publication", async () => {
+    const state = "catalog/stacks/demo/Accounts/demo/profile.json";
+    const key = "catalog/stacks/demo/src/ID_RSA/item.json";
+    await writeText(path.join(tmpDir, state), "invalid private JSON fixture");
+    await writeText(path.join(tmpDir, key), "fixture");
+    const report = await validatePublicReadiness(tmpDir, { trackedFiles: new Set([state, key]) });
+    expect(report.issues).toContainEqual(expect.objectContaining({ code: "forbidden-catalog-artifact", path: state }));
+    expect(report.issues).toContainEqual(expect.objectContaining({ code: "secret-like-file", path: key }));
+    expect(report.issues.map(issue => issue.code)).not.toContain("catalog-json-invalid");
+  });
+
   it("reports tracked runtime artifacts inside catalog stack payloads", async () => {
     await writeJson(path.join(tmpDir, "index.json"), {
       schemaVersion: "2",

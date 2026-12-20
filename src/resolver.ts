@@ -5,6 +5,8 @@
  * by applying platform-specific overrides and precedence rules.
  */
 
+import { isPortableStackPath } from "./catalog-artifacts.js";
+
 // =============================================================================
 // Types
 // =============================================================================
@@ -126,7 +128,14 @@ export interface Mcp {
   cwd?: string;
 }
 
+export interface StackInventory {
+  version: 1;
+  files: Array<{ path: string; size: number; sha256: string }>;
+}
+
 export interface Package {
+  inventory?: StackInventory;
+  executablePaths?: string[];
   id: string;
   kind: Kind;
   name: string;
@@ -179,9 +188,7 @@ function candidates(os: OS, arch: Arch): PlatformKey[] {
  * Deep merge with "platform overrides win" semantics
  */
 function merge<T extends object>(base: T, over: Partial<T>): T {
-  const out: Record<string, unknown> = Array.isArray(base)
-    ? [...base]
-    : { ...base };
+  const out: Record<string, unknown> = Object.fromEntries(Object.entries(base));
 
   for (const [k, v] of Object.entries(over)) {
     if (v !== undefined && v !== null) {
@@ -210,12 +217,18 @@ function merge<T extends object>(base: T, over: Partial<T>): T {
  */
 export function resolve(pkg: Package, ctx: ResolveContext): ResolvedPackage {
   const plats = pkg.install.platforms ?? {};
+  if (typeof plats !== "object" || Array.isArray(plats)) {
+    throw new PolicyError(pkg.id, "downloads must define install.platforms");
+  }
   let plat: PlatformSpec | undefined;
   let platformKey: PlatformKey | undefined;
   const keysTried = candidates(ctx.os, ctx.arch);
 
   for (const key of keysTried) {
-    if (plats[key]) {
+    if (Object.hasOwn(plats, key)) {
+      if (!plats[key] || typeof plats[key] !== "object" || Array.isArray(plats[key])) {
+        throw new PolicyError(pkg.id, "Invalid platform definition for " + key);
+      }
       plat = plats[key];
       platformKey = key;
       break;
@@ -317,12 +330,31 @@ export function resolveToolSurface(pkg: Package, toolName: string): Surface {
   return "local-only";
 }
 
+function assertExecutablePaths(pkg: Package): void {
+  if (!Object.hasOwn(pkg, "executablePaths")) return;
+  const { inventory, executablePaths } = pkg;
+  if (pkg.kind !== "stack" || inventory?.version !== 1 || !Array.isArray(inventory.files)
+      || !Array.isArray(executablePaths) || executablePaths.length === 0
+      || executablePaths.length > inventory.files.length) {
+    throw new PolicyError(pkg.id, "executablePaths requires a nonempty list and a stack inventory");
+  }
+  const known = new Set(inventory.files.map(file => file.path));
+  let previous = "";
+  for (const file of executablePaths) {
+    if (typeof file !== "string" || file <= previous || !known.has(file) || !isPortableStackPath(file)) {
+      throw new PolicyError(pkg.id, "executablePaths must be sorted unique portable inventory paths");
+    }
+    previous = file;
+  }
+}
+
 /**
  * Validate effective policy constraints that JSON Schema can't express
  */
 export function assertEffectivePolicy(resolved: ResolvedPackage): void {
   const { id, kind, version, install, delivery, detect } = resolved;
 
+  assertExecutablePaths(resolved);
   const deprecation = resolved.lifecycle?.deprecation;
   if (deprecation?.replacementId === id) {
     throw new PolicyError(
@@ -365,23 +397,33 @@ export function assertEffectivePolicy(resolved: ResolvedPackage): void {
       throw new PolicyError(id, `downloads cannot use version=latest`);
     }
 
+    if (!install.platforms || !Object.keys(install.platforms).length) {
+      throw new PolicyError(id, "downloads must define install.platforms");
+    }
     // Check effective platform has url + checksum
     const plat = resolved._resolved.platform;
     if (plat) {
-      if (!plat.url) {
+      const url = typeof plat.url === "string" ? URL.parse(plat.url) : null;
+      if (!url || url.protocol !== "https:" || url.username || url.password
+        || !/^https:\/\/[^/]/.test(plat.url!) || /[\\\s]/.test(plat.url!)) {
         throw new PolicyError(
           id,
           `download requires url on platform ${resolved._resolved.platformKey}`
         );
       }
-      if (!plat.checksum) {
+      if (plat.checksum?.algo !== "sha256" || typeof plat.checksum.value !== "string"
+        || !/^(?!0{64})[a-f0-9]{64}$/i.test(plat.checksum.value)) {
         throw new PolicyError(
           id,
           `download requires checksum on platform ${resolved._resolved.platformKey}`
         );
       }
-    } else if (!install.platforms) {
-      throw new PolicyError(id, `downloads must define install.platforms`);
+      const extract = plat.extract;
+      if (!extract || !["raw", "zip", "tar.gz", "tar.xz"].includes(extract.type)
+        || (extract.strip !== undefined && (!Number.isSafeInteger(extract.strip) || extract.strip < 0))
+        || (extract.subdir !== undefined && !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(extract.subdir))) {
+        throw new PolicyError(id, "Invalid download extraction settings");
+      }
     }
   }
 
@@ -463,7 +505,7 @@ export function detectPlatform(): ResolveContext {
 
   let archNorm: Arch;
   if (arch === "arm64") archNorm = "arm64";
-  else if (arch === "x64" || arch === "amd64") archNorm = "x64";
+  else if (arch === "x64") archNorm = "x64";
   else throw new Error(`Unsupported architecture: ${arch}`);
 
   return { os, arch: archNorm };

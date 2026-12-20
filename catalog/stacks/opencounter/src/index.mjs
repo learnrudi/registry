@@ -38,7 +38,7 @@ const artifactStore = createOpenCounterArtifactStore({
   artifactDirectory: path.join(rudiHome, "artifacts", "opencounter")
 });
 const zoningCatalog = loadZoningCatalog(new URL(
-  "../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "./catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 ));
 const service = createOpenCounterService({

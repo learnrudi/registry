@@ -7,6 +7,7 @@ import fg from "fast-glob";
 import {
   CATALOG_PACKAGE_ARTIFACT_EXCLUDES,
   isForbiddenCatalogArtifact,
+  isForbiddenSecretFile,
 } from "./catalog-artifacts.js";
 
 const execFileAsync = promisify(execFile);
@@ -584,6 +585,8 @@ async function validateNoPlaceholderChecksums(root: string, issues: PublicReadin
   });
 
   for (const file of files.sort()) {
+    // Report private paths by name only. Parse errors can contain file contents.
+    if (isForbiddenSecretFile(file) || isForbiddenCatalogArtifact(file)) continue;
     try {
       const parsed = await readJsonFile(path.join(root, file));
       scanPlaceholderChecksums(parsed, file, "", issues);
@@ -597,15 +600,6 @@ async function validateNoPlaceholderChecksums(root: string, issues: PublicReadin
       ));
     }
   }
-}
-
-function isForbiddenSecretFile(filePath: string): boolean {
-  const base = path.basename(filePath).toLowerCase();
-  if (base === ".env.example") return false;
-  if (base === ".env" || base.startsWith(".env.")) return true;
-  if (["credentials.json", "token.json", "state.json", "secrets.json"].includes(base)) return true;
-  if (/^client_secret.*\.json$/.test(base)) return true;
-  return /\.(pem|key|p12|pfx)$/.test(base);
 }
 
 async function validateNoSecretLikeFiles(root: string, issues: PublicReadinessIssue[]): Promise<void> {

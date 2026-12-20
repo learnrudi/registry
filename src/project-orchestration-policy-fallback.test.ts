@@ -14,7 +14,7 @@ import {
   writePlan,
   setupTmpDir,
   cleanupTmpDir,
-} from "./project-orchestration-policy.test.helpers";
+} from "./project-orchestration-policy.test.helpers.js";
 
 beforeEach(setupTmpDir);
 afterEach(cleanupTmpDir);

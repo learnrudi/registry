@@ -20,7 +20,7 @@ import {
 } from "../src/discovery-frontier-stability.mjs";
 
 const catalog = JSON.parse(readFileSync(new URL(
-  "../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "../src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 ), "utf8"));
 const catalogEntryId =

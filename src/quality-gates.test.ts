@@ -13,6 +13,7 @@ describe("registry quality workflow", () => {
     ]);
 
     const requiredCommands = [
+      "npm run typecheck",
       "npm test",
       "npm run build",
       "npm run validate:public -- --json",
@@ -50,6 +51,7 @@ describe("registry quality workflow", () => {
     expect(workflow).toContain("JSON.parse");
     expect(workflow).toContain("$GITHUB_ENV");
 
+    expect(packageJson.scripts.typecheck).toBe("tsc --noEmit");
     expect(packageJson.scripts?.["debt:scan"]).toBeTypeOf("string");
     expect(packageJson.scripts["debt:scan"].trim()).not.toBe("");
   });
@@ -62,6 +64,14 @@ describe("registry quality workflow", () => {
     expect(check).toBeGreaterThan(-1);
     expect(sync).toBeGreaterThan(check);
     expect(clean).toBeGreaterThan(sync);
+  });
+
+  it("requires release verification before packing and archives only tracked catalog source", async () => {
+    const pkg = JSON.parse(await fs.readFile("package.json", "utf8"));
+    expect(pkg.scripts.prepack).toBe(pkg.scripts["release:verify"]);
+    const workflow = await fs.readFile(".github/workflows/registry.yml", "utf8");
+    expect(workflow).toContain("git ls-files -z -- catalog schemas SCHEMA.md index.json");
+    expect(workflow).toContain("--null --files-from=-");
   });
 
   it("packages ESM stack runtime modules", async () => {

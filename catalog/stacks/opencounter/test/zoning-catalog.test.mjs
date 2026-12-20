@@ -7,7 +7,7 @@ import {
 } from "../src/zoning-catalog.mjs";
 
 const catalogUrl = new URL(
-  "../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "../src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 );
 

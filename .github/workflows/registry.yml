@@ -143,6 +143,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes bubblewrap ffmpeg poppler-utils
 
+      - name: Strict type check
+        run: npm run typecheck
+
       - name: Run tests
         run: npm test
 
@@ -245,22 +248,11 @@ jobs:
       - name: Create release tarball
         run: |
           mkdir -p release
-          tar -czf release/registry.tgz \
-            --exclude='*/.DS_Store' \
-            --exclude='*/node_modules/*' \
-            --exclude='*/runs/*' \
-            --exclude='*/downloads/*' \
-            --exclude='*/tmp/*' \
-            --exclude='*/.chrome-profiles/*' \
-            --exclude='*/.test-rudi/*' \
-            --exclude='*/composer/public/media/*' \
-            --exclude='*/clips/*' \
-            --exclude='*/output/*' \
-            --exclude='*/outputs/*' \
-            catalog/ \
-            schemas/ \
-            dist/ \
-            SCHEMA.md
+          set -o pipefail
+          git ls-files -z -- catalog schemas SCHEMA.md index.json |
+            tar -czf release/registry.tgz --null --files-from=- \
+              dist/release.json dist/catalog.sha256.json dist/index.json \
+              dist/index.{darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-x64}.json
           sha256sum release/registry.tgz > release/registry.tgz.sha256
 
       - name: Upload release artifacts

@@ -7,7 +7,7 @@ import { buildVerifiedObservationPortfolio } from
 import { loadZoningCatalog } from "../../src/zoning-catalog.mjs";
 
 export const catalog = loadZoningCatalog(new URL(
-  "../../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "../../src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 ));
 export const request = {

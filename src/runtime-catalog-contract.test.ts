@@ -52,13 +52,13 @@ describe("Node runtime catalog contract", () => {
 
     expect(shared).toMatchObject({
       id: "runtime:node",
-      version: "24.21.0",
+      version: "24.24.0",
     });
     const sharedHashes: Record<string, string> = {
-      "darwin-arm64": "bed7eea5325e1108f32ce5228ddd6a5f0f08a499ee42aa7442aea583702f6057",
-      "darwin-x64": "1462cb3b3046b815cf8ea436d3da450ec1a9f11dac7e5a46b0ada5305d7e8097",
-      "linux-arm64": "724282c3b43aec998aa9527380465b45d229e021b58035f5f4f63095eabfe5d5",
-      "linux-x64": "6e1db87ef58b8819e5d5402eff1536491b18edd8eb7bee5ef7897876e88dc5ff",
+      "darwin-arm64": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14",
+      "darwin-x64": "584e8ea7a28ae61bd74d550c23883026b6febf7c0def35588a0ff62128875272",
+      "linux-arm64": "b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8",
+      "linux-x64": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
     };
     expect(shared.bins).toEqual({
       node: { path: "bin/node" }, npm: { path: "bin/npm" }, npx: { path: "bin/npx" },
@@ -66,7 +66,7 @@ describe("Node runtime catalog contract", () => {
     expect(Object.keys(shared.install.platforms).sort()).toEqual(Object.keys(sharedHashes).sort());
     for (const [platform, checksum] of Object.entries(sharedHashes)) {
       expect(shared.install.platforms[platform]).toEqual({
-        url: `https://nodejs.org/dist/v24.21.0/node-v24.21.0-${platform}.tar.gz`,
+        url: `https://nodejs.org/dist/v24.24.0/node-v24.24.0-${platform}.tar.gz`,
         checksum: { algo: "sha256", value: checksum },
         extract: { type: "tar.gz", strip: 1 },
       });

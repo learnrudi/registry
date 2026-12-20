@@ -12,8 +12,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import fg from "fast-glob";
+import { readCatalogSource, withInventories } from "./catalog-source.js";
 
 import {
   resolve,
@@ -28,10 +29,6 @@ import {
   discoverCatalogPackages,
   type CatalogPackageFile,
 } from "./catalog.js";
-import {
-  CATALOG_ARTIFACT_IGNORE,
-  CATALOG_PAYLOAD_PATTERNS,
-} from "./catalog-artifacts.js";
 import { RELEASE_ARTIFACTS } from "./release-provenance.js";
 
 // =============================================================================
@@ -114,8 +111,6 @@ function resolveSourceRevision(): string {
   }).trim().toLowerCase();
 }
 
-const GENERATED_AT = resolveGeneratedAt();
-const SOURCE_REVISION = resolveSourceRevision();
 const SOURCE_REPOSITORY = "https://github.com/learnrudi/registry";
 
 // =============================================================================
@@ -136,7 +131,7 @@ async function hashFile(file: string): Promise<string> {
 // Index Building
 // =============================================================================
 
-function buildBaseIndex(manifests: CatalogPackageFile[]): RegistryIndex {
+function buildBaseIndex(manifests: CatalogPackageFile[], generatedAt: string): RegistryIndex {
   const packages: Record<string, Package> = {};
   const aliases = Object.fromEntries(buildAliasMap(manifests.map(item => item.manifest)));
   const byKind: Record<string, number> = {};
@@ -152,7 +147,7 @@ function buildBaseIndex(manifests: CatalogPackageFile[]): RegistryIndex {
   return {
     $schema: SCHEMA_URL,
     schemaVersion: "2",
-    generatedAt: GENERATED_AT,
+    generatedAt,
     stats: {
       total: manifests.length,
       byKind,
@@ -164,17 +159,19 @@ function buildBaseIndex(manifests: CatalogPackageFile[]): RegistryIndex {
 
 function buildPlatformIndex(
   manifests: CatalogPackageFile[],
-  ctx: ResolveContext
+  ctx: ResolveContext,
+  generatedAt: string,
 ): PlatformIndex {
   const packages: Record<string, ResolvedPackage> = {};
   const aliases: Record<string, string> = Object.create(null);
   const byKind: Record<string, number> = {};
   const errors: string[] = [];
 
-  for (const { manifest, path: filePath } of manifests) {
+  for (const { manifest } of manifests) {
     try {
       const resolved = resolve(manifest, ctx);
       assertEffectivePolicy(resolved);
+      if (resolved.install.source === "download" && !resolved._resolved.platform) continue;
 
       packages[manifest.id] = resolved;
 
@@ -200,7 +197,7 @@ function buildPlatformIndex(
   return {
     $schema: SCHEMA_URL,
     schemaVersion: "2",
-    generatedAt: GENERATED_AT,
+    generatedAt,
     platform: `${ctx.os}-${ctx.arch}`,
     stats: {
       total: Object.keys(packages).length,
@@ -215,20 +212,7 @@ function buildPlatformIndex(
 // Catalog Hash Tree
 // =============================================================================
 
-async function buildCatalogHash(): Promise<CatalogHash> {
-  const files = await fg(CATALOG_PAYLOAD_PATTERNS, {
-    dot: true,
-    onlyFiles: true,
-    cwd: process.cwd(),
-    ignore: CATALOG_ARTIFACT_IGNORE,
-  });
-
-  const hashes: Record<string, string> = {};
-
-  for (const file of files.sort()) {
-    hashes[file] = await hashFile(file);
-  }
-
+function buildCatalogHash(hashes: Record<string, string>, generatedAt: string): CatalogHash {
   // Compute root hash (hash of all hashes)
   const allHashes = Object.entries(hashes)
     .map(([k, v]) => `${k}:${v}`)
@@ -236,7 +220,7 @@ async function buildCatalogHash(): Promise<CatalogHash> {
   const root = crypto.createHash("sha256").update(allHashes).digest("hex");
 
   return {
-    generatedAt: GENERATED_AT,
+    generatedAt,
     algorithm: "sha256",
     files: hashes,
     root,
@@ -247,25 +231,26 @@ async function buildCatalogHash(): Promise<CatalogHash> {
 // Main
 // =============================================================================
 
+export async function compileCatalog(root: string, generatedAt: string) {
+  const source = await readCatalogSource(root);
+  const entries = await discoverCatalogPackages(root, source.hashes);
+  const manifests = withInventories(entries, source.stacks);
+  assertCatalogReferences(manifests, { canonicalSkills: true, canonicalStacks: true });
+  if (!manifests.length) throw new Error("No tracked catalog packages found");
+
+  // Resolve every target before writing any output. Verification independently
+  // repeats this step against the current catalog and compares all artifacts.
+  return {
+    baseIndex: buildBaseIndex(manifests, generatedAt),
+    platformIndexes: PLATFORMS.map(ctx => buildPlatformIndex(manifests, ctx, generatedAt)),
+    catalogHash: buildCatalogHash(source.hashes, generatedAt),
+  };
+}
+
 async function main() {
   console.log("RUDI Registry Compiler\n");
-
-  // Discover manifests
-  console.log("Discovering catalog packages...");
-  const manifests = await discoverCatalogPackages();
-  assertCatalogReferences(manifests, { canonicalSkills: true, canonicalStacks: true });
-  console.log(`Found ${manifests.length} package(s)\n`);
-
-  if (manifests.length === 0) {
-    console.log("No catalog packages found. Nothing to compile.");
-    process.exit(0);
-  }
-
-  // Build base index
-  console.log("Building base index...");
-  const baseIndex = buildBaseIndex(manifests);
-  // Validate every target before publishing any part of the new index set.
-  const platformIndexes = PLATFORMS.map(ctx => buildPlatformIndex(manifests, ctx));
+  const sourceRevision = resolveSourceRevision();
+  const { baseIndex, platformIndexes, catalogHash } = await compileCatalog(process.cwd(), resolveGeneratedAt());
   await writeJson("dist/index.json", baseIndex);
   console.log(`  → dist/index.json (${baseIndex.stats.total} packages)`);
 
@@ -279,7 +264,6 @@ async function main() {
 
   // Build catalog hash tree
   console.log("\nBuilding catalog hash tree...");
-  const catalogHash = await buildCatalogHash();
   await writeJson("dist/catalog.sha256.json", catalogHash);
   console.log(`  → dist/catalog.sha256.json (${Object.keys(catalogHash.files).length} files)`);
   console.log(`  → root: ${catalogHash.root.slice(0, 16)}...`);
@@ -308,7 +292,7 @@ async function main() {
     provenance: {
       source: {
         repository: SOURCE_REPOSITORY,
-        revision: SOURCE_REVISION,
+        revision: sourceRevision,
       },
       catalog: {
         algorithm: catalogHash.algorithm,
@@ -321,7 +305,9 @@ async function main() {
   console.log(`\n  → dist/release.json`);
 }
 
-main().catch((e) => {
-  console.error(e instanceof Error ? e.stack : e);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e instanceof Error ? e.stack : e);
+    process.exit(1);
+  });
+}

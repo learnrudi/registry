@@ -82,19 +82,25 @@ describe("verification group signal boundaries", () => {
   const platform = Object.getOwnPropertyDescriptor(process, "platform")!;
   const getuid = Object.getOwnPropertyDescriptor(process, "getuid");
   const groupId = 12345;
-  let kill: ReturnType<typeof vi.spyOn<typeof process, "kill">>;
+  const spyKill = () => vi.spyOn(process, "kill");
+  let kill: ReturnType<typeof spyKill>;
+
+  type InspectGroup = (
+    command: string,
+    args: string[],
+    options: childProcess.SpawnSyncOptionsWithStringEncoding,
+  ) => childProcess.SpawnSyncReturns<string | Buffer>;
+  const inspectGroup = vi.mocked<InspectGroup>(childProcess.spawnSync);
 
   function psResult(stdout: string, status = 0, stderr = "") {
     const result = { pid: 1, output: [], stdout, stderr, status, signal: null };
-    return vi.mocked(childProcess.spawnSync).mockImplementation(
-      (() => result) as typeof childProcess.spawnSync
-    );
+    return inspectGroup.mockReturnValue(result);
   }
 
   beforeEach(() => {
     Object.defineProperty(process, "platform", { ...platform, value: "darwin" });
     Object.defineProperty(process, "getuid", { configurable: true, value: () => 501 });
-    kill = vi.spyOn(process, "kill").mockImplementation(() => {
+    kill = spyKill().mockImplementation(() => {
       throw Object.assign(new Error("synthetic kill EPERM"), { code: "EPERM" });
     });
   });
@@ -155,12 +161,12 @@ describe("verification group signal boundaries", () => {
 
   it.each([
     { error: Object.assign(new Error("timed out"), { code: "ETIMEDOUT" }) },
-    { signal: "SIGTERM" },
+    { signal: "SIGTERM" as const },
     { stdout: Buffer.from("") },
   ])("rejects unknown or interrupted inspection metadata", (override) => {
-    vi.mocked(childProcess.spawnSync).mockImplementation((() => ({
+    inspectGroup.mockImplementation(() => ({
       pid: 1, output: [], stdout: "", stderr: "", status: 1, signal: null, ...override,
-    })) as typeof childProcess.spawnSync);
+    }));
     expect(signalVerificationProcessGroup(groupId, "SIGKILL")).toBeInstanceOf(Error);
   });
 

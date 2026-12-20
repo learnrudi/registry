@@ -20,7 +20,7 @@ const CORRECTED_RM_12_ADDRESS =
 const PORTABLE_STORAGE_PROJECT = "opencounter:project:2820098";
 
 const catalog = loadZoningCatalog(new URL(
-  "../catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
+  "../src/catalog/cincinnati-opencounter-zoning-use-catalog-v1.json",
   import.meta.url
 ));
 const discoveryDefinition = JSON.parse(readFileSync(new URL(

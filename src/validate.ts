@@ -12,11 +12,13 @@
  */
 
 import fs from "node:fs/promises";
-import Ajv from "ajv";
+import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
+import { readCatalogSource } from "./catalog-source.js";
 
 import {
   resolve,
+  detectPlatform,
   assertEffectivePolicy,
   type Package,
   type ResolveContext,
@@ -32,28 +34,6 @@ import {
 // Load schema (ESM with JSON import)
 const schemaPath = new URL("../schemas/package.schema.json", import.meta.url);
 const schema = JSON.parse(await fs.readFile(schemaPath, "utf8"));
-
-// =============================================================================
-// Platform Detection
-// =============================================================================
-
-function detectPlatform(): ResolveContext {
-  const platform = process.platform;
-  const arch = process.arch;
-
-  let os: "darwin" | "linux" | "win32";
-  if (platform === "darwin") os = "darwin";
-  else if (platform === "linux") os = "linux";
-  else if (platform === "win32") os = "win32";
-  else throw new Error(`Unsupported platform: ${platform}`);
-
-  let archNorm: "arm64" | "x64";
-  if (arch === "arm64") archNorm = "arm64";
-  else if (arch === "x64" || arch === "amd64") archNorm = "x64";
-  else throw new Error(`Unsupported architecture: ${arch}`);
-
-  return { os, arch: archNorm };
-}
 
 // =============================================================================
 // Validation
@@ -109,10 +89,11 @@ async function main() {
 
   // Setup AJV (strict: false for conditional schemas with cross-references)
   const ajv = new Ajv({ allErrors: true, strict: false });
-  addFormats(ajv);
+  addFormats.default(ajv);
   const validate = ajv.compile(schema);
 
-  // Find v2 manifests and Markdown skills
+  // Validate tracked source (including script modes) before parsing package metadata.
+  const { hashes } = await readCatalogSource(process.cwd());
   const files = await discoverCatalogPackageFiles();
 
   if (files.length === 0) {
@@ -131,7 +112,7 @@ async function main() {
   for (const file of files) {
     let item: CatalogPackageFile;
     try {
-      item = await readCatalogPackage(file);
+      item = await readCatalogPackage(file, process.cwd(), hashes[file]);
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       const packageError = error instanceof CatalogPackageError ? error : undefined;

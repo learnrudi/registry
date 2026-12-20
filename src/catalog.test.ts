@@ -52,6 +52,13 @@ afterEach(async () => {
 });
 
 describe("catalog package discovery", () => {
+  it("rejects misdirected stack installs at the canonical validation boundary", async () => {
+    const packages = await discoverCatalogPackages();
+    const stack = packages.find(item => item.manifest.kind === "stack")!;
+    stack.manifest.install.path = "catalog/stacks/another";
+    expect(() => assertCatalogReferences(packages, { canonicalStacks: true })).toThrow(/install.path/);
+  });
+
   it("rejects non-primitive categories on authored stacks", async () => {
     const packages = await discoverCatalogPackages(path.resolve(import.meta.dirname, ".."));
     const stack = packages.find(item => item.manifest.id === "stack:vercel")!;
