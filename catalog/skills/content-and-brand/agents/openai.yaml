@@ -1,4 +1,4 @@
 interface:
-  display_name: "Content And Brand"
-  short_description: "Review organization context and source evidence"
-  default_prompt: "Use $content-and-brand to review the selected organization's sources and documented next steps."
+  display_name: "Content and Brand"
+  short_description: "Review brand guidance, content and prose"
+  default_prompt: "Use $content-and-brand to review this draft against its sources, brand guidance and reading order."

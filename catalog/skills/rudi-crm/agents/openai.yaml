@@ -1,0 +1,4 @@
+interface:
+  display_name: "CRM Engagement History"
+  short_description: "Find past engagements and correspondence"
+  default_prompt: "Use $rudi-crm to look up a historical engagement."

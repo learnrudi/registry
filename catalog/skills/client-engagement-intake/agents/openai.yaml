@@ -1,0 +1,4 @@
+interface:
+  display_name: "Client Engagement Intake"
+  short_description: "Identify engagement scope, records and open questions"
+  default_prompt: "Use $client-engagement-intake to summarize the selected engagement and flag missing evidence."

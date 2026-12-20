@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Whisper Operator"
+  short_description: "Transcribe audio locally with Whisper"
+  default_prompt: "Use $whisper to transcribe this recording locally and flag unclear passages."

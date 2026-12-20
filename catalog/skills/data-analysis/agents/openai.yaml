@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Analysis Operator"
+  short_description: "Analyze selected datasets with the RUDI stack"
+  default_prompt: "Use $data-analysis to inspect this dataset and summarize the patterns relevant to my question."

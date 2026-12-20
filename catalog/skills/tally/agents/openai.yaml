@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tally Forms Operator"
+  short_description: "Manage Tally forms and review submissions"
+  default_prompt: "Use $tally to create, manage, and analyze Tally forms and submissions."

@@ -1590,7 +1590,7 @@ export async function youtubeVideoUpload(
 // MCP SERVER
 // =============================================================================
 
-const server = new Server({ name: "social-media-publisher", version: "1.0.0" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "social-media-publisher", version: "1.0.1" }, { capabilities: { tools: {} } });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [

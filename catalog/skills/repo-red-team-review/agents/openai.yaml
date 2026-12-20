@@ -1,0 +1,7 @@
+interface:
+  display_name: "RUDI Repo Red-Team Review"
+  short_description: "Run RUDI evidence-backed repo red-team reviews"
+  default_prompt: "Use $repo-red-team-review as the RUDI Repo Red-Team Review skill to map attack surfaces, verify findings with evidence, and produce a red-team report."
+
+policy:
+  allow_implicit_invocation: false

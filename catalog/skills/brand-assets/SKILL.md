@@ -1,7 +1,7 @@
 ---
 name: "Brand Assets Operator"
 description: "Operate Brand Assets through RUDI's stack tools when a user asks to inspect, vectorize, normalize, compose, or validate raster-generated logo assets."
-version: 1.0.1
+version: 1.0.2
 category: "media"
 tags:
   - rudi

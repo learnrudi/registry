@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hamilton County Auditor Public Data Operator"
+  short_description: "Check Hamilton County ownership, values and sales"
+  default_prompt: "Use $hamilton-county-auditor to check the county record for this parcel’s owner, assessed value and recent sales."

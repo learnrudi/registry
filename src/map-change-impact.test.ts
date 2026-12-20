@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
-const skillRoot = path.join(repoRoot, "catalog/skills/map-change-impact");
+const skillRoot = path.join(repoRoot, "catalog/skills/trace-feature-lineage");
 
 async function readSkillFile(relativePath: string): Promise<string> {
   return fs.readFile(path.join(skillRoot, relativePath), "utf8");
@@ -12,7 +12,7 @@ async function readSkillFile(relativePath: string): Promise<string> {
 
 describe("Map Change Impact skill", () => {
   it("defines an evidence-backed, read-only change-impact workflow", async () => {
-    const skill = await readSkillFile("SKILL.md");
+    const skill = await readSkillFile("references/map-change-impact.md");
 
     expect(skill).not.toContain("[TODO");
     expect(skill).toMatch(/what file paths.*impacted/i);
@@ -25,7 +25,7 @@ describe("Map Change Impact skill", () => {
   });
 
   it("requires exact paths, ordered actions, risks, and proof commands", async () => {
-    const skill = await readSkillFile("SKILL.md");
+    const skill = await readSkillFile("references/map-change-impact.md");
 
     expect(skill).toContain("## Required output");
     expect(skill).toContain("| Priority | Path | Action | Why | Evidence | Risk |");
@@ -39,7 +39,7 @@ describe("Map Change Impact skill", () => {
   it("ships matching Codex interface metadata", async () => {
     const metadata = await readSkillFile("agents/openai.yaml");
 
-    expect(metadata).toContain('display_name: "Map Change Impact"');
-    expect(metadata).toContain("$map-change-impact");
+    expect(metadata).toContain('display_name: "Trace Feature Lineage"');
+    expect(metadata).toContain("$trace-feature-lineage");
   });
 });

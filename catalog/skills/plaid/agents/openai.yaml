@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plaid Operator"
+  short_description: "Check linked accounts, balances and transactions"
+  default_prompt: "Use $plaid to check the selected account’s balance and transaction coverage."

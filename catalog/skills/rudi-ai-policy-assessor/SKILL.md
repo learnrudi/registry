@@ -1,7 +1,7 @@
 ---
 name: RUDI AI Policy Assessor
-description: "Assess, score, and upgrade organizational AI acceptable-use policies using RUDI's completeness rubric. Use when reviewing a client AI policy, creating a gap report, comparing a draft against RUDI standards, advising on Claude/ChatGPT/Copilot connectors and data permissions, or turning current AI practices into a policy/training rollout."
-version: 1.0.2
+description: "Assess an organization’s AI acceptable-use policy against the RUDI rubric. Identify gaps in data permissions, connector access and training."
+version: 1.0.3
 category: documents
 tags:
   - rudi

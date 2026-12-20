@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slack Operator"
+  short_description: "Find Slack messages and manage conversations"
+  default_prompt: "Use $slack to find the relevant conversation and summarize the latest decisions with links."

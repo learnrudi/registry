@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Workspace Tools Operator"
+  short_description: "Use Google mail, calendars, files and documents"
+  default_prompt: "Use $google-workspace to check the selected Google Workspace account and find the requested item."

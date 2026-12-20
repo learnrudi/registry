@@ -1,0 +1,4 @@
+interface:
+  display_name: "macOS Automation Operator"
+  short_description: "Control Mac apps, Finder, Reminders and Shortcuts"
+  default_prompt: "Use $macos-automation to check which Mac and application are active before carrying out my request."

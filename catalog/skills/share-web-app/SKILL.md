@@ -1,7 +1,7 @@
 ---
 name: Share Web App
-description: Publish or privately preview a local vanilla, Vite, or React-Vite static app through RUDI Share when a user asks to share, publish, host, preview, or open an app on a tailnet-connected mobile device.
-version: 0.2.1
+description: "Preview or publish a local static, Vite or React-Vite app with RUDI Share. Verify the audience and permission before sharing."
+version: 0.2.2
 category: web
 tags:
   - sharing

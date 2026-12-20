@@ -1,7 +1,7 @@
 ---
 name: map-my-work
-description: Interview someone one focused question at a time to turn recurring work into a confirmed task and microstep map, matching Mermaid workflow, and one small reversible AI-assisted test. Use when a person wants to explain, document, hand off, or find responsible AI support for how work actually gets done; do not use it to execute the mapped workflow.
-version: 1.0.0
+description: "Interview someone one question at a time and map their recurring work in a table and Mermaid diagram. Propose a reversible test without executing the workflow."
+version: 1.0.1
 category: documents
 tags:
   - workflow-mapping
@@ -34,6 +34,3 @@ conversation, a written description, or a transcript.
 - Do not imply that every Copilot surface accepts the same attachment types or
   that this text file is an installed Copilot agent. If attachments are not
   supported, offer the portable text as pasteable instructions.
-
-The attendee-facing [README](README.md) explains how to use the portable file;
-it is distribution guidance, not a second copy of the workflow rules.

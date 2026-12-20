@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion Workspace Operator"
+  short_description: "Find and manage Notion pages and databases"
+  default_prompt: "Use $notion-workspace to search, create, and manage Notion pages and databases."

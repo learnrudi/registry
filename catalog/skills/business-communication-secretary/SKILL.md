@@ -1,7 +1,7 @@
 ---
 name: Business Communication Secretary
-description: Operate the business communication workflow by reconciling source connectors such as Gmail, sent mail, Calendar, and meeting transcripts into a Notion action board
-version: 1.0.1
+description: "Operate the business communication workflow by reconciling source connectors such as Gmail, sent mail, Calendar, and meeting transcripts into a Notion action board"
+version: 1.0.2
 category: communication
 icon: 📬
 tags:

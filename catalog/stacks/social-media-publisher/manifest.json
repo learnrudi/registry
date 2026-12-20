@@ -2,7 +2,7 @@
   "id": "stack:social-media-publisher",
   "kind": "stack",
   "name": "Social Media Publisher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -236,7 +236,7 @@
     "operatorSkill": "skill:social-media-publisher",
     "skills": [
       "skill:social-media-publisher",
-      "skill:shortform-publish-copy"
+      "skill:shortform-social-publish-package"
     ]
   },
   "mcp": {

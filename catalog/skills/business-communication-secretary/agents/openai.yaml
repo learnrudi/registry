@@ -1,0 +1,7 @@
+interface:
+  display_name: "Business Communication Secretary"
+  short_description: "Reconcile communications with an action board"
+  default_prompt: "Use $business-communication-secretary to review correspondence and propose updates to the selected action board."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Policy Review"
+  short_description: "Review AI policies with one consistent 12-element rubric"
+  default_prompt: "Use $rudi-ai-policy-assessor to assess this policy and prioritize its gaps."
+
+policy:
+  allow_implicit_invocation: false

@@ -26,14 +26,13 @@ test("package contract keeps the manual and tool surface portable", async () => 
     await fs.readFile(path.join(stackRoot, "manifest.json"), "utf8")
   );
   assert.equal(manifest.id, "stack:swe-engineering");
-  assert.equal(manifest.version, "0.5.0");
+  assert.equal(manifest.version, "0.5.1");
   assert.deepEqual(manifest.related.skills, [
     "skill:swe-compliance-checklist",
-    "skill:map-change-impact",
+    "skill:trace-feature-lineage",
     "skill:rudi-chief-of-staff",
-    "skill:horizontal-engineering-review",
+    "skill:rudi-code-review",
     "skill:rudi-repo-steward",
-    "skill:rudi-worktree-closeout",
   ]);
   assert.deepEqual(manifest.provides.tools, [
     "swe_manual_list",

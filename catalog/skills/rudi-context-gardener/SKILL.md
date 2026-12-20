@@ -1,7 +1,7 @@
 ---
 name: RUDI Context Gardener
-description: Audit and right-size durable agent instructions across AGENTS.md, CLAUDE.md, and other repository guidance. Use when instructions feel bloated, duplicated, contradictory, stale, host-specific, or poorly divided between global guidance, repository guidance, nested guidance, skills, configuration, and executable stacks.
-version: 1.1.1
+description: "Audit AGENTS.md, CLAUDE.md and related guidance for conflicting, duplicated or stale instructions. Recommend where each rule belongs."
+version: 1.1.2
 category: agents
 tags:
   - rudi

@@ -28,7 +28,7 @@ import { isTranscriptionVideoTool, runTranscriptionVideoTool, transcriptionVideo
 // =============================================================================
 
 const server = new Server(
-  { name: "video-editor", version: "1.0.0" },
+  { name: "video-editor", version: "1.0.1" },
   { capabilities: { tools: {} } }
 );
 

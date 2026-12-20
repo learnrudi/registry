@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Daily Writer"
+  short_description: "Draft a daily briefing from verified annotations"
+  default_prompt: "Use $rudi-rundown-writer to draft the selected edition from verified discovery annotations."

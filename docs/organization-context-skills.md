@@ -21,18 +21,16 @@ the agent; it is not a new runtime configuration format or an access-control
 service. Existing organizational conventions take precedence.
 
 `$business brief` uses the selected organization's records with source links and
-coverage. Optional domain skills provide more specific guidance; each is usable
-without installing the others. The router can still give a bounded local brief
-when a companion skill is absent, using the domain's own instructions.
+coverage. Choose a topic such as `$business operations` or `$business growth-and-revenue`.
+Company, legal, operations, education, growth, product and research guidance
+travel as references in the same bundle. Load only the relevant guide.
 
-To install the current suite explicitly:
+Finance and content remain independent packages. Install either only when
+needed, after checking for a private skill with the same name.
 
 ```bash
-for skill in business company finance legal-and-corporate operations \
-  content-and-brand education-and-programs growth-and-revenue \
-  product-and-technology research-and-intelligence; do
-  rudi install "skill:$skill" --sync-skills=codex,claude || break
-done
+rudi install skill:finance --sync-skills=codex,claude
+rudi install skill:content-and-brand --sync-skills=codex,claude
 ```
 
 Use `rudi search --all --skills --domain=organizational-context` for discovery.

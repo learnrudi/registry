@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF and Slide Images"
+  short_description: "Convert PDF pages or slides into images"
+  default_prompt: "Use $document-processor to export the selected pages as images and check their order and legibility."

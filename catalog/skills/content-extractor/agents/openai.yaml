@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Extractor Operator"
+  short_description: "Extract source material from articles and links"
+  default_prompt: "Use $content-extractor to extract the source material from these links and identify missing content."

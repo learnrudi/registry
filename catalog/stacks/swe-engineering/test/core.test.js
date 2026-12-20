@@ -71,7 +71,7 @@ test("manual read rejects path traversal and reads allowlisted documents", async
     "13-RUDI-Agentic-Engineering-Standard.md"
   );
   assert.match(agenticStandard.content, /RUDI Delivery Loop/);
-  assert.match(agenticStandard.content, /rudi-worktree-closeout/);
+  assert.match(agenticStandard.content, /closeout.*rudi-repo-steward/is);
 });
 
 test("manual search returns matching line references", async () => {

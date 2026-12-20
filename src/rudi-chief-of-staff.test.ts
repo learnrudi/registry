@@ -15,17 +15,17 @@ async function readSkillFile(relativePath: string): Promise<string> {
 
 describe("RUDI Chief of Staff skill", () => {
   it("defines an objective-driven, host-neutral crew workflow", async () => {
-    const skill = await readSkillFile("SKILL.md");
+    const skill = await readSkillFile("references/coordination.md");
 
     expect(skill).not.toContain("[TODO");
     expect(skill).toContain("## Prepare before dispatch");
-    expect(skill).toContain("references/crew-contract.md");
-    expect(skill).toContain("references/project-plan-contract.md");
-    expect(skill).toContain("references/worktree-isolation.md");
-    expect(skill).toContain("references/host-adapters.md");
+    expect(skill).toContain("crew-contract.md");
+    expect(skill).toContain("project-plan-contract.md");
+    expect(skill).toContain("worktree-isolation.md");
+    expect(skill).toContain("host-adapters.md");
     expect(skill).toMatch(/one writer per worktree/i);
     expect(skill).toMatch(/independent review/i);
-    expect(skill).toMatch(/rudi-worktree-closeout/i);
+    expect(skill).toMatch(/closeout procedure in `rudi-repo-steward`/i);
     expect(skill).toMatch(/rudi-decision-frontier/i);
     expect(skill).toMatch(/promotion is not readiness or dispatch/i);
     expect(skill).toMatch(/Repo Steward/i);
@@ -79,13 +79,13 @@ describe("RUDI Chief of Staff skill", () => {
 
   it("makes the portable project DAG authoritative without conflating execution surfaces", async () => {
     const [skill, contract, adapters] = await Promise.all([
-      readSkillFile("SKILL.md"),
+      readSkillFile("references/coordination.md"),
       readSkillFile("references/project-plan-contract.md"),
       readSkillFile("references/host-adapters.md"),
     ]);
 
     expect(skill).toMatch(/canonical DAG and acceptance ledger/i);
-    expect(skill).toMatch(/grill-with-docs-loop/);
+    expect(skill).toMatch(/independent documentation review/);
     expect(skill).toMatch(/swe-compliance-checklist/);
     expect(contract).toContain(".rudi/orchestration/plan.json");
     expect(contract).toContain(".rudi/orchestration/");
@@ -122,7 +122,7 @@ describe("RUDI Chief of Staff skill", () => {
 
   it("requires durable activation, exact model routing, resource checkpoints, and bounded review", async () => {
     const [skill, contract, adapters] = await Promise.all([
-      readSkillFile("SKILL.md"),
+      readSkillFile("references/coordination.md"),
       readSkillFile("references/project-plan-contract.md"),
       readSkillFile("references/host-adapters.md"),
     ]);
@@ -163,7 +163,7 @@ describe("RUDI Chief of Staff skill", () => {
 
   it("keeps decision promotion inside the authoritative plan contract", async () => {
     const [skill, contract] = await Promise.all([
-      readSkillFile("SKILL.md"),
+      readSkillFile("references/coordination.md"),
       readSkillFile("references/project-plan-contract.md"),
     ]);
 

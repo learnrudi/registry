@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQLite Operator"
+  short_description: "Inspect and query a local SQLite database"
+  default_prompt: "Use $sqlite to inspect this SQLite database and answer my question without changing it."

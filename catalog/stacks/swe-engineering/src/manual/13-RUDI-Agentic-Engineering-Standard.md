@@ -55,7 +55,7 @@ by repository policy or collision risk.
 
 ### 2. Map The Change
 
-The **RUDI Change Map** role is fulfilled by `skill:map-change-impact`. It names
+The **RUDI Change Map** role is fulfilled by the impact map in `skill:trace-feature-lineage`. It names
 Confirmed, Likely, and Conditional paths, callers, generated outputs,
 compatibility decisions, non-goals, ordered actions, and proof before edits.
 
@@ -88,7 +88,7 @@ assertions, and remain green through refactor and full verification.
 ### 5. Review Cross-Change Coherence
 
 The **RUDI Coherence Review** role is fulfilled by
-`skill:horizontal-engineering-review`. It evaluates shared-contract drift,
+the architecture review in `skill:rudi-code-review`. It evaluates shared-contract drift,
 repeated semantic mechanisms, superseded implementations, and consolidation
 obligations. It records one evidence-backed disposition: no action, standardize
 contract, consolidate implementation, retire, or investigate.
@@ -106,7 +106,7 @@ engineering gate or accepted coordination node.
 ### 7. Close Out Every Material Worktree
 
 The **RUDI Worktree Closeout** role is fulfilled by
-`skill:rudi-worktree-closeout`. It classifies the final worktree state, records
+the closeout procedure in `skill:rudi-repo-steward`. It classifies the final worktree state, records
 lineage and validation, preserves dirty or unaccepted evidence, and identifies
 retained, superseded, archive-eligible, or cleanup-pending work.
 
@@ -121,12 +121,12 @@ gate.
 
 | Role | Stable package ID | Owns | Must not own |
 |---|---|---|---|
-| RUDI Change Map | `skill:map-change-impact` | Blast radius, dependencies, compatibility, non-goals, proof plan | Implementation or Git effects |
+| RUDI Change Map | the impact map in `skill:trace-feature-lineage` | Blast radius, dependencies, compatibility, non-goals, proof plan | Implementation or Git effects |
 | RUDI Delivery Coordinator | `skill:rudi-chief-of-staff` | Decomposition, sequencing, routing, acceptance, lifecycle triggers | Engineering policy or Git cleanup |
 | RUDI Engineering Gate | `skill:swe-compliance-checklist` | Phase gates, risk, red-green proof, DoD, evidence bundle | Crew routing or worktree deletion |
-| RUDI Coherence Review | `skill:horizontal-engineering-review` | Architectural integrity and horizontal dispositions | Git integration or cleanup |
+| RUDI Coherence Review | the architecture review in `skill:rudi-code-review` | Architectural integrity and horizontal dispositions | Git integration or cleanup |
 | RUDI Repo Steward | `skill:rudi-repo-steward` | Git/worktree observation, leases, action and closeout ledgers | Automatic destructive cleanup |
-| RUDI Worktree Closeout | `skill:rudi-worktree-closeout` | Receipt contract, classification, preservation, cleanup readiness | Performing cleanup or granting approval |
+| RUDI Worktree Closeout | the closeout procedure in `skill:rudi-repo-steward` | Receipt contract, classification, preservation, cleanup readiness | Performing cleanup or granting approval |
 
 ---
 

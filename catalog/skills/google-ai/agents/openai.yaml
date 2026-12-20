@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google AI Suite Operator"
+  short_description: "Generate media with Google AI models"
+  default_prompt: "Use $google-ai to check which Google AI models support my requested media format."

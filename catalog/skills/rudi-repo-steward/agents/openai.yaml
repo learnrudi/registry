@@ -1,4 +1,4 @@
 interface:
-  display_name: "RUDI Repo Steward"
-  short_description: "Steward every Git repo beneath one folder"
-  default_prompt: "Use $rudi-repo-steward to enroll this folder, discover its Git repositories, and propose the next safe targeted actions."
+  display_name: "Repository Maintenance"
+  short_description: "Check repository fleets and worktree status"
+  default_prompt: "Use $rudi-repo-steward to report the current repository inventory and flag maintenance needs without changing it."

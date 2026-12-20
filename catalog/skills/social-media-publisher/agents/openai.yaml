@@ -1,0 +1,4 @@
+interface:
+  display_name: "Social Media Publisher Operator"
+  short_description: "Validate or publish approved social posts"
+  default_prompt: "Use $social-media-publisher to check the content and media for the selected platforms without posting."

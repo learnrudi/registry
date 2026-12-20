@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shortform Your-Words Script"
+  short_description: "Turn spoken ideas into scripts and prompter text"
+  default_prompt: "Use $shortform-your-words-script to turn this raw idea into a shortform script and teleprompter file."

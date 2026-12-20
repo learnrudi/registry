@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenCounter Cincinnati Guidance Operator"
+  short_description: "Check Cincinnati permit and zoning guidance"
+  default_prompt: "Use $opencounter to look up the relevant Cincinnati permit guidance for this address and intended use."

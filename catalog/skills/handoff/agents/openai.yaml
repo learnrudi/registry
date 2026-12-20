@@ -1,0 +1,7 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Prepare a continuation note or recovery runbook"
+  default_prompt: "Use $handoff to prepare a continuation note for the next session."
+
+policy:
+  allow_implicit_invocation: false

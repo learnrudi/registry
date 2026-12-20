@@ -1,0 +1,4 @@
+interface:
+  display_name: "Newsletter Extractor Operator"
+  short_description: "Extract email newsletters, links and feeds"
+  default_prompt: "Use $newsletter-extractor to extract the articles and original links from this newsletter or feed."

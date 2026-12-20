@@ -1,4 +1,4 @@
 interface:
-  display_name: "Compute Task"
-  short_description: "Review an identity-selected Compute job"
-  default_prompt: "Use $compute-task to prepare my job with an explicit identity, model and effort, then show the review before activation."
+  display_name: "Compute Jobs and Schedules"
+  short_description: "Review Compute jobs and manage schedules"
+  default_prompt: "Use $compute-task to inspect the selected job and show its schedule without changing it."

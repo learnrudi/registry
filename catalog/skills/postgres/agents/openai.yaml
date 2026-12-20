@@ -1,0 +1,4 @@
+interface:
+  display_name: "PostgreSQL Operator"
+  short_description: "Inspect schemas and query PostgreSQL databases"
+  default_prompt: "Use $postgres to inspect the selected database schema and answer my question with a read-only query."

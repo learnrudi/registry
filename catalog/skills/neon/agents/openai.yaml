@@ -1,0 +1,4 @@
+interface:
+  display_name: "Neon Operator"
+  short_description: "Manage Neon database projects and branches"
+  default_prompt: "Use $neon to list the relevant Neon projects and branches without exposing connection strings."

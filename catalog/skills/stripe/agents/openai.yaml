@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stripe Operator"
+  short_description: "Check Stripe products, prices and payment links"
+  default_prompt: "Use $stripe to check existing Stripe products, prices and links for the selected offer."

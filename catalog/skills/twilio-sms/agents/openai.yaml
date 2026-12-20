@@ -1,0 +1,4 @@
+interface:
+  display_name: "Twilio SMS Operator"
+  short_description: "Check Twilio messages and send approved texts"
+  default_prompt: "Use $twilio-sms to check recent messages for the specified number without sending a text."

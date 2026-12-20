@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shortform Social Publish Package"
+  short_description: "Prepare platform copy for approved short videos"
+  default_prompt: "Use $shortform-social-publish-package to prepare the platform files from the approved short video copy without uploading or posting."

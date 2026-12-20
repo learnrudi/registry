@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design System Extractor"
+  short_description: "Extract a website’s design system and copy"
+  default_prompt: "Use $design-system-extractor to extract this website’s visual system and show where each choice comes from."

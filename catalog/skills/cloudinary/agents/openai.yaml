@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloudinary Operator"
+  short_description: "Upload approved media and verify Cloudinary links"
+  default_prompt: "Use $cloudinary to check whether this media file is ready for a Cloudinary upload."

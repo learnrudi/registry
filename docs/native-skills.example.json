@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "skill:compute-task": {
+      "name": "compute-jobs-and-schedules"
+    },
+    "skill:content-extractor": {
+      "name": "content-extract"
+    },
+    "skill:document-processor": {
+      "name": "pdf-slide-images"
+    },
+    "skill:document-qa": {
+      "name": "document-layout-qa"
+    },
+    "skill:dwellow-mcp": {
+      "name": "dwellow-hosted-feasibility"
+    },
+    "skill:image-generator": {
+      "name": "image-generate"
+    },
+    "skill:microsoft-365": {
+      "name": "microsoft-graph-outlook"
+    },
+    "skill:ms-office": {
+      "name": "word-excel-extract"
+    },
+    "skill:otter-mcp": {
+      "name": "otter-meeting-transcripts"
+    },
+    "skill:reddit-saved-link-enrichment": {
+      "name": "enrich-link-inbox"
+    },
+    "skill:rudi-crm": {
+      "name": "crm-engagement-history"
+    },
+    "skill:rudi-decision-frontier": {
+      "name": "plan-feature"
+    },
+    "skill:rudi-processor": {
+      "name": "file-search-and-audit"
+    },
+    "skill:rudi-projects": {
+      "name": "rudi-projects-tools"
+    },
+    "skill:rudi-repo-steward": {
+      "name": "repo-maintenance"
+    },
+    "skill:rudi-rundown-writer": {
+      "name": "rudi-daily-writer"
+    },
+    "skill:site-planner": {
+      "name": "lot-site-planner"
+    },
+    "skill:speech-generator": {
+      "name": "speech-generate"
+    },
+    "skill:sports-stats": {
+      "name": "nba-stats"
+    },
+    "skill:video-generator": {
+      "name": "video-generate"
+    },
+    "skill:web-export": {
+      "name": "html-export-pdf-png"
+    },
+    "skill:company": {
+      "hosts": []
+    },
+    "skill:education-and-programs": {
+      "hosts": []
+    },
+    "skill:grill-with-docs": {
+      "hosts": []
+    },
+    "skill:grill-with-docs-loop": {
+      "hosts": []
+    },
+    "skill:growth-and-revenue": {
+      "hosts": []
+    },
+    "skill:horizontal-engineering-review": {
+      "hosts": []
+    },
+    "skill:legal-and-corporate": {
+      "hosts": []
+    },
+    "skill:map-change-impact": {
+      "hosts": []
+    },
+    "skill:operations": {
+      "hosts": []
+    },
+    "skill:product-and-technology": {
+      "hosts": []
+    },
+    "skill:research-and-intelligence": {
+      "hosts": []
+    },
+    "skill:rudi-decision-canvas": {
+      "hosts": []
+    },
+    "skill:rudi-diagnose": {
+      "hosts": []
+    },
+    "skill:rudi-human-runbook": {
+      "hosts": []
+    },
+    "skill:rudi-prototype": {
+      "hosts": []
+    },
+    "skill:rudi-stakeholder-questionnaire": {
+      "hosts": []
+    },
+    "skill:rudi-swe-issue-loop": {
+      "hosts": []
+    },
+    "skill:rudi-worktree-closeout": {
+      "hosts": []
+    },
+    "skill:set-goal-and-execute": {
+      "hosts": []
+    },
+    "skill:shortform-publish-copy": {
+      "hosts": []
+    },
+    "skill:synthetic-cadence-editor": {
+      "hosts": []
+    }
+  }
+}

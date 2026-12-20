@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML to PDF or PNG"
+  short_description: "Export HTML pages to PDF or PNG"
+  default_prompt: "Use $web-export to export this HTML in the requested format and verify the resulting files."

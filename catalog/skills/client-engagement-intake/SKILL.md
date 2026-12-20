@@ -1,7 +1,7 @@
 ---
 name: Client Engagement Intake
 description: "Portable client-intake fallback when no workspace-specific client skill exists; prefer that canonical client operator for managed workspaces."
-version: 1.0.2
+version: 1.0.3
 category: documents
 icon: 🧾
 tags:

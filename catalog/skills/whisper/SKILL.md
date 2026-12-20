@@ -1,7 +1,7 @@
 ---
 name: "Local Whisper Operator"
-description: "Transcribe audio locally with faster-whisper. No API key needed - runs on your machine."
-version: 1.0.1
+description: "Transcribe recordings with faster-whisper on the selected machine. Use for local speech recognition without an external transcription service."
+version: 1.0.2
 category: "media"
 tags:
   - rudi
@@ -15,58 +15,13 @@ requires:
 
 # Local Whisper Operator
 
-Use this skill as the host-native operating layer for `stack:whisper`.
-Translate the user's intent into the smallest safe sequence of stack tool calls,
-then verify and report the result.
+A request for local transcription keeps audio on the named machine. If
+Whisper is only on another host, do not transfer audio without permission.
 
-## When To Use
+Transcribe with faster-whisper on the verified host without an external transcription API.
 
-Transcribe audio locally with faster-whisper. No API key needed - runs on your machine.
+Verify the selected recording, model and language. Compare transcript coverage to the recording and mark unclear speech. Keep raw transcription distinct from edited text.
 
-Use the stack when the request needs these capabilities. Do not substitute
-invented results when the stack, a required secret, or a supporting service is
-unavailable.
+Use the live `stack:whisper` schema. Tool names include `whisper_transcribe`, `whisper_list_models`.
 
-## Workflow
-
-1. Identify the user's requested outcome, inputs, constraints, and whether the
-   action changes external state.
-2. Inspect the active MCP tool schema before calling a tool. The runtime schema
-   is authoritative for parameter names, required fields, and enums.
-3. Start with discovery, inspection, validation, preview, or dry-run tools when
-   the stack provides them.
-4. Use the fewest tool calls that can complete the request. Reuse returned IDs
-   and paths instead of guessing them.
-5. Before a destructive, irreversible, public, paid, or externally visible
-   action, obtain the user's confirmation unless they already authorized that
-   exact action.
-6. Validate tool results before using them as inputs to another call. Stop on
-   malformed results, explicit errors, missing required data, or partial
-   completion that makes the next action unsafe.
-7. Verify mutations with a read-back, status, inspection, or artifact check
-   when the stack supports one.
-8. Report what was attempted, what succeeded, what failed, and any output IDs,
-   URLs, or paths the user needs.
-
-## Stack Tools
-
-- `whisper_transcribe`
-- `whisper_list_models`
-
-Use only tools that are actually available in the active RUDI router. If the
-installed stack exposes a different tool set than this catalog version, report
-the mismatch and use the live tool schema only when doing so remains within the
-user's request.
-
-## Failure Behavior
-
-- Missing stack or tools: stop and ask the user to install, index, or integrate
-  `stack:whisper`; do not simulate a successful tool call.
-- Missing credentials or authorization: name the required setup without
-  printing secret values.
-- Invalid input: explain the rejected field or constraint and request only the
-  information needed to continue.
-- Tool or dependency failure: preserve successful prior work, avoid blind
-  retries of mutations, and report a safe retry or recovery step.
-- Partial completion: distinguish completed actions from pending or failed
-  actions so the user can recover without duplicating side effects.
+Require explicit authorization for external, irreversible, paid or destructive actions. Verify results and reconcile uncertain changes before retrying. Report access gaps and partial results without exposing credentials.

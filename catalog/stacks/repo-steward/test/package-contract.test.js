@@ -11,7 +11,7 @@ const closeoutContractPath = path.join(
   registryRoot,
   "catalog",
   "skills",
-  "rudi-worktree-closeout",
+  "rudi-repo-steward",
   "references",
   "receipt-contract.md"
 );
@@ -36,10 +36,11 @@ test("package contract keeps Repo Steward portable and non-mutating", async () =
   const closeoutContract = await fs.readFile(closeoutContractPath, "utf8");
 
   assert.equal(manifest.id, "stack:repo-steward");
-  assert.equal(manifest.version, "0.3.2");
+  assert.equal(manifest.version, "0.3.3");
   assert.deepEqual(manifest.requires, { binaries: ["git"], secrets: [] });
   assert.equal(manifest.related.operatorSkill, "skill:rudi-repo-steward");
-  assert.ok(manifest.related.skills.includes("skill:rudi-worktree-closeout"));
+  assert.ok(manifest.related.skills.includes("skill:swe-compliance-checklist"));
+  assert.match(skill, /references\/rudi-worktree-closeout\.md/);
   assert.ok(manifest.related.skills.includes("skill:github"));
   assert.deepEqual(manifest.provides.tools, [
     "repo_steward_preflight",
@@ -61,7 +62,7 @@ test("package contract keeps Repo Steward portable and non-mutating", async () =
     false
   );
   assert.equal(packageJson.scripts.verify, "npm test");
-  assert.equal(packageJson.version, "0.3.2");
+  assert.equal(packageJson.version, "0.3.3");
   assert.match(skill, /- stack:repo-steward/);
   assert.match(skill, /- stack:github/);
   assert.match(readme, /REPO_STEWARD_CONFIG_PATH/);

@@ -1,0 +1,4 @@
+interface:
+  display_name: "NBA Stats"
+  short_description: "Find NBA player stats, team ratings and splits"
+  default_prompt: "Use $sports-stats to look up the selected NBA player or team and verify the season and data source."

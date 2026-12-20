@@ -1,7 +1,7 @@
 ---
 name: "1Password Operator"
-description: "Check 1Password CLI access and find vault or item metadata for an authorized RUDI integration."
-version: 1.0.1
+description: "Check 1Password CLI access or locate vault and item metadata for an authorized integration. Keep secret values private."
+version: 1.0.2
 category: "data"
 tags: [rudi, operator, 1password, "capability:search", "provider:1password"]
 requires:

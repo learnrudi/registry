@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lot Site Planner"
+  short_description: "Preview and revise lot layouts in Site Planner"
+  default_prompt: "Use $site-planner to review the selected lot layout and preview potential improvements."

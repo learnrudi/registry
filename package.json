@@ -58,7 +58,9 @@
     "!catalog/skills/**/outputs/**",
     "README.md",
     "LICENSE",
-    "SCHEMA.md"
+    "SCHEMA.md",
+    "docs/skill-catalog.md",
+    "docs/native-skills.example.json"
   ],
   "devDependencies": {
     "@types/node": "^24.19.5",

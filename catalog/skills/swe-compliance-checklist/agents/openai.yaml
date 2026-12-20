@@ -1,0 +1,7 @@
+interface:
+  display_name: "SWE Compliance Checklist"
+  short_description: "Run required checks and record their evidence"
+  default_prompt: "Use $swe-compliance-checklist to prepare the required checks and evidence for this change."
+
+policy:
+  allow_implicit_invocation: false

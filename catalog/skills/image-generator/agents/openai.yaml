@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Generator Operator"
+  short_description: "Generate images from text or visual references"
+  default_prompt: "Use $image-generator to create an image from my brief and supplied references."

@@ -1,7 +1,7 @@
 ---
 name: Site Zoning Envelope Review
-description: Run the site-engine workflow through zoning and buildable-envelope review using either a local Pre Dev Intel checkout or the RUDI Dwellow MCP stack. Use when the user asks whether a parcel's zoning can be determined, how zoning feeds the site envelope, what the net buildable area or largest rectangle is, or when frontage review is needed before shell frontier, building type fit, or parking feasibility. Stop before building-type fit, shell frontier, parking feasibility, site-option-set, or concept generation unless the user explicitly asks to continue.
-version: 1.1.1
+description: "Check parcel zoning, frontage, buildable area and largest rectangles with the local site engine or hosted Dwellow. Stop before building fit or parking unless requested."
+version: 1.1.2
 category: data
 tags:
   - zoning
@@ -27,8 +27,7 @@ Choose the execution branch before running the workflow:
 1. Use **repo-native CLI mode** only when a current Pre Dev Intel checkout and
    its `site-engine` commands are present on the host.
 2. Otherwise use **RUDI MCP mode** through `stack:dwellow-mcp`.
-3. Do not assume `/Users/admin/Dev/pre-dev-intel/app` or any other absolute
-   checkout path exists.
+3. Resolve the actual checkout from the selected workspace.
 4. Do not mix artifacts from the two modes in one review unless their site
    identity and boundary hash are explicitly reconciled.
 
