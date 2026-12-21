@@ -1,7 +1,7 @@
 ---
 name: "RUDI Projects Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
-version: 0.9.1
+version: 0.9.2
 category: data
 tags:
   - planning
@@ -27,6 +27,8 @@ Use projects_prospects, projects_sequences, projects_pipeline or projects_delive
 Check the selected workspace and its explicit opt-in before discovery. Without configuration the server advertises tools but cannot access plans. Follow the installed stack's src/SHARING.md. A missing or ambiguous plan, unexpected identity, stale revision or inaccessible folder is a reason to stop the affected operation. Report incomplete coverage and preserve existing work. Do not create missing plans on navigation or retry a write without checking the result. Confirm before any destructive or externally visible action. Sharing, publishing, granting permissions, restarting services and contacting people require separate authorization.
 
 ## Sections and subtasks
+
+In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 
 Use RUDI Projects 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
