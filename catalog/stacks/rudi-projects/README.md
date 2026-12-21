@@ -1,8 +1,10 @@
 # RUDI Projects
 
-This stack packages [RUDI Projects 0.5.0](https://github.com/learnrudi/rudi-projects/tree/d349157bfac5c191537261d4bf79faa7dbb2cfd7). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+This stack packages [RUDI Projects 0.6.0](https://github.com/learnrudi/rudi-projects/tree/18429baeb6a47db10d84e8deb215baed23028364). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
 
-Gantt and Tasks use seven repeating phase colors in order of first appearance. Choose **+ Add task** on a phase heading, or choose **Add work item** and select an existing phase or **+ New phase**. A phase starts with its first saved work item. New tasks suggest dates in the selected phase until you enter dates yourself. Existing plans need no conversion.
+Choose **Add section** to lay out phases before scheduling work. Select **+ Add task** in a section and **+** beside a task to add a subtask. Each item has its own assignee, status, dates and dependencies. All writers need version 0.6.0 or later to preserve empty sections and parent links. Reopen older editors. Existing plans need no conversion.
+
+Navigation and the status footer stay in place as the active view scrolls. Analytics shows saved assignments in progress, blockers and open milestones. The app does not run agents or track their processes.
 
 Choose **More → Customize tabs** to arrange the optional views or add a named list with checkboxes and notes. Each plan retains Overview, Team, Gantt and Tasks. Existing plans keep their default tabs until customized. Upgrade all writers to 0.4.0 or later before using this feature. Visibility changes preserve the underlying data.
 

@@ -1,7 +1,7 @@
 ---
 name: "RUDI Projects Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
-version: 0.4.1
+version: 0.6.0
 category: data
 tags:
   - planning
@@ -25,6 +25,23 @@ Use projects_prospects, projects_sequences, projects_pipeline or projects_delive
 ## Verify the workspace
 
 Check the selected workspace and its explicit opt-in before discovery. Without configuration the server advertises tools but cannot access plans. Follow the installed stack's src/SHARING.md. A missing or ambiguous plan, unexpected identity, stale revision or inaccessible folder is a reason to stop the affected operation. Report incomplete coverage and preserve existing work. Do not create missing plans on navigation or retry a write without checking the result. Confirm before any destructive or externally visible action. Sharing, publishing, granting permissions, restarting services and contacting people require separate authorization.
+
+## Sections and subtasks
+
+Use RUDI Projects 0.6.0 or later for every writer before using hierarchy.
+Reopen existing editors. Older writers can discard empty sections and parent links.
+Existing plans keep their phase names and order. The editor still uses the
+version 1 file envelope with optional `sections` and `task.parentId` fields.
+
+Use `projects_section` (CLI `section`) with `id`, current `revision` and
+`name` to add a section. Supply `previous` to rename a section and all
+of its work. Use `projects_task` (CLI `task`) with `task.group` for the
+section. To add a subtask, supply the top-level task ID as `task.parentId`
+and omit the group to inherit it. Set `parentId` to an empty string to
+detach. Each item has its own dates, assignee, status and dependencies.
+Moving a parent moves the section of its subtasks. Counts include each
+item once. Use saved statuses to report progress. Agent execution and
+permissions remain with the connected host.
 
 ## Plan tabs
 
