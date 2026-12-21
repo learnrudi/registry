@@ -126,6 +126,7 @@ function renderGroup(g,index,children) {
   if(!roots.length)add(body,"p","emptySection","No tasks yet. Choose + Add task to get started.");
 }
 function render() {
+  paintBrand();
   tasks=plan.tasks;
   rows.clear();
   branches.clear();
@@ -166,6 +167,7 @@ get("startCampaign").onclick=()=>showProject("campaign");
 get("newPlan").onclick=()=>{const link=new URL(location.href);link.search="?draft="+crypto.randomUUID();window.open(link,"_blank","noopener")};
 get("exportPlan").onclick=exportPlan;
 get("customizeTabs").onclick=customizeTabs;
+get("workspaceSettings").onclick=workspaceSettings;
 for(const tab of get("workspaceTabs").querySelectorAll("button"))tab.onclick=()=>selectSection(tab.id.slice(0,-3));
 get("addSection").onclick=()=>showSection();
 get("addTask").addEventListener("click",()=>showTask());

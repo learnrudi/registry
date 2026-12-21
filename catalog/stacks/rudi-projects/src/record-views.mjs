@@ -110,6 +110,7 @@ function recordView(key){
   add(root,"div","caption",plan.name);
   const top=add(root,"div","recordTop");
   add(top,"h2","",get(key+"Tab").textContent);
+  if(key==="library")return drawLibrary(root,top);
   if(key==="analytics")return drawAnalytics(root);
   if(key.startsWith("custom-"))return drawTabItems(root,top,plan.tabs.find(tab=>tab.id===key));
   const type=key==="pipeline"?"prospect":key.slice(0,-1);
