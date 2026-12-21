@@ -60,6 +60,29 @@ function drawMetrics(root){
     [["Prospects",a.prospects],["Companies",a.companies],["With drafts",a.withDrafts],["Sequences",a.sequences]]:
     [["Deliverables",a.total],["In review",a.states["In review"]],["Accepted",a.states.Accepted],["Blocked",a.states.Blocked]]);
 }
+function drawActivity(root){
+  const area=add(root,"div","activeWork");
+  const ordered=tasks.slice().sort((a,b)=>a.end.localeCompare(b.end));
+  add(area,"h3","","Work in progress and blockers");
+  add(area,"p","helper","Based on saved task status. Refresh to see updates from other editors.");
+  function entries(list,empty){
+    if(!list.length)add(area,"p","helper",empty);
+    for(const t of list){
+      const owner=t.assignee||"Unassigned";
+      const row=button(area,"activityRow",[t.name,owner,t.status,rangeLabel(t)].join(", "),()=>showTask(t));
+      const title=add(row,"span");
+      add(title,"b","",t.name);
+      const parent=t.parentId ? tasks.find(task=>task.id===t.parentId) : null;
+      add(title,"small","",parent?t.group+" · "+parent.name:t.group);
+      add(row,"span","",owner);
+      add(row,"span","",t.status);
+      add(row,"span","",rangeLabel(t));
+    }
+  }
+  entries(ordered.filter(t=>t.status==="In progress"||t.status==="Blocked"),"No work marked in progress or blocked.");
+  add(area,"h3","","Open milestones");
+  entries(ordered.filter(t=>t.kind==="decision"&&t.status!=="Done"),"No open milestones.");
+}
 function drawAnalytics(root){
   drawMetrics(root);
   const data=analytics(plan);
@@ -79,6 +102,7 @@ function drawAnalytics(root){
       add(row,"b","",String(v));
     }
   }
+  drawActivity(root);
 }
 function recordView(key){
   const root=get("records");
