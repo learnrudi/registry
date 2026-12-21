@@ -1,4 +1,4 @@
-import {decodePlan,encodePlan} from "./plan.mjs";
+import {decodePlan,encodePlan,validateBranding} from "./plan.mjs";
 import {viewer} from "./publish.mjs";
 import {readFileSync, writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
@@ -9,15 +9,16 @@ export function build(options) {
   if (options?.mode==="editor") {
     const {plan,edition}=decodePlan(options.snapshot);
     const safe=encodePlan(plan,edition);
-    return build().replace('id="baseline">null</script>',()=>'id="baseline">'+safe+'</script>');
+    const preset=options.branding?JSON.stringify(validateBranding(options.branding)).replace(/</g,"\\u003c"):"null";
+    return build().replace('id="workspaceBrand">null</script>',()=>'id="workspaceBrand">'+preset+'</script>').replace('id="baseline">null</script>',()=>'id="baseline">'+safe+'</script>');
   }
   if (options !== undefined) {
     if (options.mode!==undefined && options.mode!=="view") throw Error("Unknown export mode.");
     return viewer(options);
   }
   const body=read("src/template.html");
-  const styles=read("src/layout.css");
-  const code=read("src/plan.mjs")+"\n"+[read("src/tabs.mjs"),read("src/links.mjs"),read("src/view.mjs"),read("src/schedule.mjs"),read("src/record-views.mjs"),read("src/shared-session.mjs")].join("\n");
+  const styles=read("src/layout.css")+"\n"+read("src/branding.css");
+  const code=read("src/plan.mjs")+"\n"+read("src/tabs.mjs")+"\n"+read("src/links.mjs")+"\n"+read("src/settings.mjs")+"\n"+read("src/view.mjs")+"\n"+read("src/schedule.mjs")+"\n"+read("src/record-views.mjs")+"\n"+read("src/shared-session.mjs");
   if (/<\/script/i.test(code) || /<\/style/i.test(styles)) throw Error("Unsafe inline content.");
   return body.replace("__RUDI_WORDMARK__",()=>read("src/rudi-wordmark.svg","base64"))
     .replace("<!-- STYLES -->",()=>"<style>\n"+styles+"</style>")
