@@ -1,10 +1,12 @@
 # RUDI Projects
 
-This stack packages [RUDI Projects 0.9.2](https://github.com/learnrudi/rudi-projects/tree/8c49e0aa0f82cdcce21961c4ba7b342ddc99b069). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+This stack packages [RUDI Projects 0.9.3](https://github.com/learnrudi/rudi-projects/tree/0efe4eb572c8b728e631a2c7cdff781aba2d943d). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
 
 Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
+
+Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
 
 Choose **Add link** in Overview to save private resource links. Edit or remove them in place and use the arrows to reorder them. The CLI command `link` and the `projects_link` MCP tool use the same saved order and revision rules. Reviewed schedule exports omit these references. Use 0.7.0 or later for every writer before adding links. Reopen older editors to avoid losing data.
 
