@@ -2,7 +2,7 @@
   "id": "stack:rudi-projects",
   "kind": "stack",
   "name": "RUDI Projects",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "delivery": "remote",
   "install": {
     "source": "catalog",

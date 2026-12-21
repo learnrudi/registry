@@ -1,10 +1,10 @@
 import {decodePlan,encodePlan,validateBranding} from "./plan.mjs";
 import {viewer} from "./publish.mjs";
-import {readFileSync, writeFileSync} from "node:fs";
+import {page} from "./shell.mjs";
+import {writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 
 const root = new URL("../",import.meta.url);
-const read = (name, type="utf8") => readFileSync(new URL(name,root),type);
 export function build(options) {
   if (options?.mode==="editor") {
     const {plan,edition}=decodePlan(options.snapshot);
@@ -16,13 +16,7 @@ export function build(options) {
     if (options.mode!==undefined && options.mode!=="view") throw Error("Unknown export mode.");
     return viewer(options);
   }
-  const body=read("src/template.html");
-  const styles=read("src/layout.css")+"\n"+read("src/branding.css");
-  const code=read("src/plan.mjs")+"\n"+read("src/tabs.mjs")+"\n"+read("src/links.mjs")+"\n"+read("src/settings.mjs")+"\n"+read("src/view.mjs")+"\n"+read("src/schedule.mjs")+"\n"+read("src/record-views.mjs")+"\n"+read("src/shared-session.mjs");
-  if (/<\/script/i.test(code) || /<\/style/i.test(styles)) throw Error("Unsafe inline content.");
-  return body.replace("__RUDI_WORDMARK__",()=>read("src/rudi-wordmark.svg","base64"))
-    .replace("<!-- STYLES -->",()=>"<style>\n"+styles+"</style>")
-    .replace("<!-- SCRIPTS -->",()=>'<script type="module">\n'+code+'</script>');
+  return page();
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

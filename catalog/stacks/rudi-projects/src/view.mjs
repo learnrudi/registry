@@ -1,85 +1,6 @@
-"use strict";
-const get = id => document.getElementById(id);
-const panel = get("panel");
-const content = get("content");
-const percent = n => (n * 100 / days) + "%";
-function add(parent, type, cls, value) {
-  const element = document.createElement(type);
-  if (cls) element.className = cls;
-  if (value != null) element.textContent = value;
-  parent.append(element);
-  return element;
-}
-function button(parent, cls, name, action) {
-  const element = add(parent,"button",cls);
-  element.type = "button";
-  element.setAttribute("aria-label", name);
-  element.addEventListener("click", action);
-  return element;
-}
-function guide(container, cls, left, width) {
-  const el = add(container,"i",cls);
-  el.setAttribute("aria-hidden","true");
-  el.style.left = percent(left);
-  if (width) el.style.width = percent(width);
-}
-
-const today=new Date();
-const todayISO=iso(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()));
-const palette=[
-  "var(--deep-teal)", "#3976D2", "#8254CC", "#BF477C", "#D96B24", "#5F8C36", "var(--teal)"
-].map(tone=>[tone, `color-mix(in srgb, ${tone} 14%, var(--paper))`]);
-const folded=new Set();
-let plan=createPlan("Untitled project",todayISO.slice(0,7));
-let first, days, grid, tasks;
-const monthLabel=new Intl.DateTimeFormat("en-US",{month:"long",timeZone:"UTC"});
-const monthShort=new Intl.DateTimeFormat("en-US",{month:"short",timeZone:"UTC"});
-function shortDate(date) {
-  return monthShort.format(Date.parse(date))+" "+Number(date.slice(-2));
-}
-function rangeLabel(t) {
-  if(t.start===t.end) return shortDate(t.start);
-  if(t.start.slice(0,7)===t.end.slice(0,7)) return shortDate(t.start)+"–"+Number(t.end.slice(-2));
-  return shortDate(t.start)+" – "+shortDate(t.end);
-}
-function span(start,end) {
-  return [(Date.parse(start)-first)/DAY,(Date.parse(end)-Date.parse(start))/DAY+1];
-}
-function calendarGrid() {
-  const [begin,end]=bounds(plan);
-  first=Date.parse(begin);
-  days=(Date.parse(end)-first)/DAY+1;
-  const months=get("months"),weeks=get("weeks");
-  months.replaceChildren();
-  weeks.replaceChildren();
-  const fragment=document.createDocumentFragment();
-  const widths=[];
-  for (let d=0;d<days;d++) {
-    const date=new Date(first+d*DAY);
-    const n=date.getUTCDate();
-    const weekday=date.getUTCDay();
-    if (n===1) {
-      add(months,"span","",monthLabel.format(date));
-      widths.push(new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate()+"fr");
-      guide(fragment,"monthline",d);
-      guide(weeks,"monthline",d);
-    }
-    if (weekday===0 || weekday===6) guide(fragment,"weekend",d,1);
-    if (weekday===1) {
-      const tick=add(weeks,"span","",n);
-      tick.style.left=percent(Math.min(days-2,Math.max(2,d+.5)));
-      if (n!==1) guide(fragment,"monday",d);
-    }
-  }
-  months.style.gridTemplateColumns=widths.join(" ");
-  const crosses=begin.slice(0,4)!==end.slice(0,4);
-  get("period").textContent=monthShort.format(first)+(crosses?" "+begin.slice(0,4):"")+" – "+
-    monthShort.format(Date.parse(end))+" "+end.slice(0,4);
-  return fragment;
-}
+plan=createPlan("Untitled project",todayISO.slice(0,7));
 // Capture only the initial, unrendered document. Downloads carry data, never a live dialog.
 const template=document.documentElement.cloneNode(true);
-const rows=new Map();
 let storeForPage;
 let lastUndo;
 let hideNotice;
@@ -144,11 +65,6 @@ function saveCopy() {
   }
 }
 
-function scheduleIssues(task) {
-  return tasks.filter(other =>
-    (task.needs.includes(other.id) && other.end>=task.start) ||
-    (other.needs.includes(task.id) && task.end>=other.start));
-}
 function commit(next,undo=false) {
   if (JSON.stringify(plan)===JSON.stringify(next)) return;
   const before=plan;
@@ -165,25 +81,6 @@ function commit(next,undo=false) {
 function applyEdit(t,changes) {
   commit(updateTask(plan,{...t,...changes}));
 }
-function setView(isList) {
-  get("chart").classList.toggle("listing",isList);
-  get("chart").setAttribute("aria-label",isList?"Task list":"Gantt chart");
-  get("ganttTab").setAttribute("aria-pressed",String(!isList));
-  get("listTab").setAttribute("aria-pressed",String(isList));
-  get("hint").textContent=!tasks.length?"":isList?"Select a row to rename or edit a work item.":
-    "Drag to move a bar or pull its edges to resize it.";
-}
-function showPanel(section,title,sub,tone) {
-  panel.style.setProperty("--tone",tone);
-  get("eyebrow").textContent = section;
-  get("detail-title").textContent = title;
-  content.replaceChildren();
-  add(content,"div","subhead",sub);
-  if (!panel.open) panel.showModal();
-  panel.scrollTop = 0;
-  panel.querySelector("button").focus({preventScroll:true});
-}
-
 // Both views and the blank canvas edit the same project object.
 function editor() {
   const form=add(content,"form","editor");
@@ -389,48 +286,6 @@ function showTask(item,owner="",group="",parent=null) {
   }
   if (!item) title.focus();
 }
-function positionBar(parts,t) {
-  const [start,width]=span(t.start,t.end);
-  const milestone=singleDay(t);
-  const {bar,when}=parts;
-  bar.style.left=percent(start+(milestone ? .5 : 0));
-  if (!milestone) bar.style.width=percent(width);
-  const right=start+width;
-  const before=start>days-right;
-  const space=before?days-start:right;
-  when.textContent=rangeLabel(t);
-  when.style.left="";
-  when.style.right="";
-  when.classList.toggle("inside",width>=days*.5);
-  if (width>=days*.5) {
-    when.style.left=percent(start+width/2);
-  } else {
-    when.style[before?"right":"left"]="calc("+percent(space)+" + "+(milestone?12:8)+"px)";
-  }
-}
-function updateRow(t) {
-  const parts=rows.get(t.id);
-  const {row,lead,flag,owner,from,to,badge,statusMark}=parts;
-  parts.title.textContent=t.name;
-  const issues=scheduleIssues(t);
-  const issueLabel=issues.length?"Check dates against "+issues.map(item=>item.name).join(", "):"";
-  const label=t.assignee||t.lead||"Unassigned";
-  lead.textContent=label;
-  lead.title=t.assignee?[label,t.lead].filter(Boolean).join(" · "):label;
-  flag.hidden=!issueLabel;
-  flag.title=issueLabel;
-  owner.textContent=t.assignee||"Unassigned";
-  owner.classList.toggle("muted",!t.assignee);
-  owner.title=owner.textContent;
-  from.textContent=shortDate(t.start);
-  to.textContent=shortDate(t.end);
-  badge.textContent=t.status;
-  statusMark.textContent=["","◐","⊘","✓"][statuses.indexOf(t.status)];
-  statusMark.title=t.status;
-  row.dataset.state=String(statuses.indexOf(t.status));
-  row.setAttribute("aria-label",[t.parentId?"Subtask of "+tasks.find(p=>p.id===t.parentId).name:"",t.name,t.lead,t.assignee||"Unassigned",rangeLabel(t),t.status,issueLabel,"edit task"].filter(Boolean).join(", "));
-  positionBar(parts,t);
-}
 function enableDragging(t,parts) {
   const {row,bar,lane}=parts;
   let drag=null;
@@ -477,4 +332,83 @@ function enableDragging(t,parts) {
   bar.addEventListener("pointerup",event=>{preview(event);finish(event,true);});
   bar.addEventListener("pointercancel",event=>finish(event,false));
   bar.addEventListener("lostpointercapture",event=>finish(event,false));
+}
+function renderEditorControls(pristine,phases){
+  get("empty").hidden=Boolean(phases.length);
+  get("welcome").textContent=pristine?"What are you planning?":"Add your first work item";
+  get("intro").textContent=pristine?"Choose a starting point. Add your team and set the timeline.":
+    "Start with a section in the toolbar, or add your first task and name its phase.";
+  get("startProject").textContent=pristine?"New project":"Add work item";
+  get("startProject").onclick=pristine?()=>showProject("project"):()=>showTask();
+  const assigned=tasks.filter(t=>t.assignee).length;
+  const done=tasks.filter(t=>t.status==="Done").length;
+  const issues=tasks.filter(t=>scheduleIssues(t).length).length;
+  get("progress").textContent=assigned+" of "+tasks.length+" assigned · "+done+" done"+(issues?" · "+issues+" with date conflicts":"");
+}
+function editorControls(start){
+  get("startCampaign").hidden=!start;
+  get("addTask").hidden=start;
+  get("addSection").hidden=start;
+  get("progress").hidden=start;
+  get("newPlan").hidden=start||!!shared;
+  get("exportPlan").hidden=start;
+  get("saveCopy").hidden=start;
+  get("print").hidden=start;
+}
+get("projectSettings").onclick=()=>showProject();
+get("startCampaign").onclick=()=>showProject("campaign");
+get("newPlan").onclick=()=>{const link=new URL(location.href);link.search="?draft="+crypto.randomUUID();window.open(link,"_blank","noopener")};
+get("exportPlan").onclick=exportPlan;
+get("customizeTabs").onclick=customizeTabs;
+get("workspaceSettings").onclick=workspaceSettings;
+get("addSection").onclick=()=>showSection();
+get("addTask").addEventListener("click",()=>showTask());
+get("saveCopy").addEventListener("click",saveCopy);
+get("undo").addEventListener("click",()=>lastUndo?.());
+window.addEventListener("beforeunload",event=>{
+  if (unsaved) { event.preventDefault(); event.returnValue=true; }
+});
+const more = get("moreActions");
+function closeCommands() {
+  more.open = false;
+  more.querySelector("summary").focus({preventScroll:true});
+}
+more.addEventListener("keydown", event => {
+  if (event.key === "Escape" && more.open) closeCommands();
+});
+document.addEventListener("click", event => {
+  if (!more.open) return;
+  if (!more.contains(event.target)) more.open = false;
+  else if (event.target.closest("button")) closeCommands();
+});
+more.addEventListener("focusout", event => {
+  if (event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
+});
+get("print").addEventListener("click",()=>window.print());
+function showMember(member,type){
+  const agent=type==="agent";
+  showPanel(plan.name,(member?"Edit ":"Add ")+(agent?"agent":"human"),agent?"Describe the assignment. This does not authorize tool access.":"Add a person who can own tasks or supervise agents.",palette[0][0]);
+  const {field,finish}=editor();
+  const inputs={};
+  inputs.name=field("Name","text",member?.name??"",{required:true,max:100});
+  inputs.role=field("Role","text",member?.role??"",{max:120});
+  if(agent){
+    for(const [key,label] of [["skills","Skills"],["connectors","Connectors"],["context","Context references"],["permissions","Permissions and approval rules"]])
+      inputs[key]=field(label,"text",member?.[key]??"",{wide:true,max:600});
+    const humans=plan.team.filter(m=>m.type==="human").map(m=>[m.name,m.name]);
+    inputs.supervisor=field("Human supervisor","select",member?.supervisor??"",{choices:[["","Unassigned"],...humans],wide:true});
+  }
+  finish("Save member",()=>{
+    const next={type};
+    for(const [key,el] of Object.entries(inputs))next[key]=el.value;
+    commit(putMember(plan,next,member?.name));
+  },agent?"Reference connector names only. Never enter credentials.":"");
+  inputs.name.focus();
+}
+function exportPlan(){
+  const id=plan.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,64).replace(/^-|-$/g,"")||"plan";
+  const link=add(document.body,"a");
+  link.href=URL.createObjectURL(new Blob([encodePlan(plan,id)],{type:"application/json"}));
+  link.download=id+".rudi.json";
+  link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
 }

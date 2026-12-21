@@ -47,13 +47,6 @@ function recordForm(type,old,seed={}){
     commit(next);
   });
 }
-function metricStrip(root,pairs){
-  const strip=add(root,"div","metrics");
-  for(const [label,value] of pairs){
-    const item=add(strip,"div");
-    add(item,"b","",String(value));add(item,"small","",label);
-  }
-}
 function drawMetrics(root){
   const a=analytics(plan);
   metricStrip(root,plan.type==="campaign"?
@@ -104,13 +97,7 @@ function drawAnalytics(root){
   }
   drawActivity(root);
 }
-function recordView(key){
-  const root=get("records");
-  root.replaceChildren();
-  add(root,"div","caption",plan.name);
-  const top=add(root,"div","recordTop");
-  add(top,"h2","",get(key+"Tab").textContent);
-  if(key==="library")return drawLibrary(root,top);
+function editRecords(root,top,key){
   if(key==="analytics")return drawAnalytics(root);
   if(key.startsWith("custom-"))return drawTabItems(root,top,plan.tabs.find(tab=>tab.id===key));
   const type=key==="pipeline"?"prospect":key.slice(0,-1);
