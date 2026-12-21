@@ -1,7 +1,7 @@
 ---
 name: "RUDI Projects Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
-version: 0.9.0
+version: 0.9.1
 category: data
 tags:
   - planning

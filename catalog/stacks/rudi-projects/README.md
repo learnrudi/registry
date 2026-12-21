@@ -1,6 +1,6 @@
 # RUDI Projects
 
-This stack packages [RUDI Projects 0.9.0](https://github.com/learnrudi/rudi-projects/tree/f5595dbbdd3ceecc0998b9481c7ab15ec93dedab). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+This stack packages [RUDI Projects 0.9.1](https://github.com/learnrudi/rudi-projects/tree/1eb37e09703fc3ac9c5ac67b52e03cf38e92b840). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
 
 Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Fold one parent with its chevron or use **Collapse subtasks** and **Expand subtasks** in Gantt and Tasks. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
 
