@@ -1,8 +1,10 @@
 # RUDI Projects
 
-This stack packages [RUDI Projects 0.9.1](https://github.com/learnrudi/rudi-projects/tree/1eb37e09703fc3ac9c5ac67b52e03cf38e92b840). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+This stack packages [RUDI Projects 0.9.2](https://github.com/learnrudi/rudi-projects/tree/8c49e0aa0f82cdcce21961c4ba7b342ddc99b069). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
 
-Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Fold one parent with its chevron or use **Collapse subtasks** and **Expand subtasks** in Gantt and Tasks. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
+Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
+
+In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 
 Choose **Add link** in Overview to save private resource links. Edit or remove them in place and use the arrows to reorder them. The CLI command `link` and the `projects_link` MCP tool use the same saved order and revision rules. Reviewed schedule exports omit these references. Use 0.7.0 or later for every writer before adding links. Reopen older editors to avoid losing data.
 
