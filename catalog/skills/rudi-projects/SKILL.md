@@ -1,7 +1,7 @@
 ---
 name: "RUDI Projects Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
-version: 0.9.2
+version: 0.9.3
 category: data
 tags:
   - planning
@@ -29,6 +29,8 @@ Check the selected workspace and its explicit opt-in before discovery. Without c
 ## Sections and subtasks
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
+
+Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
 
 Use RUDI Projects 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
