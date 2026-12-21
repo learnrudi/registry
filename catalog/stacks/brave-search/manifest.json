@@ -20,6 +20,10 @@
       }
     ]
   },
+  "surface": "both",
+  "toolSurfaces": {
+    "brave_web_search": "cloud-hosted"
+  },
   "provides": {
     "tools": [
       "brave_web_search"

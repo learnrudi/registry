@@ -24,6 +24,10 @@
       }
     ]
   },
+  "surface": "both",
+  "toolSurfaces": {
+    "auditor_lookup_parcel_facts": "cloud-hosted"
+  },
   "provides": {
     "tools": [
       "auditor_lookup_parcel_facts"

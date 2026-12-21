@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Plan Capture"
+  short_description: "Capture project direction and progress as you work"
+  default_prompt: "Use $rudi-plan-capture in a linked project to preview requested work and progress from the current turn, and flag changes that need human review."

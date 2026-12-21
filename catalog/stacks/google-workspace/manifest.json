@@ -25,6 +25,10 @@
       }
     ]
   },
+  "surface": "both",
+  "toolSurfaces": {
+    "calendar_list": "cloud-hosted"
+  },
   "provides": {
     "tools": [
       "account_list",

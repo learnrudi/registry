@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "direction",
+    "id": "request",
+    "after": null,
+    "objective": "Check the monthly totals",
+    "steps": [
+      {"id": "check", "title": "Compare the two summaries", "dependencies": []}
+    ]
+  },
+  {"kind": "question"},
+  {"kind": "context"},
+  {
+    "kind": "progress",
+    "id": "comparison",
+    "after": "request",
+    "stepId": "check",
+    "status": "done",
+    "evidenceRefs": ["totals-proof"]
+  }
+]

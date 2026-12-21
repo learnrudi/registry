@@ -24,6 +24,10 @@
       }
     ]
   },
+  "surface": "both",
+  "toolSurfaces": {
+    "cagis_lookup_property_activity": "cloud-hosted"
+  },
   "provides": {
     "tools": [
       "cagis_lookup_property_activity"
