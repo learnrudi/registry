@@ -477,6 +477,8 @@ Allowed values are `local-only`, `cloud-hosted`, and `both`.
   A hosted service must additionally pin and review an immutable first-party
   adapter and enforce its own exact allowlist and tenant policy.
 
+The connector pilot uses the same exact-tool rule for property reads, Brave search and Calendar list. A client cannot infer permissions, an account, or an execution route from the package alone. Hosting a tool requires a separately reviewed server adapter.
+
 ### `related`
 ```json
 "related": {

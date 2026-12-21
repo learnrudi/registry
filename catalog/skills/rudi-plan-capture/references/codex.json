@@ -1,0 +1,105 @@
+[
+  {
+    "schemaVersion": 1,
+    "scope": {
+      "organizationId": "org-demo",
+      "clientId": "client-north",
+      "workspaceId": "ops",
+      "projectId": "reporting",
+      "taskId": "monthly"
+    },
+    "source": {
+      "host": "codex",
+      "accountId": "codex-demo",
+      "referenceId": "codex-thread",
+      "sessionId": "codex-one",
+      "method": "selected"
+    },
+    "requester": {
+      "kind": "human",
+      "id": "lead"
+    },
+    "workerId": "analyst",
+    "planId": "codex-report",
+    "version": 1,
+    "previousVersion": null,
+    "objective": "Prepare the monthly report",
+    "steps": [
+      {
+        "id": "check",
+        "title": "Check the monthly totals",
+        "status": "running",
+        "dependencies": [],
+        "evidenceRefs": []
+      },
+      {
+        "id": "draft",
+        "title": "Prepare a summary",
+        "status": "proposed",
+        "dependencies": [
+          "check"
+        ],
+        "evidenceRefs": []
+      }
+    ],
+    "scopeChanges": []
+  },
+  {
+    "schemaVersion": 1,
+    "scope": {
+      "organizationId": "org-demo",
+      "clientId": "client-north",
+      "workspaceId": "ops",
+      "projectId": "reporting",
+      "taskId": "monthly"
+    },
+    "source": {
+      "host": "codex",
+      "accountId": "codex-demo",
+      "referenceId": "codex-followup",
+      "sessionId": "codex-two",
+      "method": "selected"
+    },
+    "requester": {
+      "kind": "human",
+      "id": "lead"
+    },
+    "workerId": "analyst",
+    "planId": "codex-report",
+    "version": 2,
+    "previousVersion": 1,
+    "objective": "Prepare the monthly report",
+    "steps": [
+      {
+        "id": "check",
+        "title": "Check the monthly totals",
+        "status": "done",
+        "dependencies": [],
+        "evidenceRefs": [
+          "totals-proof"
+        ]
+      },
+      {
+        "id": "draft",
+        "title": "Prepare a summary",
+        "status": "running",
+        "dependencies": [
+          "check"
+        ],
+        "evidenceRefs": []
+      },
+      {
+        "id": "forecast",
+        "title": "Add a quarterly forecast",
+        "status": "proposed",
+        "dependencies": [
+          "check"
+        ],
+        "evidenceRefs": []
+      }
+    ],
+    "scopeChanges": [
+      "A quarterly forecast would expand the monthly report."
+    ]
+  }
+]

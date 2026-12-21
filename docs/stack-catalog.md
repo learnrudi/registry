@@ -46,6 +46,20 @@ MCP initialization response should report that same release identity. A metadata
 category does not establish runtime health, hosted eligibility or maturity:
 omitted `surface` remains `local-only`, and omitted lifecycle remains unclassified.
 
+### Connector eligibility
+
+Use the [exact-tool surface contract](../SCHEMA.md#surface-and-toolsurfaces)
+to nominate a read for hosted use. The property stacks, Brave Search and Google
+Workspace each nominate one tool. Other Workspace operations stay local. The
+engineering stack retains its existing manual reads. The consumer may select a
+smaller set or narrow the input schema. Installation, operator skills and local
+secret requirements continue to describe the local installation.
+
+Registry never turns a tool on for an account. The gateway owns the approved
+implementation, tenant grants, user choice, connection checks and execution.
+A remote Calendar read uses the selected user's primary calendar. Local account
+selectors and other calendars are outside that adapter's contract.
+
 Every stack owns `scripts.verify` in `package.json` or `verify.py`. Run all
 contracts with `npm run stacks:verify -- --all --prepare --json` in an isolated
 checkout: preparation installs package dependencies and can create build output.

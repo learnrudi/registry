@@ -1,14 +1,14 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-21T02:40:55.000Z",
+  "generatedAt": "2026-12-21T03:43:30.000Z",
   "stats": {
-    "total": 173,
+    "total": 174,
     "byKind": {
       "agent": 4,
       "binary": 29,
       "runtime": 6,
-      "skill": 80,
+      "skill": 81,
       "stack": 54
     }
   },
@@ -3075,6 +3075,27 @@
         "icon": "📐"
       }
     },
+    "skill:rudi-plan-capture": {
+      "id": "skill:rudi-plan-capture",
+      "kind": "skill",
+      "name": "RUDI Plan Capture",
+      "version": "0.2.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-plan-capture"
+      },
+      "meta": {
+        "description": "In a linked RUDI project, capture a clear work request, a change in direction, a worker's progress or a scope change during ordinary conversation. Check for missed revisions. Skip standalone questions, preferences and brainstorming. Local preview only.",
+        "category": "agents",
+        "tags": [
+          "capability:coordinate",
+          "capability:plan-capture",
+          "provider:openai",
+          "provider:anthropic"
+        ]
+      }
+    },
     "skill:rudi-processor": {
       "id": "skill:rudi-processor",
       "kind": "skill",
@@ -4374,6 +4395,10 @@
           }
         ]
       },
+      "surface": "both",
+      "toolSurfaces": {
+        "brave_web_search": "cloud-hosted"
+      },
       "provides": {
         "tools": [
           "brave_web_search"
@@ -4420,8 +4445,8 @@
           },
           {
             "path": "manifest.json",
-            "size": 1620,
-            "sha256": "9b6dcf6f3a29dad4e3f9344fb88a7fad8da1be0e5f9cde696fb3fb628ca7bcd3"
+            "size": 1705,
+            "sha256": "217a4e9726f152ce67a1b0722c5d37394a9cf09a322eb1b58aa434246a29265d"
           },
           {
             "path": "package-lock.json",
@@ -4487,6 +4512,10 @@
           }
         ]
       },
+      "surface": "both",
+      "toolSurfaces": {
+        "cagis_lookup_property_activity": "cloud-hosted"
+      },
       "provides": {
         "tools": [
           "cagis_lookup_property_activity"
@@ -4532,8 +4561,8 @@
           },
           {
             "path": "manifest.json",
-            "size": 1578,
-            "sha256": "d08438620c0e77aadb01255656f68df09dd5258554173efc86650f7742776c8e"
+            "size": 1677,
+            "sha256": "e8c1c5ee511fb6d0b734b3a5da3fb066df2762604ae2c36e735c886a22ce1590"
           },
           {
             "path": "package-lock.json",
@@ -5831,6 +5860,10 @@
           }
         ]
       },
+      "surface": "both",
+      "toolSurfaces": {
+        "calendar_list": "cloud-hosted"
+      },
       "provides": {
         "tools": [
           "account_list",
@@ -6032,8 +6065,8 @@
           },
           {
             "path": "manifest.json",
-            "size": 4109,
-            "sha256": "2a5ac2fb11e1258514c2aeb2714e3038a9d116ad759677fc8bcbafe66599f808"
+            "size": 4191,
+            "sha256": "15e3edd9f67d78991b5b117284bc542e189136482ab8c5a9058aeb7305ea0f60"
           },
           {
             "path": "package-lock.json",
@@ -6194,6 +6227,10 @@
           }
         ]
       },
+      "surface": "both",
+      "toolSurfaces": {
+        "auditor_lookup_parcel_facts": "cloud-hosted"
+      },
       "provides": {
         "tools": [
           "auditor_lookup_parcel_facts"
@@ -6240,8 +6277,8 @@
           },
           {
             "path": "manifest.json",
-            "size": 1533,
-            "sha256": "ea7bc601f94d8c5a6525f66ebeefd0a0b7e7f952a3169521727933e2e2d7f0b9"
+            "size": 1629,
+            "sha256": "c1145a2cd43fb44851e286e55887f0535dc8e77c29faa04ed5bd8d430c3f2667"
           },
           {
             "path": "package-lock.json",
