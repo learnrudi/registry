@@ -1,8 +1,8 @@
 {
   "id": "stack:rudi-projects",
   "kind": "stack",
-  "name": "RUDI Projects",
-  "version": "0.9.3",
+  "name": "RUDI Workforce",
+  "version": "0.9.4",
   "delivery": "remote",
   "install": {
     "source": "catalog",

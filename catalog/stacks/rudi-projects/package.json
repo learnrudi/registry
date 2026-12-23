@@ -2,7 +2,7 @@
   "name": "@rudi/rudi-projects-stack",
   "private": true,
   "type": "module",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Shared local project and campaign planning for people and AI agents.",
   "license": "MIT",
   "engines": {

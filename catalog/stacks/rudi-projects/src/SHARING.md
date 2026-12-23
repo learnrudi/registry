@@ -4,7 +4,7 @@ Choose **New project** or **New campaign** on the start screen. Overview tracks 
 
 ### Sections and subtasks
 
-Use RUDI Projects 0.6.0 or later for every writer before using hierarchy.
+Use RUDI Workforce (formerly RUDI Projects) 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
 Existing plans keep their phase names and order. The editor still uses the
 version 1 file envelope with optional `sections` and `task.parentId` fields.

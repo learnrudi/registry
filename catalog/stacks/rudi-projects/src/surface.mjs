@@ -81,9 +81,9 @@ function render() {
   get("rows").replaceChildren();
   grid=calendarGrid();
   const pristine=pristinePlan();
-  get("title").textContent=pristine?"Projects":plan.name;
+  get("title").textContent=pristine?"Workforce":plan.name;
   if(editing)get("projectSettings").title=plan.name+" · Edit project name and timeline";
-  document.title=pristine?"RUDI Projects":plan.name+" · RUDI Projects";
+  document.title=pristine?"RUDI Workforce":plan.name+" · RUDI Workforce";
   const phases=sectionNames(plan);
   get("chart").style.setProperty("--phases",phases.length);
   get("chart").style.setProperty("--count",Math.max(tasks.length,1));
