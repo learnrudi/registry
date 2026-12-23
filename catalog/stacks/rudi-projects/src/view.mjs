@@ -126,7 +126,7 @@ function editor() {
 function showProject(type=plan.type) {
   const creating=pristinePlan();
   const label=type==="campaign"?"Campaign":"Project";
-  showPanel("RUDI Projects",label+" brief","Set a starting month for the three-month schedule.",palette[0][0]);
+  showPanel("RUDI Workforce",label+" brief","Set a starting month for the three-month schedule.",palette[0][0]);
   const {field,finish}=editor();
   const title=field(label+" name","text",creating?"":plan.name,{max:90,wide:true,required:true});
   const month=field("Starting month","month",plan.month,{required:true,wide:true});

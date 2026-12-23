@@ -1,7 +1,7 @@
 ---
-name: "RUDI Projects Tools"
-description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Projects workspace."
-version: 0.9.3
+name: "RUDI Workforce Tools"
+description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
+version: 0.9.4
 category: data
 tags:
   - planning
@@ -13,7 +13,7 @@ requires:
     - stack:rudi-projects
 ---
 
-# RUDI Projects Tools
+# RUDI Workforce Tools
 
 
 Resolve ownership and verify the current directory before opening plans. For an isolated owner such as a client, use the scoped CLI with --direct and --dir pointing to the selected folder for every operation. Never use an internal router for client work. A plan ID is unique within its workspace only. Read before opening an editor because an unknown direct ID can start a blank plan.
@@ -32,7 +32,7 @@ In **Gantt** and **Tasks**, each section starts open and subtasks start collapse
 
 Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
 
-Use RUDI Projects 0.6.0 or later for every writer before using hierarchy.
+Use RUDI Workforce (formerly RUDI Projects) 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
 Existing plans keep their phase names and order. The editor still uses the
 version 1 file envelope with optional `sections` and `task.parentId` fields.

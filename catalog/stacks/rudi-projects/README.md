@@ -1,6 +1,8 @@
-# RUDI Projects
+# RUDI Workforce
 
-This stack packages [RUDI Projects 0.9.3](https://github.com/learnrudi/rudi-projects/tree/0efe4eb572c8b728e631a2c7cdff781aba2d943d). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
+
+This stack updates the branding of [RUDI Projects 0.9.3](https://github.com/learnrudi/rudi-projects/tree/0efe4eb572c8b728e631a2c7cdff781aba2d943d). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
 
 Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
 
