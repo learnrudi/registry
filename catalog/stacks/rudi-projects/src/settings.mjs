@@ -13,10 +13,12 @@ async function readLogo(file){
 }
 
 function workspaceSettings(){
-  showPanel("Workspace settings","Branding","Customize the logo and colors for this workspace.",palette[0][0]);
+  showPanel("Workspace settings","Branding","Customize the name, logo and colors for this plan.",palette[0][0]);
   const brand=activeBrand();
   const {form,field,finish}=editor();
+  form.classList.add("brandEditor");
   const name=field("Workspace name","text",brand?.name??plan.name,{max:64,required:true,wide:true});
+  add(form,"div","brandLabel","Header preview");
   const sample=add(form,"div","brandSample");
   const file=field("Upload logo","file","",{wide:true});
   file.accept="image/png,image/jpeg,image/webp";
@@ -46,7 +48,7 @@ function workspaceSettings(){
   const save=form.querySelector(".saveEdit");
   const info=form.querySelector(".editInfo");
   function ready(error=""){
-    info.textContent=error||"PNG, JPEG or WebP up to 4 MiB. Shared edits and saved copies keep this identity.";
+    info.textContent=error||"Use a PNG, JPEG or WebP logo up to 4 MiB. Saved copies keep these settings.";
     info.classList.toggle("warning",!!error);
     save.disabled=!!error;
   }
@@ -79,6 +81,17 @@ function workspaceSettings(){
 function saveLibrary(library){
   commit(validatePlan({...plan,library}));
 }
+function placeDocument(doc,value){
+  const next={...doc,folder:""};
+  delete next.section;
+  if(value.startsWith("s:"))next.section=value.slice(2);
+  if(value.startsWith("f:"))next.folder=value.slice(2);
+  return next;
+}
+function refileDocument(lib,doc,value){
+  const items=lib.items.map(item=>item===doc?placeDocument(doc,value):item);
+  saveLibrary({...lib,items});
+}
 function createFolder(){
   showPanel("Library","New folder","Organize documents in this workspace.",palette[0][0]);
   const {field,finish}=editor();
@@ -87,44 +100,81 @@ function createFolder(){
     const lib=currentLibrary();
     const folder=name.value.trim();
     const next=validatePlan({...plan,library:{...lib,folders:[...lib.folders,folder]}});
-    Object.assign(libraryState,{folder,query:""});
+    Object.assign(libraryState,{folder:"f:"+folder,query:"",type:""});
     commit(next);
   });
+}
+async function sendOnlineFile(file,digest){
+  await pending;
+  if(failed||unsaved)throw Error("Save a copy of your changes and refresh before uploading.");
+  const response=await fetch(location.pathname+"/uploads",{method:"POST",mode:"same-origin",redirect:"error",
+    headers:{"Content-Type":"application/octet-stream","X-File-SHA256":digest,"X-Plan-Revision":revision},body:file});
+  if(response.status===409)throw Error("The saved plan changed. Refresh before uploading again.");
+  if(response.status!==204)throw Error("File upload failed. Check your connection and try again.");
 }
 function documentForm(upload,item){
   const lib=currentLibrary();
   const label=item?"Edit document":upload?"Upload file":"Link document";
-  showPanel("Library",label,"Private to this workspace. Saved copies include uploaded files.",palette[0][0]);
+  const online=onlinePlan&&document.body.dataset.fileLinks==="owner";
+  const prompt=online?"Uploads stay in this private Library. Offline copies link to large files and require sign-in.":
+    "Private to this workspace. Saved copies include uploaded files.";
+  showPanel("Library",label,prompt,palette[0][0]);
   const {form,field,finish}=editor();
   const file=upload&&!item?field("Choose file","file","",{wide:true,required:true}):null;
   const title=field("Document title","text",item?.title??"",{required:true,max:120,wide:true});
+  const type=field("Document type","text",item?.type??"",{wide:true,max:36,
+    suggestions:["Document","Website","Decision","Presentation","Spreadsheet","Design","Report"]});
+  type.placeholder="Detect from link or filename";
   const url=upload?null:field("Document URL","url",item?.url??"",{required:true,wide:true});
-  const folder=field("Folder","select",item?.folder??libraryState.folder,{
-    wide:true,choices:[["","Unfiled"],...lib.folders.map(f=>[f,f])]
-  });
+  const folder=field("Section or folder","select","",{wide:true});
+  filingOptions(folder,lib,item?filingValue(item):libraryState.folder||"project");
   let attachment=item;
+  const limits=online?"Up to 50 MiB per file and 500 MiB per plan.":"Up to 1 MiB per file and 2 MiB total. Link larger files.";
   finish(upload?"Save file":"Save document",()=>{
     if(upload&&!attachment)throw Error("Choose a valid file first.");
-    const record={...(upload?attachment:{url:url.value}),id:item?.id??crypto.randomUUID(),
-      title:title.value,folder:folder.value};
+    const record=placeDocument({...(upload?attachment:{url:url.value}),id:item?.id??crypto.randomUUID(),
+      title:title.value,type:type.value.trim()},folder.value);
     const items=item?lib.items.map(i=>i===item?record:i):[...lib.items,record];
     const next=validatePlan({...plan,library:{...lib,items}});
-    Object.assign(libraryState,{folder:folder.value,query:""});
-    commit(next);
-  },upload?"Up to 1 MiB per file and 2 MiB total. Link larger files.":"Use an HTTPS link. The provider controls access.");
+    const apply=()=>{
+      Object.assign(libraryState,{folder:libraryState.folder?folder.value:"",query:"",type:""});
+      commit(next);
+    };
+    if(!file||!attachment.storedBytes)return apply();
+    const selected=file.files[0];
+    info.textContent="Uploading to private storage…";
+    for(const el of [save,file,title,type,folder])el.disabled=true;
+    return sendOnlineFile(selected,attachment.digest).then(()=>{
+      if(form.isConnected&&panel.open)apply();
+    }).finally(()=>{for(const el of [save,file,title,type,folder])el.disabled=false});
+  },upload?limits:"Use an HTTPS link. The provider controls access.");
   if(!file)return;
   file.accept=documentTypes.map(t=>"."+t).join(",");
   const save=form.querySelector(".saveEdit"),info=form.querySelector(".editInfo");
   const hint=info.textContent;
   save.disabled=true;
-  file.onchange=()=>{
+  file.onchange=async()=>{
     const selected=file.files[0];
     attachment=null;
     save.disabled=true;
     info.textContent=hint;
     if(!selected)return;
-    if(!selected.size||selected.size>1048576){
-      info.textContent="Choose a nonempty file up to 1 MiB.";
+    if(!selected.size||selected.size>(online?onlineFileLimit:1048576)){
+      info.textContent=online?"Choose a nonempty file up to 50 MiB.":"Choose a nonempty file up to 1 MiB.";
+      return;
+    }
+    const embedded=lib.items.reduce((sum,doc)=>sum+(doc.data?atob(doc.data).length:0),0);
+    if(online&&(selected.size>1048576||embedded+selected.size>2097152)){
+      info.textContent="Checking file…";
+      try{
+        const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",await selected.arrayBuffer()));
+        if(selected!==file.files[0])return;
+        const digest=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+        attachment={filename:selected.name,storedBytes:selected.size,digest};
+        title.value=selected.name.slice(0,120);
+        info.textContent=hint;
+        save.disabled=false;
+      }catch{if(selected===file.files[0])info.textContent="Unable to read this file."}
       return;
     }
     const reader=new FileReader();
@@ -139,8 +189,9 @@ function documentForm(upload,item){
   };
 }
 function libraryActions(top){
-  const tools=add(top,"div","libraryActions");
-  action(tools,"New folder",createFolder);
-  action(tools,"Link document",()=>documentForm(false));
-  action(tools,"Upload file",()=>documentForm(true),"primary");
+  viewAction(top,"New folder",createFolder,"folder","Folder");
+  viewAction(top,"Link document",()=>documentForm(false),"link","Link");
+  viewAction(top,"Upload file",()=>documentForm(true),"upload","Upload");
+  if(onlinePlan&&document.body.dataset.fileLinks==="owner"&&typeof openFileLinks==="function")
+    viewAction(top,"Share files",openFileLinks,"share","Share");
 }

@@ -3,30 +3,53 @@ import {createHash} from "node:crypto";
 
 const read=name=>readFileSync(new URL(name,import.meta.url),"utf8");
 const wordmark=()=>readFileSync(new URL("./rudi-wordmark.svg",import.meta.url),"base64");
-const common=["display.mjs","visibility.mjs","surface.mjs","timeline.mjs"];
-const editor=["plan.mjs","tabs.mjs","links.mjs","settings.mjs","view.mjs","records.mjs","session.mjs"];
+const common=["display.mjs","visibility.mjs","document-table.mjs","file-preview.mjs","office-preview.mjs","view-controls.mjs","surface.mjs","filters.mjs","timeline.mjs","cloud-calendar.mjs"];
+const editor=["weekly.mjs","prerequisites.mjs","plan.mjs","tabs.mjs","links.mjs","settings.mjs","access.mjs","member-drawer.mjs","role.mjs","view.mjs","insights.mjs","records.mjs","campaign.mjs",
+  "task-manager.mjs","prerequisite-picker.mjs","manager-panel.mjs","overview.mjs","online.mjs","session.mjs"];
 
+const shared=["weekly.mjs","prerequisites.mjs","plan.mjs","task-manager.mjs"];
 function moduleText(name){
   const source=read(name);
-  // The standalone document already includes display.mjs in this module scope.
-  return name==="plan.mjs"?source.replace(/^import \{[^}]+\} from "\.\/display\.mjs";\nexport \{[^}]+\};\n/,""):source;
+  // The standalone document already includes these modules in the same scope.
+  if(shared.includes(name))
+    return source.replace(/^import \{[^}]+\} from "\.\/(?:display|weekly|prerequisites)\.mjs";\n|^export \{[^}]+\};\n/gm,"");
+  return source;
 }
-export function page({reviewed,theme=""}={}){
-  const editing=reviewed===undefined;
-  const files=common.concat(editing?editor:["viewer.js"]);
-  const js="const editing="+editing+";\n"+files.map(moduleText).join("\n");
-  const css=[read("layout.css"),read("branding.css"),theme].join("\n");
+// The demo portfolio validates the same browser drafts as the sample editors.
+export function planReader(){
+  return ["weekly.mjs","prerequisites.mjs","plan.mjs"].map(moduleText).join("\n");
+}
+export function pageStyles({editing=false,connected=false,theme=""}={}){
+  return [read("layout.css"),read("controls.css"),read("branding.css"),read("cloud-calendar.css"),
+    connected?read("task-interface.css"):"",read("workspace.css"),read("document-table.css"),
+    editing||connected?read("insights.css"):"",read("design-system.css"),
+    editing?read("campaign.css")+"\n"+read("role.css")+"\n"+read("member-drawer.css")+"\n"+read("manager.css")+"\n"+read("prerequisites.css"):"",read("phone.css"),editing?read("overview.css"):"",theme].join("\n");
+}
+
+export function page({reviewed,theme="",connected=false,portal=false,scheduleAdapter=""}={}){
+  if(connected&&reviewed!==undefined)throw Error("A reviewed export cannot use the task service.");
+  if(scheduleAdapter&&(connected||reviewed===undefined))throw Error("A schedule adapter requires a read-only page.");
+  const editing=reviewed===undefined&&!connected;
+  const files=common.concat(editing||connected?["assignment.mjs","tab-permissions.mjs"]:[],editing?editor:connected?["cloud-drag.mjs","team-interface.mjs","task-interface.mjs"]:scheduleAdapter?[]:["viewer.js"]);
+  const js="const editing="+editing+";\n"+files.map(moduleText).join("\n")+(scheduleAdapter?"\n"+scheduleAdapter:"");
+  const css=pageStyles({editing,connected,theme});
   if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error("Unsafe inline content.");
-  let html=read("template.html").replace(/<!-- EDIT -->([\s\S]*?)<!-- \/EDIT -->/g,(_,part)=>editing?part:"");
+  const access=connected?`<button id="projectAccess" type="button" title="Task access" aria-label="Access" aria-haspopup="dialog" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+  </button>`:"";
+  let html=read("template.html")
+    .replace(/<!-- HEADER ACTIONS -->([\s\S]*?)<!-- \/HEADER ACTIONS -->/,(_,part)=>editing||connected?part:"")
+    .replace("<!-- ACCESS ACTION -->",access)
+    .replace(/<!-- EDIT -->([\s\S]*?)<!-- \/EDIT -->/g,(_,part)=>editing?part:"");
   if(!editing){
     const hash=createHash("sha256").update(js).digest("base64");
-    const csp="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-"+hash+"'; base-uri 'none'; form-action 'none'";
+    const csp=(connected||portal?"connect-src 'self'; ":"")+"default-src 'none'; img-src data: blob:; frame-src blob:; style-src 'unsafe-inline'; script-src 'sha256-"+hash+"'; base-uri 'none'; form-action 'none'";
     html=html.replace("<head>",()=>'<head>\n<meta name="referrer" content="no-referrer">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">')
-      .replace("<body>",'<body class="readOnly">')
-      .replace(/<button type="button" id="projectSettings"[^>]*>(.*?)<svg.*?<\/svg><\/button>/,'<span id="projectSettings">$1</span>')
-      .replace("<!-- VIEW ACTIONS -->",reviewed.workspace?"":'<div class="actions"><button id="details" aria-expanded="false">Details</button></div>');
+      .replace("<body>",portal?'<body class="readOnly" data-library-portal="true">':'<body class="readOnly">')
+      .replace(/<button type="button" id="projectSettings"[^>]*>(.*?)<svg.*?<\/svg><\/button>/,scheduleAdapter?"$&":'<span id="projectSettings">$1</span>')
+      .replace("<!-- VIEW ACTIONS -->",connected||reviewed.workspace?"":'<div class="actions"><button id="details" aria-expanded="false">Details</button></div>');
   }
-  const data=editing?"":'<script type="application/json" id="schedule-data">'+
+  const data=editing||connected?"":'<script type="application/json" id="schedule-data">'+
     JSON.stringify(reviewed).replaceAll("<","\\u003c")+'</script>\n';
   return html.replace("__RUDI_WORDMARK__",wordmark)
     .replace("<!-- STYLES -->",()=>"<style>\n"+css+"</style>")

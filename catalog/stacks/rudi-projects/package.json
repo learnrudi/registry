@@ -2,7 +2,7 @@
   "name": "@rudi/rudi-projects-stack",
   "private": true,
   "type": "module",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Shared local project and campaign planning for people and AI agents.",
   "license": "MIT",
   "engines": {
@@ -11,6 +11,7 @@
   "scripts": {
     "start": "node src/projects.mjs mcp",
     "test": "node --test test/*.test.mjs",
+    "test:host": "node --test test/host/*.test.mjs",
     "verify": "npm test"
   }
 }

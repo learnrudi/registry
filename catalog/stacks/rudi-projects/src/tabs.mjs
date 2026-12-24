@@ -1,12 +1,13 @@
 // The packager places these helpers in the editor's module scope.
 const coreViews=["overview","team","gantt","list"];
+const dormant=tab=>toolTabs.includes(tab.id)&&!enabled(plan,tab.id);
 function optionalTabs(){
-  const tabs=plan.tabs??defaultTabs(plan.type);
+  const tabs=plan.tabs?.filter(tab=>!dormant(tab))??builtInTabs(plan);
   if(tabs.some(t=>t.id==="library"||t.name?.toLowerCase()==="library"))return tabs;
   return [...tabs,{id:"library",visible:true}];
 }
 function viewKeys(){
-  return [...coreViews,...optionalTabs().filter(tab=>tab.visible).map(tab=>tab.id)];
+  return [...coreViews,...optionalTabs().filter(tab=>tab.visible).map(tab=>tab.id)].filter(key=>tabLevel(key)!=="hidden");
 }
 function arrangeTabs(){
   const nav=get("workspaceTabs");
@@ -56,11 +57,13 @@ function customizeTabs(){
   showPanel(plan.name,"Customize tabs","Overview, Team, Gantt and Tasks are always visible.",palette[0][0]);
   const draft=optionalTabs().map(tab=>({...tab}));
   const {form,finish}=editor();
-  const list=add(form,"div","tabOptions");
+  const options=add(form,"div","tabOptions");
+  columnHead(options,"tabGrid",[["","Show"],["","Tab name"],["","Order"]]);
+  const list=add(options,"div");
   function draw(){
     list.replaceChildren();
     draft.forEach((tab,index)=>{
-      const row=add(list,"div","tabOption");
+      const row=add(list,"div","tabOption tabGrid");
       tabOption(row,tab);
       const name=tab.name??get(tab.id+"Tab").textContent;
       for(const [direction,step,icon] of [["up",-1,"↑"],["down",1,"↓"]]){
@@ -75,11 +78,10 @@ function customizeTabs(){
         move.disabled=to<0||to>=draft.length;
       }
       if(tab.items?.length===0){
-        const remove=button(row,"tabMove","Remove empty tab",()=>{
+        action(row,"Remove empty tab",()=>{
           draft.splice(index,1);
           draw();
-        });
-        remove.textContent="×";
+        },"tabRemove");
       }
     });
   }
@@ -90,7 +92,7 @@ function customizeTabs(){
     draw();
     list.children[pos].querySelector(".tabName").focus();
   },"textAction tabAdd");
-  finish("Save tabs",()=>commit(validatePlan({...plan,tabs:draft})),
+  finish("Save tabs",()=>commit(validatePlan({...plan,tabs:[...draft,...(plan.tabs??[]).filter(dormant)]})),
     "Hiding a tab keeps its records. Changes apply to this "+plan.type+" only.");
 }
 
@@ -104,21 +106,35 @@ function editTabItem(tab,index){
   const {field,finish}=editor();
   const name=field("Item title","text",item?.name??"",{max:120,wide:true,required:true});
   const notes=field("Notes","textarea",item?.notes??"",{max:5000,wide:true});
+  const date=plan.type==="role"?field("Item date","date",item?.date??(item?"":chosenWeek||""),{wide:true}):null;
   notes.rows=5;
   finish("Save item",()=>{
     const items=tab.items.slice();
-    items[index]={name:name.value,notes:notes.value,done:item?.done??false};
+    items[index]={name:name.value,notes:notes.value,done:item?.done??false,...(date?.value?{date:date.value}:{})};
     saveTabItems(tab,items);
   });
   name.focus();
 }
 function drawTabItems(root,top,tab){
-  action(top,"Add item",()=>editTabItem(tab,tab.items.length),"primary");
-  if(!tab.items.length)add(root,"p","helper","Add your first item, then select its title to edit the details.");
+  const writable=tabLevel(tab.id)==="edit";
+  if(writable)viewAction(top,"Add item",()=>editTabItem(tab,tab.items.length));
+  const visible=item=>!chosenWeek||!item.date||monday(item.date)===chosenWeek;
+  const items=tab.items.filter(visible);
+  if(!items.length){
+    add(root,"p","helper",chosenWeek?"No items this week.":"Add your first item, then select its title to edit the details.");
+    return;
+  }
+  const labels=[["",tab.name==="Decisions"?"Decision":"Item"],["","Status"]];
+  if(items.some(item=>item.notes))labels.push(["","Notes"]);
+  columnHead(root,"itemGrid",labels);
   tab.items.forEach((item,index)=>{
-    const row=add(root,"div","tabItem");
-    const check=add(row,"input");
+    if(!visible(item))return;
+    const row=add(root,"div","tabItem itemGrid");
+    const state=add(row,"label","decisionState");
+    const check=add(state,"input");
+    add(state,"span","",item.done?"Done":"Open");
     check.type="checkbox";
+    check.disabled=!writable;
     check.checked=item.done;
     check.setAttribute("aria-label","Complete "+item.name);
     check.onchange=()=>{
@@ -127,7 +143,18 @@ function drawTabItems(root,top,tab){
       saveTabItems(tab,items);
     };
     const open=button(row,"workLink","Edit "+item.name,()=>editTabItem(tab,index));
+    open.disabled=!writable;
     add(open,"b","",item.name);
-    if(item.notes)add(open,"small","",item.notes);
+    if(!item.notes)return;
+    const note=add(row,"small","itemNotes",item.notes);
+    note.id="note-"+index;
+    note.hidden=true;
+    const toggle=button(row,"noteToggle","Notes for "+item.name,()=>{
+      note.hidden=!note.hidden;
+      toggle.setAttribute("aria-expanded",String(!note.hidden));
+    });
+    toggle.title="Show or hide notes";
+    toggle.setAttribute("aria-controls",note.id);
+    toggle.setAttribute("aria-expanded","false");
   });
 }

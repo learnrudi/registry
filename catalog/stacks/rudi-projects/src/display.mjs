@@ -2,11 +2,16 @@ export const DAY = 86400000;
 export function iso(time) {
   return new Date(time).toISOString().slice(0,10);
 }
-export function bounds({month}) {
+export function bounds({month,endDate}) {
   if (typeof month!=="string" || !/^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(month))
     throw Error("Choose a starting month from 1900 through 2099.");
   const [year, n] = month.split("-").map(Number);
-  return [month + "-01", iso(Date.UTC(year,n+2,0))];
+  const start=month+"-01";
+  if(endDate===undefined)return [start,iso(Date.UTC(year,n+2,0))];
+  if(typeof endDate!=="string"||!/^\d{4}-\d\d-\d\d$/.test(endDate)||endDate<start||
+      endDate>"2100-02-28"||!Number.isFinite(Date.parse(endDate))||iso(Date.parse(endDate))!==endDate)
+    throw Error("Choose a valid finish on or after the starting month.");
+  return [start,endDate];
 }
 export const statuses = ["Planned","In progress","Blocked","Done"];
 export const kinds = new Map([["work","Task"],["decision","Milestone"],["estimate","Estimate"],["meeting","Meeting"]]);
@@ -25,6 +30,12 @@ function luminance(hex) {
 export function contrast(a,b) {
   const x=luminance(a)+.05,y=luminance(b)+.05;
   return Math.max(x,y)/Math.min(x,y);
+}
+// The first open item whose dependencies are done. `held` adds what these rows cannot show.
+export function nextOpenTask(tasks,all=tasks,held=()=>false){
+  const done=new Set(all.filter(t=>t.status==="Done").map(t=>t.id));
+  return tasks.filter(t=>!["Done","Blocked"].includes(t.status)&&t.needs.every(id=>done.has(id))&&!held(t))
+    .sort((a,b)=>a.start.localeCompare(b.start))[0];
 }
 export function memberTasks(plan,name){
   return plan.tasks.filter(t=>t.assignee.split(",").map(x=>x.trim()).includes(name));

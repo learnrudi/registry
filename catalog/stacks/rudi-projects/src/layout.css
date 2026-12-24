@@ -1,8 +1,8 @@
 :root {
   color-scheme:light;
-  --ink:#0F1115; --sub:#3B4049; --line:#E6DFD0; --paper:#FFFDF8; --page:#FBF8F1;
+  --ink:#0F1115; --sub:#50575C; --line:#E6E4DE; --paper:#FFFDF8; --page:#FBF8F1;
   --teal:#1FB8A8; --deep-teal:#177F74; --coral:#D95F49;
-  --shell:var(--ink); --grid:var(--line); --wash:#F2EDE3;
+  --shell:var(--ink); --grid:var(--line); --wash:#F2F0EA;
   --mono:"IBM Plex Mono",Menlo,monospace;
   --axis: 300px 172px minmax(0,1fr);
   font:15px/1.45 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
@@ -13,23 +13,21 @@ body {background:var(--page); color:var(--ink); -webkit-font-smoothing:antialias
 button,summary {font:inherit;color:inherit;cursor:pointer}
 button {padding:0;border:0;background:none}
 button:focus-visible,summary:focus-visible {outline:3px solid var(--ink);outline-offset:-3px;z-index:2}
-button svg,.fold svg {height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button svg,.fold svg {height:var(--control-icon);width:var(--control-icon);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .page {max-width:1720px;margin:auto;padding:0 clamp(12px,1.65vw,28px) 20px}
 header,.identity,.project,.actions,.chartfoot,.key,.key>span,.guidance,.panelhead,.fold {display:flex;align-items:center}
 header,.chartfoot,.guidance,.panelhead {justify-content:space-between;gap:14px}
 header {min-height:68px;padding:8px 1px}
 .identity,.project {gap:13px;white-space:nowrap}
-.wordmark {display:block;width:64px;height:auto;flex:none}
+.wordmark {display:block;width:46px;height:auto;flex:none}
 .project {padding-left:0}
 h1 {font-size:17px;line-height:1.3;font-weight:640;letter-spacing:-.025em}
 .period,.edition {font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .period span {padding:0 3px}
 .actions {gap:3px}
 .actions button,.panelhead button {display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
-.actions button {height:34px;padding:0 10px;gap:6px;font-size:12.5px;font-weight:500;color:var(--sub);white-space:nowrap}
-.actions button svg {width:15px;height:15px}
+.actions button {height:var(--control);padding:0 10px;gap:6px;font-size:var(--control-label);font-weight:500;color:var(--sub);white-space:nowrap}
 .actions button:hover,.panelhead button:hover {background:var(--wash);color:var(--deep-teal)}
-.panelhead button {min-width:44px;min-height:44px}
 .chartfoot {flex-wrap:wrap;padding:12px 2px 0}
 h2 {font-size:19px;line-height:1.25;letter-spacing:-.024em}
 .key {gap:9px 19px;flex-wrap:wrap;color:var(--sub);font-size:12px;font-weight:500}
@@ -43,13 +41,13 @@ h2 {font-size:19px;line-height:1.25;letter-spacing:-.024em}
 .key .call {background:var(--shell)}
 .columns {display:grid;grid-template-columns:var(--axis);align-items:stretch;width:100%;text-align:left}
 .sticky {position:sticky;top:0;z-index:4;background:var(--paper);border-radius:0}
-.axis {background:var(--shell);color:var(--paper);overflow:hidden;border-radius:0}
+.axis {background:var(--wash);color:var(--ink);overflow:hidden;border-radius:0}
 .axisname,.axislead,.name,.lead {display:flex;align-items:center;min-width:0;padding:0 10px}
 .axisname,.name {padding-left:19px}
-.axisname,.axislead {font-size:12px;font-weight:550;letter-spacing:.01em;color:var(--paper)}
+.axisname,.axislead {font-size:12px;font-weight:550;letter-spacing:.01em;color:var(--sub)}
 .months {display:grid;height:31px;align-items:stretch;font-size:13px;letter-spacing:.01em;font-weight:600}
 .months span {display:grid;place-items:center;border-left:1px solid #ffffff35}
-#weeks {height:23px;background:#ffffff10;position:relative;color:var(--paper);font-size:11px;line-height:23px;font-variant-numeric:tabular-nums}
+#weeks {height:23px;background:transparent;position:relative;color:var(--sub);font-size:11px;line-height:23px;font-variant-numeric:tabular-nums}
 #weeks span {position:absolute;transform:translateX(-50%)}
 #weeks .monthline {background:#ffffff35}
 .track {display:block;position:relative;isolation:isolate;align-self:stretch;min-width:0}
@@ -58,14 +56,40 @@ h2 {font-size:19px;line-height:1.25;letter-spacing:-.024em}
 .monday {width:1px;background:var(--grid)}
 .monthline {width:1px;background:var(--line)}
 .group {--tone:var(--ink);--edge:color-mix(in srgb,var(--tone) 68%,var(--ink))}
-.phaseHeading {display:flex;background:var(--tint)}
+.phaseHeading {display:flex;background:color-mix(in srgb,var(--tone) 5%,var(--page));border-top:1px solid var(--line)}
+.phaseHeading :is(.phaseAdd,.phaseRename) svg {display:none}
 .phaseAdd {flex:none;font-size:12px;font-weight:550;padding:0 12px;white-space:nowrap}
 .phaseAdd:hover {background:color-mix(in srgb, var(--tone) 12%, transparent)}
-.fold {background:var(--tint);color:var(--ink);flex:1;min-width:0;min-height:32px;gap:10px;text-align:left;padding:4px 16px;font-size:13px;letter-spacing:.003em;font-weight:650}
-.fold::before {content:"";flex:none;width:6px;height:1.2em;background:var(--tone);border-radius:2px}
-.fold svg {margin-left:auto;transition:transform .16s ease}
+.fold {container-type:inline-size;background:inherit;color:var(--ink);flex:1;min-width:0;min-height:32px;gap:10px;text-align:left;padding:4px 16px;font-size:13px;letter-spacing:.003em;font-weight:650}
+.fold::before {content:"";flex:none;width:3px;height:1em;background:var(--tone);border-radius:2px}
+#scheduleProgress {display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:12px;position:sticky;left:0;width:100%;--tone:var(--deep-teal)}
+.listing #scheduleProgress {display:none}
+.completion {display:flex;align-items:center;gap:8px;margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.completion progress {width:clamp(60px,9vw,128px);height:8px;accent-color:var(--tone)}
+.completionPercent {font-size:12px;width:5ch;text-align:right;white-space:nowrap}
+@media(min-width:681px){
+  .completion .sectionTotal {min-width:14ch;text-align:right}
+}
+@media(max-width:680px){
+  .completion {gap:4px}
+  .completion progress {width:40px}
+  #scheduleProgress {padding-inline:6px}
+}
+@container(max-width:360px){
+  .fold .completion {display:grid;grid-template-columns:auto auto;row-gap:0}
+  .fold .completion progress {grid-column:1/-1;width:100%}
+}
+@container(max-width:230px){
+  .fold .completion {column-gap:2px;grid-template-columns:36px auto}
+  .fold .completion .sectionTotal {grid-column:1/-1;grid-row:1;min-width:0}
+  .fold .completion progress {grid-column:1}
+  .fold .completionPercent {font-size:10px;width:auto}
+}
+.fold svg {transition:transform .16s ease}
 .fold[aria-expanded=false] svg {transform:rotate(-90deg)}
 .fold:hover {filter:brightness(.97)}
+.sectionTotal {flex:none;white-space:nowrap;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sub)}
+.sectionCheck {margin-inline-start:4px;color:var(--deep-teal);font-weight:650}
 .seq {font-size:11px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:.04em;padding:0 3px}
 .job {min-height:34px;position:relative;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.25}
 .job:is(:hover,:focus-visible) {background:var(--tint)}
@@ -75,7 +99,7 @@ h2 {font-size:19px;line-height:1.25;letter-spacing:-.024em}
 .job.gate .name {color:var(--ink);font-weight:600}
 .mark {position:absolute;top:50%;transform:translateY(-50%);height:14px;border-radius:2px}
 .mark.work {background:var(--tone)}
-.mark.work,.mark.estimate {outline:1px solid var(--edge);outline-offset:-1px}
+.mark.estimate {outline:1px solid var(--edge);outline-offset:-1px}
 .mark.decision,.mark.meeting {width:13px;height:13px;color:var(--edge);transform:translate(-50%,-50%) rotate(45deg);border-radius:2px}
 .when {position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11.5px;letter-spacing:.005em;font-weight:500;color:var(--sub)}
 .ship .when {color:var(--ink)}
@@ -88,7 +112,7 @@ dialog {color:var(--ink);background:var(--paper);border:0;width:min(570px,94vw);
 dialog::backdrop {background:#0F111566}
 body:has(dialog[open]) {overflow:hidden}
 .panelhead {padding:15px 23px;position:sticky;top:0;background:var(--paper);z-index:3}
-.panelhead button {padding:0;width:33px;height:33px}
+.panelhead button {padding:0;width:var(--control);height:var(--control);flex:none}
 #eyebrow {font-weight:600;font-size:13px;color:var(--ink)}
 .panelbody {padding:21px 25px 27px}
 .panelbody h2 {font-size:25px}
@@ -97,7 +121,7 @@ body:has(dialog[open]) {overflow:hidden}
 .subhead {font-size:13px;color:var(--ink);font-weight:600;margin:9px 0 16px}
 .dep {text-align:left;display:block;color:var(--deep-teal);font-size:14px;margin:7px 0;text-decoration:underline;text-underline-offset:3px}
 @media screen and (min-width:891px) and (pointer:fine) {
-  #chart {--group-height:clamp(24px,3.25svh,32px)}
+  #chart {--group-height:var(--control-compact)}
   .job {min-height:clamp(24px,calc((100svh - 116px - var(--phases) * var(--group-height)) / var(--count)),36px)}
   .name {padding-block:3px}
   .fold {min-height:var(--group-height);padding-block:2px}
@@ -127,17 +151,16 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:680px) {
   :root {--axis:1fr}
-  .axisname,.axislead,.hint,.weekend {display:none}
+  .axisname,.axislead,.hint,.weekend,.sectionTotal .doneLabel {display:none}
   .page {padding-inline:8px}
   header {gap:3px;padding-block:2px}
   .identity {gap:8px}
-  .wordmark {width:43px}
+  .wordmark {width:36px}
   .project {gap:0;padding-left:9px;flex-direction:column;align-items:flex-start}
   h1 {font-size:14px}
   .period {font-size:11px}
   .actions {gap:0}
   .actions button {width:40px;height:40px;padding:0}
-  .actions button svg {width:17px;height:17px}
   .actions button span {display:none}
   .key {display:grid;grid-template-columns:auto auto;gap:7px 15px;font-size:11px}
   .key .call,.key .decision {margin-inline:5px}
@@ -154,10 +177,15 @@ body:has(dialog[open]) {overflow:hidden}
   .fold {min-height:40px}
   .panelhead,.panelbody {padding:15px}
   .panelbody h2 {font-size:21px}
-  .actions button,.panelhead button {min-height:42px}
+  .actions button,.panelhead button {min-height:var(--control)}
+}
+@media screen and (max-width:480px) {
+  .phaseHeading :is(.phaseAdd,.phaseRename) {flex:0 0 44px;min-height:44px}
+  .phaseHeading :is(.phaseAdd,.phaseRename) svg {display:block;margin:auto}
+  .phaseHeading :is(.phaseAdd,.phaseRename) span {display:none}
 }
 @media screen and (max-width:355px) {
-  .wordmark {width:37px}
+  .wordmark {width:32px}
   .project {padding-left:6px}
   .identity {gap:5px}
   h1 {font-size:12.5px}
@@ -193,7 +221,7 @@ body:has(dialog[open]) {overflow:hidden}
   .mark {height:9px}
   .mark.decision {width:10px;height:10px}
   .fold {min-height:0;height:18px;font-size:9.5px;padding:1px 6px;gap:7px}
-  .seq {font-size:8px}
+  .seq,.sectionTotal {font-size:8px}
   .group > div[hidden] {display:block!important}
   .guidance {font-size:9px;padding:6px 0 0}
 }
@@ -203,13 +231,16 @@ body:has(dialog[open]) {overflow:hidden}
 .viewSwitch button {border-bottom:2px solid transparent;font-size:12.5px;font-weight:550;line-height:28px;white-space:nowrap;padding:0 14px;color:var(--sub)}
 .viewSwitch button[aria-pressed="true"] {border-color:var(--deep-teal);color:var(--ink)}
 .viewSwitch button:hover {color:var(--deep-teal)}
-.actions #saveCopy {color:var(--deep-teal);font-weight:600}
 .actions #saveCopy.warning,.warning {color:var(--ink)}
 #notice {position:fixed;z-index:8;bottom:15px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:9px;background:var(--ink);color:var(--paper);box-shadow:0 4px 16px #0F111522;font-size:13px;max-width:95vw;width:max-content}
 #notice:not([hidden]) {display:flex;align-items:center;gap:18px}
-#undo {color:var(--teal);font-weight:650;padding:3px}
+#undo {min-height:var(--control);color:var(--teal);font-weight:650;padding:3px}
 #storageNote {max-width:640px}
-button.job {user-select:none;-webkit-user-select:none}
+header .actions #onlineAction {width:auto;flex:none;color:var(--action);font-size:13px;font-weight:600;padding:0 9px;min-height:var(--control);white-space:nowrap;border:0;background:transparent;border-radius:6px}
+header .actions #onlineAction:hover {background:var(--active-wash)}
+.branded header .actions #onlineAction {color:var(--brand-foreground)}
+@media(max-width:680px){header .actions #onlineAction {font-size:12px;padding:0 5px}}
+@media print {#onlineAction {display:none}}
 .assigneeLabel {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .statusMark {margin-right:6px;font-size:13px;font-weight:650}
 .statusMark:empty,.clash[hidden] {display:none}
@@ -237,22 +268,19 @@ button.job {user-select:none;-webkit-user-select:none}
 .listing .axis {min-height:42px;font-weight:550;font-size:12px}
 .listing :is(.track,.lead,.axislead,#scale,.statusMark),.listing + .chartfoot .key {display:none}
 .listing .name {align-items:center}
-.listing .teamCell,.listing .personCell,.listing .fromCell,.listing .endCell {font-size:12px;line-height:1.35;overflow-wrap:anywhere;padding-block:3px}
-.listing .teamCell {color:var(--sub)}
-.personCell.muted {color:var(--sub)}
+.listing .fromCell,.listing .endCell {font-size:12px;line-height:1.35;overflow-wrap:anywhere;padding-block:3px}
 .badge {font-size:11.5px;font-weight:550;color:var(--sub);padding:3px 0;white-space:nowrap}
-[data-state="1"] :is(.statusMark,.badge) {color:var(--ink)}
-[data-state="2"] :is(.statusMark,.badge) {color:var(--ink)}
+[data-state="1"] .statusMark {color:#3565AC}
+[data-state="2"] .statusMark {color:#A44524}
 [data-state="2"] .badge {color:#a44524}
-[data-state="3"] :is(.statusMark,.badge) {color:var(--ink)}
+[data-state="3"] .statusMark {color:var(--deep-teal)}
 [data-state="3"] .badge {color:var(--deep-teal)}
 .editor {padding:14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin:14px 0 18px;font-size:13px}
 .editField {display:grid;gap:5px;min-width:0;font-size:12px;font-weight:600}
 .taskTitle,.editInfo {min-width:0;overflow-wrap:anywhere}
 .name .symbol,.name .clash {flex-shrink:0}
-.editField input,.editField select,.editField textarea {box-sizing:border-box;font:inherit;font-weight:400;font-family:inherit;font-size:13px;color:var(--ink);min-width:0;width:100%;height:36px;border:1px solid #6E6C64;background:var(--paper);border-radius:6px;padding:4px 7px}
+.editField :is(input,select,textarea,dd) {box-sizing:border-box;font:inherit;font-weight:400;font-family:inherit;font-size:13px;color:var(--ink);min-width:0;width:100%;height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:4px 7px}
 .editActions {display:flex;align-self:end;align-items:center;justify-content:end;gap:7px}
-.editActions button {padding:0 10px;font-weight:600;font-size:12px;min-height:36px;border-radius:6px}
 .cancel {color:var(--sub)}
 .cancel:hover {background:var(--wash)}
 .saveEdit {background:var(--teal);color:var(--ink)}
@@ -269,12 +297,9 @@ button.job {user-select:none;-webkit-user-select:none}
 @media screen and (max-width:947px) {
   .actions button span {display:none}
   .actions button {width:36px;padding:0}
-  .actions button svg {height:17px;width:17px}
   .identity,.project {gap:9px}
   .project {padding-left:10px}
   .listing .name {padding:5px 8px 5px 12px}
-  .listing .teamCell {display:none}
-  .listing .axis .listOnly:nth-child(3) {display:none}
   .listing .columns {grid-template-columns:2.2fr 1.5fr .72fr .72fr .95fr}
 }
 @media screen and (max-width:785px) {
@@ -294,7 +319,6 @@ button.job {user-select:none;-webkit-user-select:none}
   .listing .job :is(.name,.listOnly) {padding:0}
   .listing .name {grid-column:1 / 3;grid-row:1}
   .listing .statusCell {grid-column:3;grid-row:1;justify-content:end}
-  .listing .personCell {grid-column:1;grid-row:2}
   .listing .fromCell {grid-column:2;grid-row:2}
   .listing .endCell {grid-column:3;grid-row:2;justify-content:start}
   .endCell::before {content:"–";padding-right:5px}
@@ -303,7 +327,7 @@ button.job {user-select:none;-webkit-user-select:none}
 }
 @media screen and (max-width:550px) {
   .editor {grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
-  .editField input,.editField select,.editField textarea {font-size:16px;height:40px;padding-inline:4px}
+  .editField :is(input,select,textarea,dd) {font-size:16px;height:40px;padding-inline:4px}
   .editField input[type="date"] {font-size:14px}
   .editActions {grid-column:1/-1;order:1}
 }
@@ -328,12 +352,11 @@ button.job {user-select:none;-webkit-user-select:none}
 #projectSettings svg {width:14px;flex:none}
 #title {overflow:hidden;text-overflow:ellipsis}
 .period,.actions {flex:none}
-.actions #addTask,#startProject {background:var(--teal);color:var(--ink);font-weight:600}
-.actions #addTask:hover,#startProject:hover {background:var(--ink);color:var(--paper)}
+#startProject {background:var(--teal);color:var(--ink);font-weight:600}
+#startProject:hover {background:var(--ink);color:var(--paper)}
 #empty {position:relative;padding:clamp(50px,12vh,135px) 0;border-bottom:1px solid var(--line)}
 #empty h2 {font-size:clamp(34px,4.4vw,60px);letter-spacing:-.04em;font-weight:550;line-height:1.12;max-width:58%}
 #empty p {color:var(--sub);margin:16px 0 24px;font-size:clamp(17px,1.5vw,20px);max-width:min(52%,42ch)}
-#startProject {padding:10px 18px;border-radius:7px;font-size:14px}
 #schedule:has(#empty:not([hidden])) .chartfoot {display:none}
 #eyebrow,.fold span,.check {overflow-wrap:anywhere}
 #eyebrow {min-width:0}
@@ -342,7 +365,7 @@ button.job {user-select:none;-webkit-user-select:none}
 .editField textarea {height:60px;resize:vertical}
 .editField[hidden],.key[hidden] {display:none}
 .dependencies {color:var(--sub);font-size:12px}
-.dependencies summary {font-weight:600;color:var(--ink)}
+.dependencies summary {font-weight:600;color:var(--ink);min-height:var(--control-compact);align-content:center}
 .dependencies[open] .choices {margin-top:6px;max-height:150px;overflow:auto}
 .check {display:flex;align-items:baseline;gap:7px;padding-block:4px;cursor:pointer}
 .check input {margin:0;flex:none}
@@ -365,16 +388,12 @@ button.job {user-select:none;-webkit-user-select:none}
   .period {font-size:10.5px}
 }
 @media screen and (max-width:680px) {
-  .actions #addTask {width:auto;padding-inline:8px}
-  .actions #addTask span {display:inline}
   .actions {gap:2px}
   .viewSwitch button {padding:0 7px}
   .project {flex:1;justify-content:space-between}
   .identity h1 {max-width:100%}
 }
 @media screen and (max-width:400px) {
-  .actions #addTask {width:36px}
-  .actions #addTask span {display:none}
   .editor {gap:10px 7px}
   .editField input[type="date"] {font-size:13px}
 }
@@ -413,40 +432,35 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 .viewSwitch button {padding-inline:9px}
 .actions {flex-wrap:wrap}
 #empty h2{font-size:clamp(32px,4.2vw,52px)}
-.primary,.secondary {padding:11px 17px;border-radius:6px;font-weight:600;font-size:15px}
 .primary{background:var(--teal)}
 .secondary{border:1px solid var(--sub)}
 #startCampaign{margin-left:8px}
 .primary:hover,.secondary:hover{background:var(--ink);color:var(--paper)}
 .screen {padding:clamp(20px,4vw,60px) 0;overflow-wrap:anywhere}
-.screen h2 {font-size:clamp(32px,4vw,54px);letter-spacing:-.04em;margin:10px 0 18px;font-weight:550}
-.screen h3 {font-size:21px;font-weight:550;margin:14px 0}
+.screen h2 {font-size:clamp(24px,2.2vw,32px);letter-spacing:-.025em;margin:6px 0 14px;font-weight:550}
+.screen h3 {font-size:17px;font-weight:550;margin:14px 0}
 .screen p {max-width:60ch;margin:10px 0;color:var(--sub);font-size:17px}
 .screen .caption {font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
 .hero,.brief {display:grid;grid-template-columns:1.6fr 1fr;gap:7%}
 .hero {padding-bottom:12px}
 .hero p,.hero .completion {font-size:18px;line-height:1.4;letter-spacing:0;color:var(--ink);margin:0}
-.hero .textAction {margin:4px 14px 0 0;min-height:40px}
+.hero .textAction {margin:4px 14px 0 0}
 .hero progress {width:100%;height:8px;accent-color:var(--deep-teal)}
-.textAction {color:var(--deep-teal);text-align:left;font-weight:600;margin:10px 16px 10px 0}
+.textAction {color:var(--deep-teal);text-align:left;font-weight:600;min-height:var(--control);font-size:var(--control-label);margin:10px 16px 10px 0}
 .textAction:hover{text-decoration:underline}
 .controls {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .screen .helper {font-size:14px;margin-bottom:28px}
 .member .memberHeading {display:flex;align-items:center;gap:20px;padding:18px 0;width:100%}
-.member summary:after {content:"+";font-size:20px}
-.member[open] summary:after {content:"−"}
 .member .memberHeading span {flex:1;font-size:18px}
 .member small {display:block;color:var(--sub);font-weight:400}
-.memberInfo {padding:0 0 22px 60px}
 .workLink {display:block;width:100%;text-align:left;padding:12px 0;overflow-wrap:anywhere}
-.workLink:hover,.member summary:hover {background:var(--wash)}
+.workLink:hover {background:var(--wash)}
 @media(max-width:960px) {
   header {display:flex;flex-wrap:wrap}
   .actions {margin-left:auto}
 }
 @media(max-width:700px) {
   .hero,.brief {grid-template-columns:1fr;gap:18px}
-  .memberInfo{padding-left:0}
   .member .memberHeading{gap:10px}
 }
 @media print {#workspaceTabs,.controls,.textAction {display:none}}
@@ -454,7 +468,6 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 /* All views share the header width. Only reading content uses a narrower measure. */
 @media screen {
   html {scrollbar-gutter:stable}
-  .screen {max-width:1100px;margin-inline:auto}
   header:has(#workspaceTabs:not([hidden])) {
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
@@ -464,26 +477,31 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
     margin-bottom:8px;
   }
   header .actions {grid-column:2;grid-row:1;flex-wrap:nowrap}
-  .actions #addTask {min-width:44px;min-height:44px}
   #moreActions {position:relative}
   #moreActions summary {
     display:flex;align-items:center;gap:9px;min-height:44px;padding:0 10px;
     font-size:14px;font-weight:550;list-style:none;
   }
   #moreActions summary::-webkit-details-marker {display:none}
-  #moreActions summary::after {
-    content:"";width:6px;height:6px;border:solid currentColor;
-    border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);
-  }
-  #moreActions[open] summary::after {transform:translateY(2px) rotate(225deg)}
   #moreActions summary:hover,#moreActions[open] summary {color:var(--deep-teal)}
-  #moreActions:has(.warning) summary {text-decoration:underline;text-decoration-color:var(--coral)}
+  #moreActions:has(.warning) summary::before {content:"";position:absolute;right:4px;top:3px;width:6px;height:6px;background:var(--coral);border-radius:50%}
   .commands {
-    position:absolute;right:0;top:100%;z-index:10;min-width:158px;padding:4px;
-    background:var(--paper);border:1px solid var(--line);border-radius:8px;
-    box-shadow:0 6px 18px #0f111514;
+    position:absolute;right:0;top:calc(100% + 4px);z-index:10;width:max-content;min-width:min(226px,88vw);max-width:88vw;
+    padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:9px;
+    box-shadow:0 6px 22px #132a2314;max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain;
   }
-  #moreActions .commands button {display:flex;width:100%;height:44px;justify-content:start;padding:0 12px;font-size:14px}
+  body:has(#exampleNav:not([hidden])) .commands {max-height:calc(100dvh - 126px)}
+  .commandLabel {font-size:12px;font-weight:550;color:var(--sub);padding:6px 11px 3px}
+  .commands .commandLabel:not(:first-child) {margin-top:5px;border-top:1px solid var(--line)}
+  .commands #newPlan {position:relative;margin-top:9px}
+  .commands #newPlan::before {content:"";position:absolute;top:-5px;left:0;right:0;border-top:1px solid var(--line)}
+  #moreActions .commands button {
+    display:flex;width:100%;min-height:var(--control);height:auto;justify-content:start;gap:10px;padding:5px 11px;
+    font-size:var(--control-label);font-weight:500;line-height:1.35;text-align:left;white-space:normal;color:var(--ink);
+  }
+  #moreActions .commands button:is(:hover,:focus-visible) {color:var(--action);background:var(--active-wash)}
+  #moreActions .commands svg {width:var(--control-icon);height:var(--control-icon);flex:none;color:var(--action)}
+  #moreActions #saveCopy.warning {font-weight:650}
   #moreActions .commands button[hidden] {display:none}
   #workspaceTabs:not([hidden]) {
     grid-column:1/-1;
@@ -500,12 +518,9 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 }
 @media screen and (min-width:681px) and (pointer:fine) {
   header:has(#workspaceTabs:not([hidden])) {grid-template-rows:42px 36px}
-  .actions #addTask,.panelhead button,.editActions button {min-height:32px;height:32px;min-width:32px}
-  #moreActions summary,#moreActions .commands button {min-height:32px;height:32px;font-size:13px;padding:0 9px}
+  #moreActions summary {min-height:32px;height:32px;font-size:13px;padding:0 9px}
   #workspaceTabs button {font-size:13px;padding:0 8px}
-  .primary,.secondary {font-size:13px;padding:6px 11px}
   .textAction,.workLink {font-size:13px}
-  .hero .textAction {min-height:32px}
   .workLink {padding:7px 0}
   .member .memberHeading {padding:10px 0}
   .member .memberHeading span {font-size:16px}
@@ -514,64 +529,56 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   header:has(#workspaceTabs:not([hidden])) {column-gap:6px;grid-template-rows:52px 44px}
   header .identity {grid-column:1}
   header .project {flex-direction:column;align-items:start;gap:1px;padding:0}
-  header .actions #addTask {width:44px;padding:0}
-  header .actions #addTask span {display:none}
   #moreActions summary {padding:0 6px}
 }
 .screen{padding-top:clamp(10px,1.4vw,20px)}
-.metrics,.metricRow,.recordTop,.recordLine,.filters,.stageBar{display:flex;align-items:center;gap:16px}
-.metrics,.recordTop{justify-content:space-between;flex-wrap:wrap}
+.metrics,.metricRow,.recordLine{display:flex;align-items:center;gap:16px}
+.metrics{justify-content:space-between;flex-wrap:wrap}
 .metrics{padding:16px 0 24px;margin-bottom:8px}
-.metrics b{display:block;font-size:30px;line-height:1.2;font-weight:500}
-.metrics small,.recordMain small,.filters small{display:block;color:var(--sub);font-size:14px}
+.metrics b{display:block;font-size:23px;line-height:1.2;font-weight:500}
+.metrics small,.filters small{display:block;color:var(--sub);font-size:14px}
 .metricRow{padding:10px 0}
 .metricRow progress{accent-color:var(--deep-teal);margin-left:auto;width:35%;height:9px}
-.recordTop h2{font-size:clamp(32px,3.4vw,46px)}
-.stageBar,.filters{flex-wrap:wrap;gap:10px;margin:10px 0 18px}
-.stageChoice{padding:5px 4px;border-bottom:2px solid transparent;font-size:14px}
-.stageChoice[aria-pressed=true],.stageChoice:hover{border-color:var(--deep-teal);font-weight:600}
-.filters input,.filters select,.recordLine select{font:inherit;color:var(--ink);border:1px solid #6E6C64;border-radius:5px;padding:7px;background:var(--paper);max-width:100%}
-.filters input{flex:1;min-width:160px}
+.recordLine select{font:inherit;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px;background:transparent;max-width:100%}
 .filters input::placeholder{color:var(--sub)}
 .recordLine{padding:6px 0}
 .recordLine:hover{background:var(--wash)}
-.recordMain{display:grid;grid-template-columns:1.2fr 1fr auto auto;text-align:left;align-items:center;gap:14px;flex:1;min-width:0;padding:9px 0;overflow-wrap:anywhere}
-.recordMain b{font-weight:600}
 .recordLine .textAction{margin:0;font-size:14px}
-.previewText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .controls button:disabled{opacity:.45;cursor:default}
 .editField textarea[rows]{height:110px;resize:vertical}
-@media(max-width:740px){
+@media(max-width:680px){
   .metrics{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
   #workspaceTabs:not([hidden]) {gap:2px}
   #workspaceTabs button{font-size:13px;line-height:1.4;padding:6px 3px;min-width:44px}
   .recordLine{gap:6px;flex-wrap:wrap}
-  .recordMain{grid-template-columns:minmax(0,1fr) auto;flex-basis:100%;gap:5px}
-  .recordMain span:first-child{grid-column:1/-1}
-  .filters input{flex-basis:100%}
-  .recordMain span{font-size:14px}
   .metricRow progress{max-width:28%}
-  .recordTop{gap:4px;margin-bottom:16px}
 }
 
 .tabOptions {grid-column:1/-1;min-width:0}
-.tabOption {display:flex;gap:10px;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
+.tabGrid {display:grid;grid-template-columns:44px minmax(0,1fr) repeat(2,44px);align-items:center;gap:0 4px;padding-inline:9px}
+.tabRemove {grid-column:2/-1;justify-self:start;font-size:13px;min-height:var(--control-compact);color:var(--sub)}
+.tabRemove:hover {text-decoration:underline}
+.tabGrid>:first-child {justify-self:center}
+.tabGrid.columnHead>:last-child {grid-column:3/5;text-align:center}
+.tabOption {min-height:48px;border-bottom:1px solid var(--line)}
 .tabOption input[type=checkbox] {flex:none;width:18px;height:18px;margin:0;accent-color:var(--deep-teal)}
 .tabLabel,.tabName,.tabItem .workLink {flex:1;min-width:0}
 .tabLabel {cursor:pointer;padding-block:10px;font-size:14px;font-weight:550}
 .tabName {font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--sub);border-radius:5px;padding:7px}
-.tabMove {font-size:18px;height:36px;width:34px;border-radius:6px}
+.tabMove {font-size:18px;height:var(--control);width:var(--control);justify-self:center;border-radius:var(--control-radius)}
 .tabMove:disabled {opacity:.3;cursor:default}
 .tabMove:enabled:hover {background:var(--wash);color:var(--deep-teal)}
-.tabAdd {grid-column:1/-1;justify-self:start;margin-block:0;min-height:40px}
+.tabAdd {grid-column:1/-1;justify-self:start;margin-block:0}
 .tabAdd::before {content:"+ ";font-size:16px}
-.tabItem {display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line)}
-.tabItem input {width:18px;height:18px;accent-color:var(--deep-teal)}
-.tabItem input:checked + button b {text-decoration:line-through;color:var(--sub)}
-.tabItem small {display:block;white-space:pre-wrap;color:var(--sub);margin-top:4px;font-weight:400}
 @media (max-width:520px) {
-  .tabOption {gap:4px}
+  .editor:has(.tabOptions),.editor.brandEditor {padding-inline:0}
+  .tabOptions .tabGrid {column-gap:1px;padding-inline:2px}
   .tabName {font-size:16px}
+}
+@media (max-width:680px),(pointer:coarse) {
+  .tabMove,.tabAdd,.tabRemove {min-height:var(--control)}
 }
 .linksHead {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .linksHead .textAction,.toggleLinks {font-size:13px;min-height:32px;margin:0}
@@ -583,7 +590,7 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 .resource:hover b {text-decoration:underline;text-underline-offset:3px}
 .resource svg {flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .resource small {display:block;font-size:12px;color:var(--sub)}
-.linkMove,.editLink {min-width:28px;min-height:30px;border-radius:4px;font-size:16px;color:var(--sub)}
+.linkMove,.editLink {min-width:var(--control-compact);min-height:var(--control-compact);border-radius:4px;font-size:16px;color:var(--sub)}
 .linkMove:disabled {opacity:.35;cursor:default}
 .linkMove:enabled:hover,.editLink:hover {background:var(--wash);color:var(--ink)}
 .editLink {font-size:12px;font-weight:550;padding:0 6px}
@@ -600,7 +607,7 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 .taskLine.subtask .name {font-weight:400}
 .subtask .mark.work {height:10px;background:color-mix(in srgb,var(--tone) 78%,var(--paper));outline:0}
 .subtask .name {position:relative}
-.childCount {flex:none;margin-left:auto;padding:1px 5px;font:11px/1.45 var(--mono);color:var(--edge);background:var(--tint);border-radius:4px;white-space:nowrap}
+.childCount {flex:none;margin-left:auto;padding:1px 5px;font:11px/1.45 var(--mono);color:var(--edge);white-space:nowrap}
 .parentTask .taskTitle {font-weight:600;margin-right:7px}
 @media screen {
   html {scrollbar-gutter:auto}
@@ -622,15 +629,16 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .chartfoot:has(.hint:empty) {display:none}
   .phaseRename,.addSubtask {color:var(--sub);font-size:12px;font-weight:500}
   .phaseRename {padding:0 7px}
+  .phaseHeading :is(.phaseRename,.phaseAdd,.openProject) {min-height:var(--control-compact);align-self:center}
   .phaseRename:hover,.addSubtask:hover {color:var(--ink);background:var(--tint)}
   .emptySection {font-size:13px;padding:9px 16px;color:var(--sub)}
   #chart {--indent:30px}
-  .axisname:has(#foldActions:not([hidden])) {gap:4px;padding:0 8px}
+  .axisname:has(#foldActions:not([hidden])) {gap:4px}
   #filter {min-width:0;flex:1;border:0;border-radius:0;cursor:pointer;color:inherit;background:transparent;font:inherit;text-overflow:ellipsis}
   #filter option {color:var(--ink);background:var(--paper)}
   #foldActions:not([hidden]) {display:flex;flex:none;margin-left:auto}
   #foldActions button {padding:0 5px;font-size:11.5px;white-space:nowrap}
-  #filter,#foldActions button {min-height:32px}
+  #filter,#foldActions button {min-height:var(--control)}
   .axisname :is(button,select):hover {text-decoration:underline;text-underline-offset:3px}
   .axisname :is(button,select):focus-visible {outline:2px solid currentColor;outline-offset:-2px}
   .taskLine .job .name {padding-left:var(--indent)}
@@ -642,27 +650,21 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .subtasks::before,.subtask .name::before,.subtasks>.addSubtask::before {content:"";position:absolute;left:calc(var(--indent) / 2);background:color-mix(in srgb,var(--tone) 40%,var(--paper));pointer-events:none}
   .subtasks::before {top:0;bottom:14px;width:1px}
   .subtask .name::before,.subtasks>.addSubtask::before {top:50%;height:1px;width:calc(var(--indent) / 2 + 2px)}
-  .subtasks>.addSubtask {position:relative;display:block;min-height:28px;padding:0 10px 0 calc(var(--indent) + 8px);color:var(--edge)}
+  .subtasks>.addSubtask {position:relative;display:block;min-height:var(--control-compact);padding:0 10px 0 calc(var(--indent) + 8px);color:var(--edge)}
   .editActions .addSubtask {order:-1;margin-right:auto;color:var(--deep-teal)}
   .editActions .addSubtask:hover {background:var(--wash)}
-  .actions #addSection {white-space:nowrap;color:var(--deep-teal)}
-  #moreActions .commands {max-height:calc(100dvh - 62px);overflow:auto}
   #title {white-space:nowrap}
   .memberStatus {max-width:32%;text-align:right}
   .activeWork {margin-top:22px}
   .activeWork .helper {margin:4px 0 10px}
-  .activityRow {display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr;gap:10px;width:100%;text-align:left;align-items:center;padding:8px 0;font-size:14px;overflow-wrap:anywhere}
-  .activityRow:hover {background:var(--wash)}
-  .activityRow small {display:block;color:var(--sub)}
-  .activityRow span:last-child {text-align:right}
 }
 @media screen and (min-width:741px) {
-  #overview {padding-block:clamp(6px,1.4vh,20px)}
   #overview .hero {padding-bottom:2px}
-  #overview .metrics {margin-bottom:0;padding:clamp(8px,1.6vh,18px) 0}
+  #overview .metrics {margin-bottom:0;padding:clamp(5px,.9vh,14px) 0}
   #overview h3 {margin:8px 0}
   #overview .brief p {margin:6px 0 14px}
   #overview .workLink {padding:4px 0}
+  #overview .workstream .workLink {padding-block:3px}
 }
 @media screen and (min-width:741px) and (max-height:820px) {
   #overview .hero p,#overview .completion {font-size:16px}
@@ -677,29 +679,23 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .subtasks::before {bottom:22px}
   .editActions {flex-wrap:wrap}
   .phaseAdd,.phaseRename {min-height:44px;padding-inline:7px}
-  .actions #addSection {min-width:40px;min-height:44px;padding:0}
 }
 @media screen and (max-width:680px) {
   .guidance {display:grid;gap:2px;padding:5px 1px}
   .guidance .edition {text-align:left}
   .chartfoot {padding:4px 0}
   .chartfoot .key {gap:4px 10px}
-  .actions #addSection span {display:none}
-  .activityRow {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
-  .activityRow span:nth-child(2) {text-align:right}
   .job .lead {padding-left:var(--indent)}
   .subtask .job .lead {padding-left:calc(var(--indent) + 10px)}
   .taskFold {height:44px}
   .listing .job {padding-left:0}
-  .listing .job .personCell {padding-left:var(--indent)}
-  .listing .subtask .job .personCell {padding-left:calc(var(--indent) + 10px)}
   #chart:has(#foldActions:not([hidden])) :is(.sticky,.axis) {display:block}
   #chart:has(#foldActions:not([hidden])) .axisname {display:flex}
   .listing .axis .listOnly {display:none}
   #chart:not(.listing):has(#foldActions:not([hidden])) {scroll-padding-top:98px}
   .phaseHeading .fold {gap:5px;padding-inline:5px}
 }
-@media screen and (max-width:400px) {header .period {display:none}}
+
 @media screen and (max-height:480px) {
   .chartfoot {display:none}
   .guidance {font-size:11px;padding:3px 0}
@@ -711,21 +707,18 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .taskLine.subtask .name {padding-left:20px}
 }
 
-.libraryActions,.docRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.libraryActions :is(input,select){font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid #ced6de;max-width:100%;padding:8px 2px}
-.libraryActions input{flex:1;min-width:130px}
-.libraryList{margin-top:18px}
+.docRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.libraryList{margin-top:12px}
 .docRow{padding:10px 0;overflow-wrap:anywhere}
 .docRow div{flex:1;min-width:110px}
 .docRow div :is(button,a){text-align:left;font-size:15px;font-weight:600;padding:0;color:inherit}
 .docRow small{display:block;color:#536579;margin-top:3px}
-.recordTop:has(.libraryActions){flex-wrap:wrap}
 @media screen and (max-width:420px){
   #workspaceTabs:not([hidden]){gap:0;justify-content:space-between}
   #workspaceTabs button{font-size:12px;min-width:0;padding-inline:2px}
 }
 @media screen and (max-width:360px){
-  #workspaceTabs button{font-size:11px;padding-inline:1px}
+  #workspaceTabs button{font-size:12px;padding-inline:5px}
 }
 
 /* Every access mode uses the same scroll areas, typography and tab geometry. */
@@ -747,7 +740,6 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 /* Keep the task and its context together in a narrow side pane. */
 @media screen and (max-width:890px) {
   .taskLine .job {row-gap:0}
-  .listing .taskLine .job {padding-block:4px}
   .listing .badge {padding-block:0}
   .childCount {padding:0 3px;line-height:1.35}
   dialog:has(.taskEditor) {max-height:96dvh}
@@ -758,23 +750,14 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .taskEditor {margin:0;padding:6px 0 0;gap:6px 8px}
   .taskEditor .editField {gap:2px}
   .taskEditor .editActions {padding-block:4px;gap:3px}
-  .taskEditor .editActions button {padding-inline:5px}
   .taskEditor textarea {height:48px}
 }
 @media screen and (max-width:890px) and (pointer:fine) {
   #chart {--indent:28px}
   .taskFold {height:auto}
-  .phaseHeading :is(.fold,.phaseAdd,.phaseRename),.subtasks>.addSubtask,
-  #filter,#foldActions button {min-height:30px}
+  .phaseHeading .fold {min-height:var(--control-compact)}
   .subtasks::before {bottom:15px}
-  .taskEditor .editField :is(input,select) {height:30px;font-size:13px;padding-block:2px}
-  .taskEditor .editActions button {min-height:32px}
-  dialog:has(.taskEditor) .panelhead button {min-height:32px;height:32px}
-}
-@media screen and (min-width:681px) and (max-width:890px) {
-  #chart:not(.listing) .job .name {padding-block:3px 0}
-  #chart:not(.listing) .job .lead {padding-block:0 3px;padding-left:var(--indent)}
-  #chart:not(.listing) .subtask .lead {padding-left:calc(var(--indent) + 10px)}
+  .taskEditor .editField :is(input,select,dd) {height:30px;font-size:13px;padding-block:2px}
 }
 @media screen and (max-width:680px) {
   #chart:not(.listing) .taskLine .job {padding-top:3px}
@@ -783,7 +766,6 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .taskLine .lead {line-height:1.2}
   .taskLine .name {padding-right:6px}
   .listing .taskLine .job {padding-inline:0 6px}
-  .listing .taskLine .personCell {font-size:11.5px}
   .taskLine .job .name .clash {margin-right:3px}
 }
 
@@ -800,10 +782,15 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
   .taskDrawer .subhead {margin:4px 0 0;font-size:12px;color:var(--sub)}
   .taskDrawer .taskEditor {margin:12px 0 0;padding:0;gap:10px 8px}
   .taskDrawer .editField :is(input,textarea,select) {max-width:100%}
+  .taskDrawer .editField dd {display:flex;align-items:center;height:auto;min-height:36px;margin:0}
+  .taskDrawer .editField dd:has(time) {font-size:12px;font-variant-numeric:tabular-nums;padding-inline:3px}
+  .editField :is(input,textarea,select):enabled:hover {border-color:var(--sub)}
+  .editField :is(input,textarea,select):focus-visible,.customRole:focus-visible {
+    outline:2px solid var(--deep-teal);outline-offset:0;border-radius:3px
+  }
   .taskDrawer .editField input[type=date] {font-size:12px;padding-inline:3px}
   .taskDrawer .editInfo:empty {display:none}
-  .taskDrawer .editActions {flex-wrap:wrap;gap:4px;border-top:1px solid var(--line)}
-  .taskDrawer .editActions button {padding-inline:6px}
+  .taskDrawer .editActions {flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);--control-padding:7px}
   .taskSummary {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;
     border-block:1px solid var(--line);margin:16px 0;padding:14px 0;font-size:14px}
   .taskSummary dt {color:var(--sub)}
@@ -813,6 +800,7 @@ header{flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
 @media screen and (max-width:480px) {
   #panel.taskDrawer {width:100vw}
   #panel.taskDrawer .panelbody {padding:12px}
+  #panel.taskDrawer .editActions {--control-padding:5px}
   #panel.taskDrawer .taskEditor {gap:8px 6px;margin-top:9px}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
