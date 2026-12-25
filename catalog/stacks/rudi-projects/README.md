@@ -2,7 +2,26 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack updates the branding of [RUDI Projects 0.9.3](https://github.com/learnrudi/rudi-projects/tree/0efe4eb572c8b728e631a2c7cdff781aba2d943d). It includes the local plan model, editor, CLI and stdio MCP server. No provider credentials or third-party Node modules are required.
+This stack packages [RUDI Workforce at `c7519b8`](https://github.com/learnrudi/rudi-projects/tree/c7519b845476d4fa3599a615f8997682eacc7f65). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+
+## Update every installation before using 0.9.5 features
+
+Existing projects and campaigns on the default three months keep their file version. Catalog 0.9.4 and earlier refuse a Role and both file versions below, and leave the file unchanged. They can open other plans but drop newer document types and sections when they save.
+
+| When you save | File version |
+| --- | --- |
+| A chosen project finish (`endDate`) | 2 |
+| A task that waits for work in another project | 3 |
+
+Update every editor, CLI, MCP installation and hosted workspace that shares the plan first. Then reconnect agent sessions and reopen editors. An older file that already has a finish date moves to version 2 the next time 0.9.5 saves it. Installing 0.9.4 over a newer local build can also lose access to a plan with a chosen finish.
+
+## Plan and track work
+
+A project covers three calendar months unless you choose **Project finish** in the brief. It can then run for years. A finish that would leave scheduled work out is refused. Roles have no finish.
+
+Open a task and use **In other projects** to make it wait for a task or milestone in another plan. Only the waiting task saves the link. [Prerequisites in other projects](src/SHARING.md#prerequisites-in-other-projects) covers states, copied folders and the `confirm-folder` command, which a person must run.
+
+Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions and supervision. `mcp --report-only <id> --direct --dir <folder>` offers an agent that one tool for one plan.
 
 Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
 
@@ -16,7 +35,7 @@ Navigation and the status footer stay in place as the active view scrolls. Analy
 
 Choose **More → Customize tabs** to arrange the optional views or add a named list with checkboxes and notes. Each plan retains Overview, Team, Gantt and Tasks. Existing plans keep their default tabs until customized. Upgrade all writers to 0.4.0 or later before using this feature. Visibility changes preserve the underlying data.
 
-From the catalog checkout run `npm run verify` for offline contract, model, workspace and transport tests. The standalone distribution and macOS launcher live upstream. For the editor use `node src/projects.mjs serve <id> --direct --dir <folder>` after checking the ID.
+From the catalog checkout run `npm run verify` for offline contract, model, workspace and transport tests. Run `npm run test:host` outside the verification sandbox for the editor routes and folder identity. It opens a loopback port and, on a Mac, mounts small temporary disk images. The standalone distribution and macOS launcher live upstream. For the editor use `node src/projects.mjs serve <id> --direct --dir <folder>` after checking the ID.
 
 [Shared editing and host setup](src/SHARING.md) explains access boundaries. Without workspace configuration, the default MCP command exposes tool definitions only. The optional profile is local to each host. Keep separate owners isolated. Verify the exact ID, revision and plan type before editing.
 

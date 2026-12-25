@@ -1,7 +1,8 @@
 import {decodePlan,encodePlan,validateBranding} from "./plan.mjs";
 import {viewer} from "./publish.mjs";
 import {page} from "./shell.mjs";
-import {writeFileSync} from "node:fs";
+import {examplePlans} from "./examples.mjs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 
 const root = new URL("../",import.meta.url);
@@ -10,13 +11,31 @@ export function build(options) {
     const {plan,edition}=decodePlan(options.snapshot);
     const safe=encodePlan(plan,edition);
     const preset=options.branding?JSON.stringify(validateBranding(options.branding)).replace(/</g,"\\u003c"):"null";
-    return build().replace('id="workspaceBrand">null</script>',()=>'id="workspaceBrand">'+preset+'</script>').replace('id="baseline">null</script>',()=>'id="baseline">'+safe+'</script>');
+    return page().replace('id="workspaceBrand">null</script>',()=>'id="workspaceBrand">'+preset+'</script>').replace('id="baseline">null</script>',()=>'id="baseline">'+safe+'</script>');
   }
   if (options !== undefined) {
     if (options.mode!==undefined && options.mode!=="view") throw Error("Unknown export mode.");
     return viewer(options);
   }
-  return page();
+  return galleryPage();
+}
+
+export const exampleNav=()=>readFileSync(new URL("src/example-nav.html",root),"utf8").trim();
+export const exampleStyles=()=>readFileSync(new URL("src/examples.css",root),"utf8");
+
+export function galleryPage({styles="",script="",portfolio=false}={}){
+  const examples=JSON.stringify(examplePlans()).replaceAll("<","\\u003c");
+  let gallery=readFileSync(new URL("src/examples.html",root),"utf8").replace("__EXAMPLE_DATA__",()=>examples);
+  gallery=gallery.replace("<!-- EXAMPLE NAV -->",exampleNav);
+  const theme=exampleStyles();
+  if(portfolio)gallery=gallery.replace("<span>Editable samples</span>",
+    '<a class="demoPortfolio" href="/portfolio">Portfolio Gantt <span aria-hidden="true">→</span></a>');
+  let html=page({theme:theme+styles}).replace("<!-- EXAMPLES -->",()=>gallery);
+  if(script){
+    if(/<\/script/i.test(script))throw Error("Unsafe gallery script");
+    html=html.replace(/(<script type="module">[\s\S]*?)<\/script>/,(_,start)=>start+"\n"+script+"</script>");
+  }
+  return html;
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

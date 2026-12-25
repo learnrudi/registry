@@ -1,17 +1,24 @@
-.brandSample {grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:58px;padding:9px 12px;overflow-wrap:anywhere}
-.brandSample img,.branded header .wordmark {width:88px;height:32px;object-fit:contain;object-position:left center;flex:none}
+.brandEditor .brandLabel {grid-column:1/-1;font-size:12px;font-weight:600;margin-bottom:-5px}
+.brandEditor>.textAction {grid-column:1/-1;justify-self:start;margin:0;min-height:40px}
+.brandEditor .editActions {flex-wrap:wrap}
+.brandEditor .editActions .textAction {order:-1;margin:0 auto 0 0}
+.brandEditor input[type=color] {padding:3px 0;cursor:pointer}
+.brandEditor input[type=file] {height:auto;padding:6px 0}
+.brandSample {grid-column:1/-1;border-radius:6px;display:flex;align-items:center;gap:14px;min-height:58px;padding:9px 12px;overflow-wrap:anywhere}
+.brandSample img,.branded header .wordmark {width:68px;height:27px;object-fit:contain;object-position:left center;flex:none}
 .brandSample i {width:26px;height:6px;margin-left:auto;flex:none}
 .brandSample strong,.brandName {max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandSample span {min-width:0}
 .brandName {font-weight:650}
 .branded {--brand-h:52px;--blue:var(--brand-link,#254fd4);--deep-teal:var(--brand-link,#17756d)}
 .branded header {position:relative;isolation:isolate;z-index:6}
 .branded header::before {content:"";background:var(--brand-header);position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:var(--brand-h);z-index:-1;pointer-events:none}
 .branded header .identity {align-items:center;flex-direction:row;min-height:var(--brand-h);gap:15px;color:var(--brand-foreground)}
-.branded header :is(#projectSettings,.period,#addSection,#moreActions summary,.brief summary,h1 small) {color:var(--brand-foreground)}
-.branded header :is(#projectSettings,#addSection,#moreActions summary):hover {background:transparent;text-decoration:underline}
-.branded header :is(#projectSettings,#addSection,summary):focus-visible {outline-color:var(--brand-foreground)}
-.branded .actions #addTask,.branded .primary,.branded .saveEdit {color:var(--brand-button);background:var(--brand-accent)}
-.branded .actions #addTask:hover,.branded .primary:hover,.branded .saveEdit:hover {filter:brightness(.9)}
+.branded header :is(#projectSettings,.period,#accessSettings,#projectAccess,#moreActions summary,.brief summary,h1 small) {color:var(--brand-foreground)}
+.branded header :is(#projectSettings,#moreActions summary):hover {background:transparent;text-decoration:underline}
+.branded header :is(#projectSettings,summary):focus-visible {outline-color:var(--brand-foreground)}
+.branded .primary,.branded .saveEdit {color:var(--brand-button);background:var(--brand-accent)}
+.branded .primary:hover,.branded .saveEdit:hover {filter:brightness(.9)}
 .branded .viewSwitch button[aria-pressed=true] {border-color:var(--brand-accent)}
 .platform {font-size:11px;white-space:nowrap}
 @media screen {
@@ -20,14 +27,15 @@
   .branded .guidance .edition {max-width:none}
 }
 @media screen and (max-width:680px),screen and (pointer:coarse) {
-  .branded header:has(#workspaceTabs:not([hidden])) {grid-template-rows:var(--brand-h) 44px}
+  .branded header:has(#workspaceTabs:not([hidden])) {grid-template-rows:var(--brand-h) auto}
+  .branded #workspaceTabs:not([hidden]) {min-height:44px}
   .branded .guidance {grid-template-columns:1fr auto}
   .branded #storageNote {grid-column:1/-1}
   .branded header .identity {gap:7px}
-  .branded header .wordmark {width:64px;height:26px}
+  .branded header .wordmark {width:50px;height:23px}
 }
 @media screen and (max-width:360px) {
-  .branded header .wordmark {width:54px}
+  .branded header .wordmark {width:42px}
   .branded header #title {white-space:normal;line-height:1.1}
 }
 @media print {

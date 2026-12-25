@@ -27,13 +27,13 @@ function reviewedPlan(){
     [...new Set(review.rows.map(row=>row.team))].map(name=>({
       name,role:[...new Set(review.rows.filter(row=>row.team===name).map(row=>review.groups[row.group]))].join(", ")
     }));
-  return {name:review.title,month:review.first.slice(0,7),type:"project",objective:review.objective,
+  return {name:review.title,month:review.first.slice(0,7),endDate:review.last,type:"project",objective:review.objective,
     strategy:workspace.strategy,target:workspace.target,
     briefSections:workspace.sections,reviews:review.meetings.map(date=>({date,name:workspace.reviews?.[date]})),caveat:review.caveat,branding:workspace.branding,
     team:members.map(person=>({...person,type:workspace.team?.length?"human":"team"})),
     tasks:review.rows.map(row=>({id:row.id,group:review.groups[row.group],name:row.title,lead:row.team,
       kind:row.kind,status:row.status,start:row.start,end:row.end,needs:row.needs,assignee:""})),
-    library:reviewedLibrary()};
+    library:reviewedLibrary(),next:review.next};
 }
 function showTask(t){
   showPanel(t.group,t.name,rangeLabel(t),palette[review.groups.indexOf(t.group)%palette.length][0],t.id);
