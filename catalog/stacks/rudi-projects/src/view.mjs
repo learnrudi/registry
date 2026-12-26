@@ -32,7 +32,7 @@ let storeForPage;
 let lastUndo;
 let hideNotice;
 let unsaved=false;
-const localNote="Edits stay in this browser. Use More → Save copy.";
+const localNote="Browser only · More → Save copy";
 function notice(message,canUndo=false) {
   clearTimeout(hideNotice);
   get("noticeText").textContent=message;
@@ -84,19 +84,45 @@ function openPlan() {
   }
   return true;
 }
-// Portable copies use authenticated links for files too large to embed.
-function portableSnapshot(){
-  if(!plan.library?.items.some(item=>item.storedBytes))return plan;
-  const items=plan.library.items.map(item=>{
-    if(!item.storedBytes)return item;
+const listedFile=item=>!!item.digest&&!item.storedBytes;
+// A hosted page lists its small files without their contents. Load them together for a copy
+// or a size check. Leave out any that can't load, so a copy never waits on one.
+async function listedContents(items){
+  const found=new Map();
+  if(!items.some(listedFile))return found;
+  try{
+    const response=await fetch(onlineFileURL(),{mode:"same-origin",credentials:"same-origin",cache:"no-store",
+      redirect:"error",signal:AbortSignal.timeout(60000)});
+    if(response.ok)for(const {digest,data} of (await response.json()).files)found.set(digest,data);
+  }catch{
+    // Offline, signed out or too slow. The caller decides what to do without them.
+  }
+  return found;
+}
+// Portable copies hold the small files. Files too large to embed, and any that can't be
+// loaded now, become authenticated links.
+async function portableSnapshot(current=plan){
+  if(!current.library?.items.some(item=>item.digest))return {copy:current,linked:0};
+  if(current.library.items.some(listedFile))notice("Preparing your copy…");
+  const contents=await listedContents(current.library.items);
+  let linked=0;
+  const items=current.library.items.map(item=>{
+    if(!item.digest)return item;
     const {storedBytes,filename,digest,...fields}=item;
+    if(!storedBytes&&contents.has(digest))return {...fields,filename,data:contents.get(digest)};
+    if(!storedBytes)linked++;
     return {...fields,url:onlineFileURL(item)};
   });
-  return {...plan,library:{...plan.library,items}};
+  return {copy:{...current,library:{...current.library,items}},linked};
 }
-function saveCopy() {
+function reportLinked(count){
+  if(count)storageMessage("Your copy has every edit, but "+(count===1?"1 file":count+" files")+
+    " couldn’t be loaded and will open as a link after sign-in.",true);
+}
+async function saveCopy() {
   try {
-    const snapshot=encodePlan(portableSnapshot(),crypto.randomUUID());
+    const {copy,linked}=await portableSnapshot();
+    const snapshot=encodePlan(copy,crypto.randomUUID());
     delete template.querySelector("body").dataset.projectHost;
     delete template.querySelector("body").dataset.projectRole;
     delete template.querySelector("body").dataset.permissions;
@@ -105,11 +131,12 @@ function saveCopy() {
     const url=URL.createObjectURL(file);
     const link=add(document.body,"a");
     link.href=url;
-    link.download=(plan.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "rudi-project")+"-"+todayISO+".html";
+    link.download=(copy.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "rudi-project")+"-"+todayISO+".html";
     link.click();
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
     notice("Check Downloads for your editable copy.");
+    reportLinked(linked);
   } catch {
     storageMessage("The download could not start. Keep this tab open and try Save copy again.",true);
   }
@@ -312,6 +339,11 @@ function suggestedDates(group) {
   const day=todayISO<firstDay || todayISO>lastDay ? firstDay : todayISO;
   return {start:day,end:iso(Math.min(Date.parse(day)+4*DAY,Date.parse(lastDay)))};
 }
+function parentStatusHint(progress){
+  if(progress==="Done")return "All subtasks are done. Reopen one to resume work.";
+  if(progress==="In progress")return "Some subtasks are done. This task stays in progress unless you mark it blocked.";
+  return "The first completed subtask starts progress. The last one completes this task.";
+}
 function showTask(item,owner="",group="",parent=null) {
   if(item&&previewSession&&(!["gantt","list"].includes(section)||tabLevel(section)!=="edit"))
     return previewTask(item);
@@ -363,15 +395,14 @@ function showTask(item,owner="",group="",parent=null) {
   });
   syncDates();
   const status=field("Status","select",t.status,{wide:true,choices:statuses.map(s=>[s,s])});
-  const hasChildren=plan.tasks.some(other=>other.parentId===t.id);
-  if(hasChildren){
-    status.disabled=t.status==="Done";
-    if(!status.disabled)status.querySelector('option[value="Done"]').disabled=true;
-    add(status.parentElement,"small","parentHint",status.disabled?
-      "All subtasks are done. Reopen one to clear the check.":"This task completes when all its subtasks are done.");
+  const progress=subtaskProgress(base.tasks).get(t.id);
+  if(progress){
+    status.disabled=progress==="Done";
+    for(const option of status.options)option.disabled=!!parentStatusError(progress,option.value);
+    add(status.parentElement,"small","parentHint",parentStatusHint(progress));
   }
-  const readResult=hasChildren?()=>({}):completionFields(field,t,status);
-  const repeat=t.parentId||hasChildren?null:repeatPicker(field,t);
+  const readResult=progress?()=>({}):completionFields(field,t,status);
+  const repeat=t.parentId||progress?null:repeatPicker(field,t);
   const notes=field("Notes","textarea",t.notes,{max:2000,wide:true});
   const options=[];
   const keep=new Set([...tasks.map(other=>other.id),...t.needs]);
@@ -517,10 +548,15 @@ function renderEditorControls(pristine,phases){
     "Add a section in the toolbar or name one when you add the first task.";
   get("startProject").textContent=pristine?"New project":"Add work item";
   get("startProject").onclick=pristine?()=>showProject("project"):()=>showTask();
+  drawProgress();
+}
+// The footer counts signs that a folded section hides.
+function drawProgress(){
   const assigned=tasks.filter(t=>t.assignee).length;
   const done=tasks.filter(t=>t.status==="Done").length;
   const issues=tasks.filter(t=>scheduleIssues(t).length).length;
-  get("progress").textContent=assigned+" of "+tasks.length+" assigned · "+done+" done"+(issues?" · "+issues+" with date conflicts":"");
+  get("progress").textContent=assigned+" of "+tasks.length+" assigned · "+done+" done"+(issues?" · "+issues+" with date conflicts":"")+
+    (heldRows?" · "+heldRows+" on hold":"");
 }
 function editorControls(start){
   placeWeekPicker();
@@ -611,12 +647,14 @@ function showMember(member,type){
   },agent?"Reference connector names only. Never enter credentials.":"");
   inputs.name.focus();
 }
-function exportPlan(){
-  const id=plan.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,64).replace(/^-|-$/g,"")||"plan";
+async function exportPlan(){
+  const {copy,linked}=await portableSnapshot();
+  const id=copy.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,64).replace(/^-|-$/g,"")||"plan";
   const link=add(document.body,"a");
-  link.href=URL.createObjectURL(new Blob([encodePlan(portableSnapshot(),id)],{type:"application/json"}));
+  link.href=URL.createObjectURL(new Blob([encodePlan(copy,id)],{type:"application/json"}));
   link.download=id+".rudi.json";
   link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  reportLinked(linked);
 }
 
 function availableRoles(){
@@ -626,15 +664,14 @@ function availableRoles(){
 function localOptions(task,field){
   if(field==="lead"||field==="status"){
     const role=field==="lead";
-    const children=!role&&tasks.some(t=>t.parentId===task.id);
-    const locked=children&&task.status==="Done";
+    const progress=!role&&subtaskProgress(plan.tasks).get(task.id);
     const choices=role?["",...availableRoles()]:statuses;
     return {
       assigned:[{id:task[field],name:task[field]||"No role"}],
       options:()=>choices.filter(value=>value!==task[field]).map(value=>({
-        id:value,name:value||"No role",disabled:locked||(children&&value==="Done")
+        id:value,name:value||"No role",disabled:!!parentStatusError(progress,value)
       })),
-      hint:children?(locked?"Reopen a subtask to change the parent’s status.":"The parent completes when every subtask is done."):"",
+      hint:progress?parentStatusHint(progress):"",
       save:(_,value)=>applyEdit(task,{[field]:value})
     };
   }

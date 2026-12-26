@@ -106,32 +106,48 @@ function checkHierarchy(result,plan,index) {
     if(parent.group!==item.group)throw Error("A subtask must be in the same section as its parent.");
   }
 }
-// Work on the validated copies so an undo snapshot never changes underneath the editor.
-// Only ordinary top-level work can own children. Decision milestones stay manual.
-function syncParentCompletion(tasks) {
-  const complete=new Map();
-  for(const task of tasks){
-    if(task.parentId)complete.set(task.parentId,complete.get(task.parentId)!==false && task.status==="Done");
+function subtaskProgress(tasks) {
+  const progress=new Map();
+  for(const {parentId,status} of tasks){
+    if(!parentId)continue;
+    const state=status==="Done"?"Done":"Planned";
+    const previous=progress.get(parentId);
+    progress.set(parentId,previous && previous!==state?"In progress":state);
   }
+  return progress;
+}
+
+// Only validated work parents have children. Keep their original open status
+// through partial and full completion so detaching subtasks is reversible.
+function syncParentProgress(tasks) {
+  const progress=subtaskProgress(tasks);
   for(const task of tasks){
-    if(complete.has(task.id)){
-      delete task.review;
-      delete task.completedOn;
-    }
-    if(complete.get(task.id)){
-      if(task.status!=="Done")task.resumeStatus=task.status;
+    const state=progress.get(task.id);
+    if(!state && !task.resumeStatus)continue;
+    delete task.review;
+    delete task.completedOn;
+    delete task.lastOpen;
+    const open=task.status==="Blocked"?"Blocked":task.resumeStatus??task.status;
+    delete task.resumeStatus;
+    if(state==="Done"){
+      if(open!=="Done")task.resumeStatus=open;
       task.status="Done";
-    }else if(task.resumeStatus){
-      if(task.status==="Done")task.status=task.resumeStatus;
-      delete task.resumeStatus;
-      delete task.completedOn;
-      delete task.review;
-      delete task.lastOpen;
-    }else if(complete.has(task.id) && task.status==="Done"){
-      // A previously finished standalone task now has open work.
+    }else if(state==="In progress" && open!=="Blocked"){
+      if(open==="Planned")task.resumeStatus=open;
       task.status="In progress";
-    }
+    }else if(state && task.status==="Done" && open!=="Blocked"){
+      // Reopening the only child also resumes work.
+      task.status="In progress";
+    }else task.status=open;
   }
+}
+
+function parentStatusError(progress,value) {
+  if(!progress || progress===value)return "";
+  if(progress==="Done")return "Reopen one of the subtasks first.";
+  if(value==="Done")return "Finish the remaining subtasks first.";
+  if(progress==="In progress" && value==="Planned")return "Some subtasks are already done.";
+  return "";
 }
 
 function validateLink(item) {
@@ -220,8 +236,14 @@ export function documentLink(input) {
 }
 export const onlineFileLimit=50*1024*1024;
 export const onlinePlanLimit=500*1024*1024;
+// A hosted page lists each small file by its digest and loads the contents when someone opens it.
+// Everywhere else a listed file is refused, because a saved copy must carry the file itself.
+export const libraryFileLimit=1048576;
+export const libraryLimit=2097152;
+let listedFiles=false;
+export function allowListedFiles(){listedFiles=true}
 const documentTypes=["pdf","txt","md","csv","png","jpg","jpeg","docx","xlsx","pptx"];
-function validateLibrary(library,sections) {
+function validateLibrary(library,sections,listed) {
   if(!Array.isArray(library?.items)||!Array.isArray(library.folders))throw Error("Invalid document library.");
   const folders=library.folders.map(name=>clean(name,"folder",60));
   if(new Set(folders.map(f=>f.toLowerCase())).size!==folders.length)throw Error("Duplicate folder name.");
@@ -252,8 +274,10 @@ function validateLibrary(library,sections) {
       stored+=storedBytes;
       return {id,title,...placement,...type,filename,storedBytes,digest};
     }
-    bytes+=binaryData(item.data,1048576,"document").length;
-    if(bytes>2097152)throw Error("The Library holds up to 2 MiB of files. Link larger documents instead.");
+    if(listed&&item.data===undefined&&typeof item.digest==="string"&&/^[0-9a-f]{64}$/.test(item.digest))
+      return {id,title,...placement,...type,filename,digest:item.digest};
+    bytes+=binaryData(item.data,libraryFileLimit,"document").length;
+    if(bytes>libraryLimit)throw Error("The Library holds up to 2 MiB of files. Link larger documents instead.");
     return {id,title,...placement,...type,filename,data:item.data};
   });
   if(bytes+stored>onlinePlanLimit)throw Error("The online Library holds up to 500 MiB of files.");
@@ -274,7 +298,7 @@ function accessProfile(input){
   }
   return {role,tabs:Object.fromEntries(entries)};
 }
-export function validatePlan(plan) {
+export function validatePlan(plan,listed=listedFiles) {
   const result = createPlan(plan.name,plan.month,plan.type);
   if(plan.domain!==undefined){
     const domain=clean(plan.domain,"domain",80,false);
@@ -316,7 +340,7 @@ export function validatePlan(plan) {
   const index = new Map(result.tasks.map(t=>[t.id,t]));
   if (index.size!==result.tasks.length) throw Error("Duplicate task ID.");
   checkHierarchy(result,plan,index);
-  syncParentCompletion(result.tasks);
+  syncParentProgress(result.tasks);
   const visiting = new Set(), visited = new Set();
   function visit(id) {
     if (visited.has(id)) return;
@@ -329,7 +353,7 @@ export function validatePlan(plan) {
   }
   result.tasks.forEach(t=>visit(t.id));
   validateRecords(result,plan);
-  if(plan.library!==undefined)result.library=validateLibrary(plan.library,sectionNames(result));
+  if(plan.library!==undefined)result.library=validateLibrary(plan.library,sectionNames(result),listed);
   if(plan.branding!==undefined)result.branding=validateBranding(plan.branding);
   if(plan.links!==undefined){
     if(!Array.isArray(plan.links))throw Error("Expected a list of project links.");
@@ -344,9 +368,9 @@ export function validatePlan(plan) {
 export function updateTask(plan, item) {
   const tasks = plan.tasks.slice();
   const index = tasks.findIndex(t=>t.id===item.id);
-  if(index>=0 && item.status!==tasks[index].status && tasks.some(t=>t.parentId===item.id)){
-    if(item.status==="Done")throw Error("Finish the remaining subtasks first.");
-    if(tasks[index].status==="Done")throw Error("Reopen one of the subtasks first.");
+  if(index>=0 && item.status!==tasks[index].status){
+    const reason=parentStatusError(subtaskProgress(tasks).get(item.id),item.status);
+    if(reason)throw Error(reason);
   }
   if(index>=0&&plan.type==="role"&&tasks[index].status!=="Done"&&item.status==="Done")item={...item,lastOpen:tasks[index].status};
   const moved=index>=0 && tasks[index].group!==item.group;
@@ -385,8 +409,8 @@ export function shiftDates(plan,task,mode,delta) {
 // Version 2 marks a chosen finish date. Version 3 marks prerequisites in other projects,
 // with or without a finish. Every other plan keeps version 1.
 export const planVersions=[1,2,3];
-export function encodePlan(plan,edition) {
-  const valid=validatePlan(plan);
+export function encodePlan(plan,edition,listed=false) {
+  const valid=validatePlan(plan,listed);
   const version=planHasPrerequisites(valid)?3:valid.endDate===undefined?1:2;
   return JSON.stringify({version,edition,plan:valid}).replace(/</g,"\\u003c");
 }
