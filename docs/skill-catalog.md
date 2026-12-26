@@ -113,6 +113,7 @@ recommendations based on distinct output and scope, not measured popularity:
 
 | Need | Starting point |
 |---|---|
+| Split a goal into tasks, choose models and effort, and coordinate authorized work | `skill:rudi-chief-of-staff` (Orchestrate) |
 | Map a proposed change before implementation | `skill:trace-feature-lineage` impact map |
 | Trace a feature and its data across repositories | `skill:trace-feature-lineage` |
 | Reduce bloated or conflicting agent instructions | `skill:rudi-context-gardener` |
@@ -147,7 +148,8 @@ A skill alone cannot install a tool, authenticate an account or approve an actio
 By default the native name is the public package slug. The
 [example native naming policy](native-skills.example.json) maps stable IDs to
 the shorter or more descriptive names, including `skill:rudi-decision-frontier`
-to `plan-feature`. The example also excludes retired IDs from future projection
+to `plan-feature` and `skill:rudi-chief-of-staff` to `orchestrate`.
+The example also excludes retired IDs from future projection
 when a previous package is still installed. It is optional and has no effect
 until adopted locally. Package lookup, stack links and receipt IDs stay stable.
 

@@ -23,6 +23,7 @@ describe("portable native skills", () => {
     const [policy, ids] = await Promise.all([loadPolicy(), skillIds()]);
     expect(policy.schemaVersion).toBe(1);
     expect(policy.skills["skill:rudi-decision-frontier"].name).toBe("plan-feature");
+    expect(policy.skills["skill:rudi-chief-of-staff"].name).toBe("orchestrate");
     expect(policy.skills["skill:rudi-crm"].name).toBe("crm-engagement-history");
     const names = ids.map(id => policy.skills[id]?.name ?? id.slice(6));
     expect(new Set(names).size).toBe(ids.length);

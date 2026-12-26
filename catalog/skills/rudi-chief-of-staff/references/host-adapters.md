@@ -1,5 +1,10 @@
 # Host Adapters
 
+Apply run files, saved attempts and archive checks only for durable coordination.
+For ordinary work, keep the assignment and evidence in the conversation.
+In either case, verify permissions, settings, destination and prior attempts
+before dispatch. Advice alone never triggers these operations.
+
 Use the current host's native capabilities as the source of truth. Tool names,
 native identifiers, concurrency, persistence, visibility, archive behavior,
 model profiles, usage telemetry, and worktree creation differ by host. Discover them during just-in-time binding

@@ -1,7 +1,7 @@
 interface:
-  display_name: "RUDI Delivery Coordinator"
-  short_description: "Govern decision promotion, project DAGs, and agent crews"
-  default_prompt: "Use $rudi-chief-of-staff to coordinate this objective from any required decision-frontier promotion through exact model routing, bounded resources and reviews, durable lifecycle records, and evidence-backed integration."
+  display_name: "Orchestrate"
+  short_description: "Choose tasks, models, effort and chats for a goal"
+  default_prompt: "Use $rudi-chief-of-staff to choose the tasks, models, effort and chat assignments for this goal. Show how they fit together and carry out only the work I authorize."
 
 policy:
   allow_implicit_invocation: false

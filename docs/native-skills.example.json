@@ -31,6 +31,9 @@
     "skill:reddit-saved-link-enrichment": {
       "name": "enrich-link-inbox"
     },
+    "skill:rudi-chief-of-staff": {
+      "name": "orchestrate"
+    },
     "skill:rudi-crm": {
       "name": "crm-engagement-history"
     },
