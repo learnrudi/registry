@@ -2,13 +2,15 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages [RUDI Workforce at `e05f556`](https://github.com/learnrudi/rudi-projects/tree/e05f556663fe385fa664dbe92804b5b8a0cb1999). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages [RUDI Workforce at `5286955`](https://github.com/learnrudi/rudi-projects/tree/5286955128e49e8d5794b6c8825fb88b80a01f33). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Updating to 0.9.6
+## Updating to 0.9.7
 
 Update the stack and its operator skill with `rudi update stack:rudi-projects --with-related-skills`. Reopen local editors and reconnect MCP sessions. Use 0.9.6 or later on all writers to keep partial parent progress consistent. This update keeps the existing file versions.
 
-Gantt and Tasks now share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
+When a linked task finishes, reopens or becomes unavailable, the local editor updates Overview on the next prerequisite check, even while you are in Gantt or Tasks. If a task form is open, close it to see the updated status.
+
+Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
 
 ## File compatibility since 0.9.5
 
