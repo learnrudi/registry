@@ -1,0 +1,57 @@
+
+body:has(#projectSettings:disabled) #workspaceTabs :is(.portfolioLink,.projectPicker) {display:none}
+#workspaceTabs .portfolioLink {
+  display:flex;align-items:center;flex:none;font-size:13px;font-weight:600;text-decoration:none;
+  color:var(--action);padding-inline:6px 2px
+}
+#projectSettings[aria-controls=projectMenu] {cursor:pointer}
+#workspaceTabs .portfolioLink:hover {text-decoration:underline}
+#workspaceTabs .projectPicker {
+  display:grid;place-items:center;color:var(--action);padding:0 6px;min-width:var(--control);
+  border-right:1px solid var(--line);margin-right:3px
+}
+#workspaceTabs .projectPicker:hover {background:var(--wash)}
+#workspaceTabs .projectPicker svg {width:var(--control-icon);height:var(--control-icon)}
+#workspaceTabs .projectPicker[aria-expanded=true] svg,#projectSettings[aria-expanded=true] svg {transform:rotate(180deg)}
+.projectMenu.commands {
+  position:fixed;inset:auto;margin:0;padding:6px;width:min(354px,100vw - 16px);max-width:none;
+  background:var(--paper);color:var(--ink);max-height:calc(100dvh - 68px);
+  font-size:14px;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 22px #132a231a
+}
+.projectMenu:not(:popover-open),.projectMenu .projectList [hidden] {display:none}
+.projectMenu:popover-open {display:flex;flex-direction:column}
+.projectMenu>* {flex-shrink:0}
+.projectMenu .projectList {flex-shrink:1;min-height:44px;overflow:auto;overscroll-behavior:contain}
+.projectMenu .projectList:not(:has(a:not([hidden]))) {display:none}
+.projectMenu .projectSearch {
+  margin:5px 6px 7px;padding:8px 10px;color:var(--ink);background:var(--paper);
+  font:inherit;min-width:0;border:1px solid var(--line);border-radius:6px
+}
+.projectMenu .projectSearch:focus {outline:2px solid var(--action);outline-offset:-2px}
+.projectMenu :is(a,button) {
+  display:flex;align-items:center;gap:12px;padding:5px 11px;min-height:var(--control);width:100%;font-size:var(--control-label);
+  font-weight:500;color:inherit;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;text-align:left;border-radius:6px
+}
+.projectMenu .destination::before {
+  content:"";width:12px;height:13px;flex:none;border:1.4px solid currentColor;border-radius:2px;
+  background:linear-gradient(currentColor,currentColor) center 4px / 6px 1px no-repeat,linear-gradient(currentColor,currentColor) center 8px / 6px 1px no-repeat
+}
+.projectMenu .allProjects::before,#workspaceTabs .projectPicker::before {
+  height:14px;width:15px;border:0;border-radius:0;
+  background:linear-gradient(currentColor,currentColor) left top / 70% 3px no-repeat,
+    linear-gradient(currentColor,currentColor) right center / 65% 3px no-repeat,
+    linear-gradient(currentColor,currentColor) left bottom / 48% 3px no-repeat
+}
+.projectMenu .commandLabel {padding-block:8px 3px}
+.projectMenu [aria-current] {color:var(--action);background:var(--active-wash);font-weight:600}
+.projectMenu [aria-current]::after {content:"";margin-left:auto;width:9px;height:5px;flex:none;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.projectMenu :is(a,button):is(:hover,:focus-visible) {background:var(--wash);outline-offset:-2px}
+.projectMenu :is(.editBrief,.menuHome) {color:var(--action);font-size:13px}
+.projectMenu .editBrief {border-top:1px solid var(--line);margin-top:5px;border-radius:0}
+@media(max-width:680px){
+  .branded header:has(.portfolioLink) .brandName {display:none}
+  .branded header:has(.portfolioLink) .brandName:not([hidden])~.project {padding-left:0}
+  .branded header:has(.portfolioLink) .brandName:not([hidden])~.project::before {display:none}
+  #projectSettings[aria-controls=projectMenu] #title {white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
+  .projectMenu .projectSearch {font-size:16px}
+}

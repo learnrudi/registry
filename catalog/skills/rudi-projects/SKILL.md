@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
-version: 0.9.6
+version: 0.9.8
 category: data
 tags:
   - planning
@@ -84,6 +84,10 @@ A linked plan uses a version 3 file, which catalog 0.9.4 and earlier refuse.
 Before linking, confirm that every editor and installation sharing the plan
 lists `projects_prerequisite`. See src/SHARING.md in the installed stack for
 copied folders and `confirm-folder`, which a person must decide.
+
+## Local Portfolio Gantt
+
+With Workforce 0.9.8 or later, use `rudi-projects portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
 
 ## Project links
 
