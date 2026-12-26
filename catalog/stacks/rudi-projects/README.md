@@ -2,9 +2,9 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages [RUDI Workforce at `907d915`](https://github.com/learnrudi/rudi-projects/tree/907d915f753f8207441eba185c1abae815e29835). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages [RUDI Workforce at `3129c6d`](https://github.com/learnrudi/rudi-projects/tree/3129c6df64a3b3dd9ed1987214f394f7ec8f0f2a). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Updating to 0.9.8
+## Updating to 0.9.9
 
 Update the stack and its operator skill with `rudi update stack:rudi-projects --with-related-skills`. Reopen local editors and reconnect MCP sessions. Use 0.9.6 or later on all writers to keep partial parent progress consistent. This update keeps the existing file versions.
 
@@ -17,6 +17,8 @@ Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visi
 Run `rudi-projects portfolio permits dock launch --direct --dir /path/to/plans` with the IDs of at least two existing plans you may view together. Open the private local address printed by the command and keep it private. Stop the server with Control-C.
 
 In **All tasks**, look below the task for the project holding it up. Select a source to see which tasks it affects directly and indirectly. Choose **All dependencies → Blocked or waiting** to narrow the list without changing saved status. Choose **Open source** in a task’s details to open the exact prerequisite in its usual editor. Missing or unverified sources show **Unavailable**. The portfolio is read-only. It rechecks on return and every 40 seconds while visible.
+
+In 0.9.9, the details show which task comes first when a prerequisite is due the day another task starts. **Pending decision** marks an unfinished same-day decision milestone. The footer counts open same-day links across the portfolio, even when filtered. A shared date never releases a hold.
 
 ## File compatibility since 0.9.5
 

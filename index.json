@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-26T16:15:05.000Z",
+  "generatedAt": "2026-12-26T16:24:24.000Z",
   "stats": {
     "total": 174,
     "byKind": {
@@ -3127,7 +3127,7 @@
       "id": "skill:rudi-projects",
       "kind": "skill",
       "name": "RUDI Workforce Tools",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9339,7 +9339,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workforce",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9413,18 +9413,18 @@
           },
           {
             "path": "README.md",
-            "size": 10269,
-            "sha256": "00b5f79171c64775737f4eac011b55bdea15ebc9cb6e4cee1c4afc636cc7e907"
+            "size": 10563,
+            "sha256": "c03f42cb35dda4779eca4ba2a7b8a5be28be8bfeece1c230db43a07464a9b478"
           },
           {
             "path": "manifest.json",
             "size": 1452,
-            "sha256": "6960e6997368014276569a2567854f9f699eabaac935faff5f768ec046d28eb3"
+            "sha256": "cf8129cc1a39f7fd0239069ce75a610c053c12d073de67991d36dbd7595c2e28"
           },
           {
             "path": "package.json",
             "size": 439,
-            "sha256": "34b40b67aaf80b25df5cc08e5f54507a1baea62dfebaba4c33d5a83c8e60e3e3"
+            "sha256": "92fe4e37d0138e5d050d92554eec97fb90a934e5978366ec434f5fcaa2ecd70d"
           },
           {
             "path": "src/SHARING.md",
@@ -9648,18 +9648,18 @@
           },
           {
             "path": "src/portfolio/portfolio-dependencies.mjs",
-            "size": 4903,
-            "sha256": "2a99c52547673565f97a2cc25fe72a288d720175f2e4a8f53fb2c4ffdbbf5ed9"
+            "size": 5698,
+            "sha256": "9db680db3c97f4d71f7d115df4ca83e8b45cec43d76bcfa1628eab0a26bf2d29"
           },
           {
             "path": "src/portfolio/portfolio.css",
-            "size": 2938,
-            "sha256": "972a16f21c5e9931f92e529eadc68cb653a3c0573db26b6acae8fe82ec3a8c87"
+            "size": 3018,
+            "sha256": "2000285bc3c366eb373a9c3c1a55b4e1a495d7674ca58409e2a29099e8baea41"
           },
           {
             "path": "src/portfolio/portfolio.mjs",
-            "size": 8772,
-            "sha256": "0560f017406c2e6aadf8f023e5aaf6387024592bd3577f2dfd608bf851d3b800"
+            "size": 9034,
+            "sha256": "691f2c05ae03e4c107e3dd28e19ad5972b850185564d5bdc09551cdd24b76d18"
           },
           {
             "path": "src/prerequisite-checks.mjs",
@@ -9888,8 +9888,8 @@
           },
           {
             "path": "test/package-contract.test.mjs",
-            "size": 2523,
-            "sha256": "d9eac0728c207d8a80528ba73bf6d1e63004a0b52f87ca67a84f33efcd5a2190"
+            "size": 2634,
+            "sha256": "e0f3079543ebb52a0616ba6b16efa8a3ca2e339829aa02f016041d1ad7666f90"
           },
           {
             "path": "test/page.test.mjs",
