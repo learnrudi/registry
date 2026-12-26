@@ -2,9 +2,15 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages [RUDI Workforce at `c7519b8`](https://github.com/learnrudi/rudi-projects/tree/c7519b845476d4fa3599a615f8997682eacc7f65). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages [RUDI Workforce at `e05f556`](https://github.com/learnrudi/rudi-projects/tree/e05f556663fe385fa664dbe92804b5b8a0cb1999). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Update every installation before using 0.9.5 features
+## Updating to 0.9.6
+
+Update the stack and its operator skill with `rudi update stack:rudi-projects --with-related-skills`. Reopen local editors and reconnect MCP sessions. Use 0.9.6 or later on all writers to keep partial parent progress consistent. This update keeps the existing file versions.
+
+Gantt and Tasks now share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
+
+## File compatibility since 0.9.5
 
 Existing projects and campaigns on the default three months keep their file version. Catalog 0.9.4 and earlier refuse a Role and both file versions below, and leave the file unchanged. They can open other plans but drop newer document types and sections when they save.
 
@@ -23,7 +29,7 @@ Open a task and use **In other projects** to make it wait for a task or mileston
 
 Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions and supervision. `mcp --report-only <id> --direct --dir <folder>` offers an agent that one tool for one plan.
 
-Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. Completing all children checks the parent. Reopening a subtask restores the prior open status. Decisions stay manual.
+Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. A planned parent moves to **In progress** when some subtasks are complete and **Done** when all are complete. Reopening a subtask resumes work. A parent marked **Blocked** stays blocked while work remains and returns to **Blocked** if reopened. Decisions stay manual.
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 

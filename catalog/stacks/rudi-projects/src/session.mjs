@@ -3,6 +3,7 @@ const permissionPreview=document.body.dataset.preview;
 const guestPlan=document.body.dataset.projectHost==="cloudflare"&&location.protocol==="https:"&&/^\/shared\/plans\/w-[a-f0-9]{64}$/.test(location.pathname);
 const cloudflareProject=onlinePlan||guestPlan||!!permissionPreview||document.body.dataset.projectHost==="cloudflare"&&location.protocol==="https:"&&/^\/projects\/[a-z0-9-]+$/.test(location.pathname);
 const shared=cloudflareProject||location.protocol==="http:"&&location.hostname==="127.0.0.1"&&location.pathname.startsWith("/plan/");
+if(cloudflareProject)allowListedFiles();
 let revision,failed=false,pending=Promise.resolve();
 function saveShared(snapshot){
   unsaved=true;
@@ -23,7 +24,7 @@ function saveShared(snapshot){
   });
 }
 if(openPlan()){
-  const linkedTask=cloudflareProject&&location.hash.startsWith("#task-")&&plan.tasks.find(t=>t.id===location.hash.slice(6));
+  const linkedTask=shared&&location.hash.startsWith("#task-")&&plan.tasks.find(t=>t.id===location.hash.slice(6));
   if(linkedTask&&plan.type==="role")chosenWeek=monday(linkedTask.start);
   if(cloudflareProject&&location.hash==="#team")section="team";
   render();
