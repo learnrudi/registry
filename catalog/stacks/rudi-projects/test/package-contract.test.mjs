@@ -25,6 +25,16 @@ test("the installed command advertises the exact Projects tool set without a pla
   const page=spawnSync(process.execPath,["src/package.mjs"],{cwd,encoding:"utf8"});
   assert.equal(page.status,0,page.stderr);
   assert.match(readFileSync(join(cwd,"index.html"),"utf8"),/data:image\/svg\+xml;base64,[A-Za-z0-9+/]{50}/);
+  const portfolio=spawnSync(process.execPath,["--input-type=module","-e",`
+    import {localPortfolio} from "./src/portfolio.mjs";
+    const open=localPortfolio((_,{id})=>({plan:{name:id,sections:[],tasks:[]}}),["a","b"]);
+    open("/portfolio",id=>"/plan/"+id)({headers:{}},{setHeader(){},end:html=>process.stdout.write(html)});
+  `],{cwd,encoding:"utf8",maxBuffer:4*1024*1024});
+  assert.equal(portfolio.status,0,portfolio.stderr);
+  assert.match(portfolio.stdout,/Blocked or waiting/);
+  assert.match(portfolio.stdout,/Open source/);
+  assert.match(portfolio.stdout,/"path":"\/plan\/b"/);
+  assert.doesNotMatch(portfolio.stdout,/~PORTFOLIO_DATA~/);
   const [hello,listing]=result.stdout.trim().split("\n").map(row=>JSON.parse(row).result);
   assert.equal(hello.serverInfo.version,version);
   assert.deepEqual(listing.tools.map(tool=>tool.name).sort(),[...provides.tools].sort());

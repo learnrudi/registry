@@ -2,15 +2,21 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages [RUDI Workforce at `5286955`](https://github.com/learnrudi/rudi-projects/tree/5286955128e49e8d5794b6c8825fb88b80a01f33). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages [RUDI Workforce at `907d915`](https://github.com/learnrudi/rudi-projects/tree/907d915f753f8207441eba185c1abae815e29835). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Updating to 0.9.7
+## Updating to 0.9.8
 
 Update the stack and its operator skill with `rudi update stack:rudi-projects --with-related-skills`. Reopen local editors and reconnect MCP sessions. Use 0.9.6 or later on all writers to keep partial parent progress consistent. This update keeps the existing file versions.
 
 When a linked task finishes, reopens or becomes unavailable, the local editor updates Overview on the next prerequisite check, even while you are in Gantt or Tasks. If a task form is open, close it to see the updated status.
 
 Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
+
+## Follow work across local projects
+
+Run `rudi-projects portfolio permits dock launch --direct --dir /path/to/plans` with the IDs of at least two existing plans you may view together. Open the private local address printed by the command and keep it private. Stop the server with Control-C.
+
+In **All tasks**, look below the task for the project holding it up. Select a source to see which tasks it affects directly and indirectly. Choose **All dependencies → Blocked or waiting** to narrow the list without changing saved status. Choose **Open source** in a task’s details to open the exact prerequisite in its usual editor. Missing or unverified sources show **Unavailable**. The portfolio is read-only. It rechecks on return and every 40 seconds while visible.
 
 ## File compatibility since 0.9.5
 

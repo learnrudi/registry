@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-26T00:21:08.000Z",
+  "generatedAt": "2026-12-26T15:34:55.000Z",
   "stats": {
     "total": 174,
     "byKind": {
@@ -3126,7 +3126,7 @@
       "id": "skill:rudi-projects",
       "kind": "skill",
       "name": "RUDI Workforce Tools",
-      "version": "0.9.6",
+      "version": "0.9.8",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9338,7 +9338,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workforce",
-      "version": "0.9.7",
+      "version": "0.9.8",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9412,18 +9412,18 @@
           },
           {
             "path": "README.md",
-            "size": 9499,
-            "sha256": "41fba6837d379bb80d45f7c7adec31b609f7b4f84dc47081ef7946e0c338a817"
+            "size": 10269,
+            "sha256": "00b5f79171c64775737f4eac011b55bdea15ebc9cb6e4cee1c4afc636cc7e907"
           },
           {
             "path": "manifest.json",
             "size": 1452,
-            "sha256": "4ff05461a3e3aad8c0021f1ccc91b94b5b145a02fa45ee2bd71f60e2e3e5fb67"
+            "sha256": "6960e6997368014276569a2567854f9f699eabaac935faff5f768ec046d28eb3"
           },
           {
             "path": "package.json",
             "size": 439,
-            "sha256": "96f2f931e3452ee45ca3b16fa1983fcf9d3a00c20ee22fc6534f50f9a8936eca"
+            "sha256": "34b40b67aaf80b25df5cc08e5f54507a1baea62dfebaba4c33d5a83c8e60e3e3"
           },
           {
             "path": "src/SHARING.md",
@@ -9482,8 +9482,8 @@
           },
           {
             "path": "src/display.mjs",
-            "size": 2029,
-            "sha256": "40003cf0cbb401853c6daaddd4045c05811fab9a0a219a545d79c58efff76f61"
+            "size": 2194,
+            "sha256": "d6604ac57161dbb756c119f89a72db5003bc9cbb267270ab2a993354137f5e43"
           },
           {
             "path": "src/document-table.css",
@@ -9522,8 +9522,8 @@
           },
           {
             "path": "src/filters.mjs",
-            "size": 6927,
-            "sha256": "c555dccd11ede185cacdd0f0e895b9ed7847e151a8fe758d1f086d80827756f7"
+            "size": 7132,
+            "sha256": "5c9d05d493c2a3b15e01eedaf0d07e7e079c42354e06cb6d2020dba53af68fc3"
           },
           {
             "path": "src/folder-identity.mjs",
@@ -9616,6 +9616,51 @@
             "sha256": "cddf931cf08cd217096c92672e68faa06f8c183ec104068b2d9ee05a12201e63"
           },
           {
+            "path": "src/portfolio-data.mjs",
+            "size": 2260,
+            "sha256": "0e9250ac112e67078fc16f08d111c4b5fc45701071499b07434a10a95ac33394"
+          },
+          {
+            "path": "src/portfolio.mjs",
+            "size": 1206,
+            "sha256": "390d97223a6a47d370390b24c8f023405b93ed7ffe0e3744e068a052bad823b2"
+          },
+          {
+            "path": "src/portfolio/portal-navigation.mjs",
+            "size": 5639,
+            "sha256": "69e9d6cf1ea8bfb41d4be190fe6acafed0d4c85180b6d3d6409f14e88f41c569"
+          },
+          {
+            "path": "src/portfolio/portal-switcher.css",
+            "size": 3787,
+            "sha256": "d898648bf68ecfa2056e1f6d410a818a70cd4cb1912b2b9c1233e0810fe230ec"
+          },
+          {
+            "path": "src/portfolio/portal-switcher.mjs",
+            "size": 875,
+            "sha256": "050bb33fa89d1b698bd4d1d777fe28eccd33a6ffc262ff0eb7a8c8dcf21e1734"
+          },
+          {
+            "path": "src/portfolio/portfolio-assets.mjs",
+            "size": 1442,
+            "sha256": "107b65799b1303255cf6e3f8e5b6c838d60c6f7dd615e82c0f0deebacac6c021"
+          },
+          {
+            "path": "src/portfolio/portfolio-dependencies.mjs",
+            "size": 4903,
+            "sha256": "2a99c52547673565f97a2cc25fe72a288d720175f2e4a8f53fb2c4ffdbbf5ed9"
+          },
+          {
+            "path": "src/portfolio/portfolio.css",
+            "size": 2938,
+            "sha256": "972a16f21c5e9931f92e529eadc68cb653a3c0573db26b6acae8fe82ec3a8c87"
+          },
+          {
+            "path": "src/portfolio/portfolio.mjs",
+            "size": 8772,
+            "sha256": "0560f017406c2e6aadf8f023e5aaf6387024592bd3577f2dfd608bf851d3b800"
+          },
+          {
             "path": "src/prerequisite-checks.mjs",
             "size": 4720,
             "sha256": "fd438a1143359e911e106d8c7faaad38ac09f03255b0a2d05624eb1f9e70819a"
@@ -9637,13 +9682,13 @@
           },
           {
             "path": "src/prerequisites.mjs",
-            "size": 5205,
-            "sha256": "3f48d685a676f2e26a285721eda01efe3232536576941d0a0ba26740e4af69ac"
+            "size": 5199,
+            "sha256": "16f1f92283bccc1e377821954994ad25ab00bb9ada803b0eef178f2a1ef711c3"
           },
           {
             "path": "src/projects.mjs",
-            "size": 4414,
-            "sha256": "f3345d242d6833fe381330fc1eaad4567433ff433c6fe393b0254067b9ab4e7e"
+            "size": 4666,
+            "sha256": "0559b62e19fe31197aa0e55abd6a6c62d42cab0eb0ab0a58c4f831300d0d131f"
           },
           {
             "path": "src/publish.mjs",
@@ -9671,24 +9716,29 @@
             "sha256": "c81e24eca03a66196b61018f2e2309548bb9f9164dba6db8650ad92b7310b9bd"
           },
           {
+            "path": "src/same-origin-post.mjs",
+            "size": 335,
+            "sha256": "1b3d6128134afe70ac38808f702ba23f32e0fefc60c4bbf604b177c0e31e8286"
+          },
+          {
             "path": "src/serve.mjs",
-            "size": 6995,
-            "sha256": "9f010358d479ac2bdbe6c98eb08cfaaa608ef04e7b43b3db7a9dc23a031cf01a"
+            "size": 7259,
+            "sha256": "c68172a3b36633dc44123841db82217cd1b748866f175659f950b3a879a024d3"
           },
           {
             "path": "src/session.mjs",
-            "size": 2472,
-            "sha256": "ef501cf0e910597de6f450275c94e63042c420be937bc0cbe0122a67fe405c20"
+            "size": 2495,
+            "sha256": "c24cf925a294423cb42d01771690c14ab9ab95b4684ba0d19c849f2f89bec9b4"
           },
           {
             "path": "src/settings.mjs",
-            "size": 9827,
-            "sha256": "2e1662bf2a9bea9182c358de1e15a0e57310665f714356c318826491cf63b27d"
+            "size": 9795,
+            "sha256": "6eea7f64d40a7c4b65f903cee16bcf222380ca1d801986e7f5faf59c85cd2bb5"
           },
           {
             "path": "src/shell.mjs",
-            "size": 4551,
-            "sha256": "08d072e1050582144aed21d430b64bfbf7608cbbbfdec5c2d705266b4808b4e5"
+            "size": 4611,
+            "sha256": "775da5e289a642b706533307feae5cf91a29bbd885d311ed28edadf96f1c5725"
           },
           {
             "path": "src/surface.mjs",
@@ -9712,8 +9762,8 @@
           },
           {
             "path": "src/task-interface.mjs",
-            "size": 12970,
-            "sha256": "52a734c15378a440f71840f5c3c1edfa7aed4f27ca121cd73022fa7f35d2139a"
+            "size": 12938,
+            "sha256": "fdb35ea0da588d65f41d1f1f3b2c20936e53b154e10a5aa26b841ba137231a37"
           },
           {
             "path": "src/task-manager.mjs",
@@ -9837,8 +9887,8 @@
           },
           {
             "path": "test/package-contract.test.mjs",
-            "size": 1871,
-            "sha256": "4621a967d9c38b508875725c6fcb34c4ec9456bca963c3d8c74b0fb53aeafca8"
+            "size": 2523,
+            "sha256": "d9eac0728c207d8a80528ba73bf6d1e63004a0b52f87ca67a84f33efcd5a2190"
           },
           {
             "path": "test/page.test.mjs",
@@ -9849,6 +9899,11 @@
             "path": "test/plan.test.mjs",
             "size": 6413,
             "sha256": "2f6bf509a11d88bda3bca16fa2f70eeb26dcc2b7226ea6c14b19107f15ec5e65"
+          },
+          {
+            "path": "test/portfolio-data.test.mjs",
+            "size": 2325,
+            "sha256": "2cf154fd0c7a044bebbdf47c71dee0a3229c3dc2bdfeb499e6e767f6bac87e49"
           },
           {
             "path": "test/prerequisite-saves.test.mjs",

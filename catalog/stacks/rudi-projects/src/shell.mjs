@@ -30,7 +30,7 @@ export function page({reviewed,theme="",connected=false,portal=false,scheduleAda
   if(connected&&reviewed!==undefined)throw Error("A reviewed export cannot use the task service.");
   if(scheduleAdapter&&(connected||reviewed===undefined))throw Error("A schedule adapter requires a read-only page.");
   const editing=reviewed===undefined&&!connected;
-  const files=common.concat(editing||connected?["assignment.mjs","tab-permissions.mjs"]:[],editing?editor:connected?["cloud-drag.mjs","team-interface.mjs","task-interface.mjs"]:scheduleAdapter?[]:["viewer.js"]);
+  const files=common.concat(editing||connected?["same-origin-post.mjs","assignment.mjs","tab-permissions.mjs"]:[],editing?editor:connected?["cloud-drag.mjs","team-interface.mjs","task-interface.mjs"]:scheduleAdapter?[]:["viewer.js"]);
   const js="const editing="+editing+";\n"+files.map(moduleText).join("\n")+(scheduleAdapter?"\n"+scheduleAdapter:"");
   const css=pageStyles({editing,connected,theme});
   if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error("Unsafe inline content.");
@@ -43,7 +43,7 @@ export function page({reviewed,theme="",connected=false,portal=false,scheduleAda
     .replace(/<!-- EDIT -->([\s\S]*?)<!-- \/EDIT -->/g,(_,part)=>editing?part:"");
   if(!editing){
     const hash=createHash("sha256").update(js).digest("base64");
-    const csp=(connected||portal?"connect-src 'self'; ":"")+"default-src 'none'; img-src data: blob:; frame-src blob:; style-src 'unsafe-inline'; script-src 'sha256-"+hash+"'; base-uri 'none'; form-action 'none'";
+    const csp=(connected||portal||scheduleAdapter&&!reviewed.examples?"connect-src 'self'; ":"")+"default-src 'none'; img-src data: blob:; frame-src blob:; style-src 'unsafe-inline'; script-src 'sha256-"+hash+"'; base-uri 'none'; form-action 'none'";
     html=html.replace("<head>",()=>'<head>\n<meta name="referrer" content="no-referrer">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">')
       .replace("<body>",portal?'<body class="readOnly" data-library-portal="true">':'<body class="readOnly">')
       .replace(/<button type="button" id="projectSettings"[^>]*>(.*?)<svg.*?<\/svg><\/button>/,scheduleAdapter?"$&":'<span id="projectSettings">$1</span>')
