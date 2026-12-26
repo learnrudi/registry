@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
-version: 0.9.8
+version: 0.9.9
 category: data
 tags:
   - planning
@@ -88,6 +88,8 @@ copied folders and `confirm-folder`, which a person must decide.
 ## Local Portfolio Gantt
 
 With Workforce 0.9.8 or later, use `rudi-projects portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
+
+In 0.9.9, the details show which task comes first when a prerequisite is due the day another task starts. **Pending decision** marks an unfinished same-day decision milestone. The footer counts open same-day links across the portfolio, even when filtered. A shared date never releases a hold.
 
 ## Project links
 

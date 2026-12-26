@@ -33,6 +33,8 @@ test("the installed command advertises the exact Projects tool set without a pla
   assert.equal(portfolio.status,0,portfolio.stderr);
   assert.match(portfolio.stdout,/Blocked or waiting/);
   assert.match(portfolio.stdout,/Open source/);
+  assert.match(portfolio.stdout,/Pending decision/);
+  assert.match(portfolio.stdout,/open same-day handoff/);
   assert.match(portfolio.stdout,/"path":"\/plan\/b"/);
   assert.doesNotMatch(portfolio.stdout,/~PORTFOLIO_DATA~/);
   const [hello,listing]=result.stdout.trim().split("\n").map(row=>JSON.parse(row).result);
