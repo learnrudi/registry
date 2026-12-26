@@ -16,7 +16,7 @@ requested or required by the project.
 | Audit defensive controls | `skill:repo-red-team-review` | Keep the review local and read-only. |
 | Review durable instructions | `skill:rudi-context-gardener` | Separate recommendations from authorized edits. |
 | Propose chat assignments | `skill:plan-and-route` | Agree on destinations and model choices before dispatch. |
-| Coordinate delegated work | `skill:rudi-chief-of-staff` | Use one source of acceptance and reconcile attempts before retrying. |
+| Orchestrate a goal | `skill:rudi-chief-of-staff` | Recommend assignments, models and effort. Run only authorized work and verify it here. |
 | Prepare a continuation note or runbook | `skill:handoff` | A transfer cannot expand authority. |
 | Publish a task-owned diff | `skill:publish-task-changes` | Stop at the authorized Git endpoint. |
 | Inspect a fleet or record worktree closeout | `skill:rudi-repo-steward` | A receipt cannot authorize deletion. |
@@ -26,6 +26,23 @@ maps former entrypoints to the current packages. With the example naming
 policy, use `$plan-feature` for a conversational plan. Without aliases, use
 `$rudi-decision-frontier`. The durable decision record remains optional.
 Promotion creates proposed nodes and grants no implementation permission.
+
+### Orchestrate from a goal
+
+Use `$orchestrate` with the example naming policy or `$rudi-chief-of-staff`
+with default package names. This explicit workflow accepts a goal or existing
+plan directly. There is no prerequisite planning command.
+
+- “$orchestrate How would we migrate this service?” returns a read-only
+  breakdown with proposed workers, models, reasoning effort, dependencies
+  and checks. No workers or chats start.
+- “$orchestrate Implement the agreed migration. Choose the workers, models
+  and effort. Create separate project chats where helpful.” authorizes those
+  chats. The coordinator checks the target, runs ready work, integrates and
+  verifies the result. Publication requires separate authority.
+
+Use `skill:plan-and-route` when you specifically want to approve a proposed
+set of chat assignments before dispatch.
 
 ## Shared context and continuity
 
