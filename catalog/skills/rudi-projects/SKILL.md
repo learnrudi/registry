@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
-version: 0.9.10
+version: 0.9.11
 category: data
 tags:
   - planning
@@ -22,6 +22,10 @@ Use the installed RUDI router's projects_list for its configured scope. Default 
 
 Use projects_prospects, projects_sequences, projects_pipeline or projects_deliverables for paged reads and projects_analytics for counts. Use projects_prospect, projects_sequence, projects_move and projects_deliverable for revision-checked changes. Link drafts by prospectId. Never infer that an outreach step happened from draft text. Respect Do not contact. See src/SHARING.md in the installed stack for examples.
 
+## Local initiative folders
+
+For a verified nested `<id>/initiative.rudi.json` use 0.9.10 or later and `--initiative-tree --direct --dir <owner-folder>` on every operation. The owner folder contains the ID directory. Require the matching edition, type and revision from list and read. Use existing records only. Never use registrations, a host default or a new flat file as a fallback. Resolve duplicates or unsupported data before editing. The flag grants no access.
+
 ## Report progress
 
 Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions and supervision. Keep reporting separate from editing. A completed task is a recorded status. It does not prove acceptance or deployment.
@@ -32,7 +36,7 @@ Check the selected workspace and its explicit opt-in before discovery. Without c
 
 ## Sections and subtasks
 
-Use Workforce 0.9.10 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
+Use Workforce 0.9.11 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
 
 In the local Library, choose List or Grid. Folders start closed. Search and filters show matching documents in closed folders. Choose **+ Add** to upload a file, add a link or create a folder. The local app retains the view choice without saving file content as a preference.
 

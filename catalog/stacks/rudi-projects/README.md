@@ -2,9 +2,9 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages the editor and plan model from [RUDI Workforce at `d8f9dcb`](https://github.com/learnrudi/rudi-projects/tree/d8f9dcb9a201bf98cbd5965043eca2226c4630b4). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages the editor and plan model from [RUDI Workforce at `2a50345`](https://github.com/learnrudi/rudi-projects/tree/2a50345c29d08872b9f408d0cc1ac77407d5b303). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Updating to 0.9.10
+## Updating to 0.9.11
 
 Use this version on all writers before editing plans with team groups. Older installations can lose group labels on save. Team groups stay private in a reviewed export unless the owner explicitly includes them. Existing project, campaign and recurring operation files keep their formats.
 
@@ -15,6 +15,12 @@ Update the stack and its operator skill with `rudi update stack:rudi-projects --
 When a linked task finishes, reopens or becomes unavailable, the local editor updates Overview on the next prerequisite check, even while you are in Gantt or Tasks. If a task form is open, close it to see the updated status.
 
 Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
+
+## Local initiative folders in 0.9.10
+
+Use `rudi-projects list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
+
+The pilot refuses creation, ambiguous locations, links and records the writer cannot preserve. Normal saves refuse to shadow a nested record. Reopen after a location change. Keep older writers away from nested records. No file moves, automatic folder imports, access changes or migrations occur on update.
 
 ## Follow work across local projects
 
