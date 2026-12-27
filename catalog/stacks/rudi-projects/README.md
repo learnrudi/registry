@@ -2,7 +2,13 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack packages the editor and plan model from [RUDI Workforce at `2a50345`](https://github.com/learnrudi/rudi-projects/tree/2a50345c29d08872b9f408d0cc1ac77407d5b303). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages the editor and plan model from [RUDI Workforce at `44e043a`](https://github.com/learnrudi/rudi-projects/tree/44e043a4bdc659a7ce17ba25dc806c7a58c4c319). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+
+## Guarded migrations in 0.9.13
+
+For a separately approved move, verify an independent restore and the exact current bytes first. Use Workforce 0.9.13 or later for guarded saves. While all writers are idle, reserve the old exclusive-create path by creating a new directory `<id>.rudi.json.lock/` in the owner folder. Stop if that path or `<id>.rudi.json.tree.lock` already exists. Put the exact UTF-8 `guardText` from `src/initiative-tree.mjs` in its `README.md`. Keep this directory permanently. It contains no plan data. Old writers that require the flat lock cannot create a second plan.
+
+Recheck the revision, move the unchanged file into the ID folder without replacing anything and reopen with the tree flags. Guarded saves and prerequisite checks use the transient sibling `<id>.rudi.json.tree.lock`. Unguarded rehearsals keep their original lock. Never clear a reservation as a stale lock. A rollback requires all writers stopped, exclusive ownership of the active lock, a verified copy of the latest nested bytes and an absent flat destination. Move those bytes back first, then retire the reservation and reopen. Never restore an older copy over later work.
 
 ## Updating to 0.9.11
 

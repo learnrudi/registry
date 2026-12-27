@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
-version: 0.9.11
+version: 0.9.13
 category: data
 tags:
   - planning
@@ -24,7 +24,9 @@ Use projects_prospects, projects_sequences, projects_pipeline or projects_delive
 
 ## Local initiative folders
 
-For a verified nested `<id>/initiative.rudi.json` use 0.9.10 or later and `--initiative-tree --direct --dir <owner-folder>` on every operation. The owner folder contains the ID directory. Require the matching edition, type and revision from list and read. Use existing records only. Never use registrations, a host default or a new flat file as a fallback. Resolve duplicates or unsupported data before editing. The flag grants no access.
+For a verified nested `<id>/initiative.rudi.json` use 0.9.13 or later and `--initiative-tree --direct --dir <owner-folder>` on every operation. The owner folder contains the ID directory. Require the matching edition, type and revision from list and read. Use existing records only. Never use registrations, a host default or a new flat file as a fallback. Resolve duplicates or unsupported data before editing. The flag grants no access.
+
+A directory named `<id>.rudi.json.lock` is a permanent reservation for a migrated initiative. Preserve it and its README.md. Never treat it as a stale save lock. Guarded writes and dependency checks use `<id>.rudi.json.tree.lock`. Stop on unknown markers, duplicate records or an unavailable writer.
 
 ## Report progress
 
