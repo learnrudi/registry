@@ -1,6 +1,6 @@
 # RUDI Workforce
 
-## Agent skills in 0.9.14
+## Agent skills in 0.9.15
 
 | Example in Codex | What the agent does |
 | --- | --- |
@@ -27,7 +27,10 @@ existing responsibilities. The delivery agent can combine roles freely.
 A read-only request, an unrelated conversation or a missing binding must
 never trigger roster edits.
 
-New initiatives start with a manager profile. When the human is confirmed,
+New projects start with a Project Manager, campaigns with a Campaign Manager
+and operations (stored as `role`) with an Operations Manager. All three use
+`rudi-initiative-manager`. Reuse existing manager names and assignments.
+When the human is confirmed,
 `create` accepts `supervisor` as a display name on supporting writers. With
 an older writer, verify the result and use revision-checked `member` edits.
 Leave missing supervision at Setup required. Reconcile existing initiatives

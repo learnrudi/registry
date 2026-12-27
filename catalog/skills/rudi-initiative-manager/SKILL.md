@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiative Manager"
-description: "Maintain the adaptive team for one authorized RUDI Workforce initiative during creation, implementation and verified changes. Supports Projects, Campaigns and Operations (stored as roles). Skip questions, read-only reviews and unrelated work."
-version: 0.1.1
+description: "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workforce initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work."
+version: 0.1.2
 category: agents
 tags:
   - capability:project-management
@@ -39,6 +39,28 @@ authorizes work. No persistent listener, transcript search or timer.
    One authorized writer handles each review. The implementation session
    can perform it inline or use an authorized background manager. Combine
    expertise freely. No compulsory staffing, handoffs or separate agents.
+
+## Choose the manager title
+
+Use the verified initiative type for the title in handoffs, progress reports
+and new manager profiles. When the host delegates, use the corresponding
+agent name. Keep the skill ID `rudi-initiative-manager` in every case.
+
+| Stored type | Title | Agent name |
+| --- | --- | --- |
+| `project` | Project Manager | `project_manager` |
+| `campaign` | Campaign Manager | `campaign_manager` |
+| `role` (Operation) | Operations Manager | `operations_manager` |
+
+If the type is missing or ambiguous, verify it before choosing a title.
+Reuse existing agents and stored profiles, including “Initiative Manager”
+and custom names. Address saved members by their exact stored names.
+A title change alone never calls for a rename or a second profile.
+
+Reconcile available handoffs with the latest saved tasks and verified evidence.
+Follow the initiative's existing workflow for authorized task updates. Check
+the revision, preserve concurrent edits and read back the result. Leave
+unverified outcomes and approval decisions for the human supervisor.
 
 ## Adapt Team to the work
 
