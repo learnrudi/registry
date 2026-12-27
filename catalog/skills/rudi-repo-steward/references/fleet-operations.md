@@ -75,7 +75,7 @@ requests.
 
 ## Workflow
 
-1. When the user supplies a folder path, call `repo_steward_enroll_root` with a
+1. Only for explicitly requested enrollment of a stable workspace, call `repo_steward_enroll_root` with a
    concise stable root ID, the absolute path, the current agent identity,
    `fetch_allowed = false`, and a depth that covers the workspace. Repeating
    the same enrollment and policy is safe and idempotent.
@@ -134,6 +134,18 @@ requests.
 15. On recurring runs, rediscover before scanning. New child worktrees are new
     stewardship candidates; they are not automatically authorized for commit
     or publication.
+
+## After a merge and during daily reviews
+
+Compare the stable primary's registered links with the last review, including
+links outside discovery scope. Report coverage gaps. Never enroll a temporary
+checkout to fill a gap or silently widen the workspace. Check preflight for
+missing enrollments and retain unresolved targets. On a completed merge,
+queue the exact path, owner, HEAD, branch, accepted destination, upstream,
+stash, ignored-file classification and consumer checks for owner review.
+Flag seven days of inactivity. Prioritize thirty days only with independent
+evidence of completion. No scheduled deletion. Repeat preflight after any
+separately authorized retirement.
 
 ## Close out a worktree
 

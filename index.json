@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-27T21:09:28.000Z",
+  "generatedAt": "2026-12-27T21:23:10.000Z",
   "stats": {
     "total": 174,
     "byKind": {
@@ -3153,7 +3153,7 @@
       "id": "skill:rudi-repo-steward",
       "kind": "skill",
       "name": "Repository Maintenance",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -8532,7 +8532,7 @@
       "id": "stack:repo-steward",
       "kind": "stack",
       "name": "Repo Steward",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -8602,23 +8602,23 @@
         "files": [
           {
             "path": "README.md",
-            "size": 8372,
-            "sha256": "0e7dc6423c49070dd966f7e1d8a5f49bef96f3e30721704499f35dccbc0f42b1"
+            "size": 9155,
+            "sha256": "d5b7eac54d0a1a7301f53c1fdf2b23c89f94a0eb112e64bbd93d0ece7a5dd160"
           },
           {
             "path": "manifest.json",
             "size": 1680,
-            "sha256": "3ea17f4fad55967f8a2afb4a395629284573fa0339ad344dddf32a1d1e1bc56b"
+            "sha256": "252c463963d88765dab7b5bd3a1bd1d4d3c28ae237033fdfe332e1296b3abb06"
           },
           {
             "path": "package-lock.json",
             "size": 41705,
-            "sha256": "0b47286ad43a0ee4fc8c9d9972ed1d13511b77253f529d3812ebb5e2dce03453"
+            "sha256": "a60a1e69c9f80a1028b9159da39bc4ba2216ab08517c8c68eac4010c37e7536d"
           },
           {
             "path": "package.json",
             "size": 483,
-            "sha256": "2aa1a4b09ae35685e7c8b9a7f6c4becef028d5f85d72d2538d4a2e07f1f9d124"
+            "sha256": "64c98dfa81482f4c36c0b8aad2a6680c299470bf2efe804eb066b2147a5de0e4"
           },
           {
             "path": "src/closeout-store.js",
@@ -8632,13 +8632,13 @@
           },
           {
             "path": "src/core.js",
-            "size": 51060,
-            "sha256": "00168b82b8d3ac263e3d8c541086542ec836d6cc243c195cd558e3eeb43ea8de"
+            "size": 51789,
+            "sha256": "e8cc564e638f2786f2b17e3f49f8b58d09709c358e18e3e78c359feb9009b768"
           },
           {
             "path": "src/enrollment-operations.js",
-            "size": 7970,
-            "sha256": "8dbb7578de7d87ee89e8f0aa6b504cc3dce88ffb973edd4fd33f488cc84306b3"
+            "size": 8645,
+            "sha256": "efd2c109af5e1f82bb70cdd8aa5b2aa5a2f07da1400137ac022178df025d067a"
           },
           {
             "path": "src/git-head.js",
@@ -8648,7 +8648,7 @@
           {
             "path": "src/index.js",
             "size": 15403,
-            "sha256": "dd4f739edc274fca228bb0ba9c4ac89a81f61bb5114010691daab8e14246a4c3"
+            "sha256": "6a1e180469a523fc4f13196045594a1b1831ec32a104f99723a1803bb7e449f3"
           },
           {
             "path": "test/core.test.js",
@@ -8657,8 +8657,8 @@
           },
           {
             "path": "test/discovery.test.js",
-            "size": 5397,
-            "sha256": "af07dcb579775a07de80147e592307bed732a7b3bed16cd14d80839b7b4b6340"
+            "size": 7143,
+            "sha256": "b0f14adf36cfcdc1fcfbc8014f97e15640bea910accbe6f38fa2428a81d62998"
           },
           {
             "path": "test/git-head.test.js",
@@ -8673,7 +8673,7 @@
           {
             "path": "test/package-contract.test.js",
             "size": 3953,
-            "sha256": "21001d6e4be4d33c57b307f46dba86c6c578b70eb6cdfdb7c1ae77e46fb758dd"
+            "sha256": "30949c10751024a5fc3a2faf53f6287d6f1209c1beb1ec144a0ced4757efd884"
           },
           {
             "path": "test/root-policy.test.js",
