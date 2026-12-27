@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Task Manager"
+  short_description: "Check progress, blockers and decisions without edits"
+  default_prompt: "Use $rudi-task-manager to report progress and blockers for the selected initiative."

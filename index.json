@@ -1,14 +1,14 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-27T21:23:10.000Z",
+  "generatedAt": "2026-12-27T21:30:32.000Z",
   "stats": {
-    "total": 174,
+    "total": 178,
     "byKind": {
       "agent": 4,
       "binary": 29,
       "runtime": 6,
-      "skill": 81,
+      "skill": 85,
       "stack": 54
     }
   },
@@ -3076,6 +3076,54 @@
         "icon": "📐"
       }
     },
+    "skill:rudi-initiative-manager": {
+      "id": "skill:rudi-initiative-manager",
+      "kind": "skill",
+      "name": "RUDI Initiative Manager",
+      "version": "0.1.1",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-initiative-manager"
+      },
+      "requires": {
+        "stacks": [
+          "stack:rudi-projects"
+        ]
+      },
+      "meta": {
+        "description": "Maintain the adaptive team for one authorized RUDI Workforce initiative during creation, implementation and verified changes. Supports Projects, Campaigns and Operations (stored as roles). Skip questions, read-only reviews and unrelated work.",
+        "category": "agents",
+        "tags": [
+          "capability:project-management",
+          "capability:coordinate"
+        ]
+      }
+    },
+    "skill:rudi-initiatives": {
+      "id": "skill:rudi-initiatives",
+      "kind": "skill",
+      "name": "RUDI Initiatives",
+      "version": "0.1.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-initiatives"
+      },
+      "requires": {
+        "stacks": [
+          "stack:rudi-projects"
+        ]
+      },
+      "meta": {
+        "description": "List, find, open, create or update Workforce projects, campaigns and operations by name or ID, including tasks, dependencies and deliverables.",
+        "category": "data",
+        "tags": [
+          "workforce",
+          "capability:project-management"
+        ]
+      }
+    },
     "skill:rudi-plan-capture": {
       "id": "skill:rudi-plan-capture",
       "kind": "skill",
@@ -3126,8 +3174,8 @@
     "skill:rudi-projects": {
       "id": "skill:rudi-projects",
       "kind": "skill",
-      "name": "RUDI Workforce Tools",
-      "version": "0.9.13",
+      "name": "RUDI Projects (legacy)",
+      "version": "0.9.14",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3139,12 +3187,10 @@
         ]
       },
       "meta": {
-        "description": "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace.",
+        "description": "Compatibility shortcut for existing rudi-projects skill requests. Use RUDI Workforce for new requests.",
         "category": "data",
         "tags": [
-          "planning",
-          "campaigns",
-          "tasks",
+          "workforce",
           "capability:project-management"
         ]
       }
@@ -3205,6 +3251,30 @@
         ]
       }
     },
+    "skill:rudi-task-manager": {
+      "id": "skill:rudi-task-manager",
+      "kind": "skill",
+      "name": "RUDI Task Manager",
+      "version": "0.1.0",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-task-manager"
+      },
+      "requires": {
+        "stacks": [
+          "stack:rudi-projects"
+        ]
+      },
+      "meta": {
+        "description": "Report saved progress, dependencies, blockers, handoffs and decisions for one Workforce project, campaign or operation. Read only.",
+        "category": "data",
+        "tags": [
+          "workforce",
+          "capability:project-management"
+        ]
+      }
+    },
     "skill:rudi-video-editor": {
       "id": "skill:rudi-video-editor",
       "kind": "skill",
@@ -3232,6 +3302,30 @@
           "rendering",
           "qa",
           "capability:edit"
+        ]
+      }
+    },
+    "skill:rudi-workforce": {
+      "id": "skill:rudi-workforce",
+      "kind": "skill",
+      "name": "RUDI Workforce",
+      "version": "0.9.14",
+      "delivery": "remote",
+      "install": {
+        "source": "catalog",
+        "path": "catalog/skills/rudi-workforce"
+      },
+      "requires": {
+        "stacks": [
+          "stack:rudi-projects"
+        ]
+      },
+      "meta": {
+        "description": "Start here for Workforce navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks.",
+        "category": "data",
+        "tags": [
+          "workforce",
+          "capability:project-management"
         ]
       }
     },
@@ -9339,7 +9433,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workforce",
-      "version": "0.9.13",
+      "version": "0.9.14",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9376,8 +9470,12 @@
         ]
       },
       "related": {
-        "operatorSkill": "skill:rudi-projects",
+        "operatorSkill": "skill:rudi-workforce",
         "skills": [
+          "skill:rudi-workforce",
+          "skill:rudi-initiatives",
+          "skill:rudi-initiative-manager",
+          "skill:rudi-task-manager",
           "skill:rudi-projects"
         ]
       },
@@ -9391,7 +9489,7 @@
         "cwd": "."
       },
       "meta": {
-        "description": "Shared local project and campaign planning for people and AI agents.",
+        "description": "Manage RUDI Workforce projects, campaigns and operations with teams, tasks and progress reports.",
         "author": "RUDI",
         "license": "MIT",
         "category": "data",
@@ -9413,18 +9511,18 @@
           },
           {
             "path": "README.md",
-            "size": 13159,
-            "sha256": "e0a5271903b1f98e91cccd425328532f53c31f7ade7b80129599dbf71f3d556b"
+            "size": 15013,
+            "sha256": "d1ee89f31fa580c2fcf30a11ade9254c23e26c837c4f8a7fe4cc8a21d6cca8ed"
           },
           {
             "path": "manifest.json",
-            "size": 1453,
-            "sha256": "7f35adbcf6b6454dd1d448080b4f68e5bea9cae9c2e51a6a229d00dc32dbaf82"
+            "size": 1616,
+            "sha256": "5c020010f09a7aebd60ef436203cc209eb812890b0261d435ce89a4c2c78dd30"
           },
           {
             "path": "package.json",
-            "size": 440,
-            "sha256": "b38d9566ba43f239ad2b75b3bf47c7ed54987c52db7b132117ca20fe226e900c"
+            "size": 468,
+            "sha256": "49d15dd224505b40f808a516221f62f612364c6e6fb678cb12ec49f3c393cbe5"
           },
           {
             "path": "src/SHARING.md",
@@ -9603,8 +9701,8 @@
           },
           {
             "path": "src/mcp.mjs",
-            "size": 9907,
-            "sha256": "e57e827de29c232ccba0ad296c2ae821a5290953f2b1f0c867ad4b661c39a6bb"
+            "size": 9959,
+            "sha256": "b469ca8eb403fbb6549ec52412dab7c2b25217bd1e3391712b20785e96537221"
           },
           {
             "path": "src/member-drawer.css",
@@ -9683,8 +9781,8 @@
           },
           {
             "path": "src/plan.mjs",
-            "size": 30975,
-            "sha256": "be509b7c258235193dea70f425eb3c5c2a5e4510edc567e834a81ebd905f2424"
+            "size": 33108,
+            "sha256": "a9a543bf16bb1a219ce4afc36bdd7310195791eaf17f4c1e08efa36e5da80b21"
           },
           {
             "path": "src/portfolio-data.mjs",
@@ -9878,8 +9976,8 @@
           },
           {
             "path": "src/view.mjs",
-            "size": 32418,
-            "sha256": "e01f13cef7dc1b4eaaddde7059292b384e58ae813a7c9dda6fc507d6943b4e5a"
+            "size": 32417,
+            "sha256": "760b80fb2338b1a6782f23f97454ed640147fa06e8aff2a52fb5823b9f80959e"
           },
           {
             "path": "src/viewer.js",
@@ -9903,8 +10001,13 @@
           },
           {
             "path": "src/workspace.mjs",
-            "size": 22741,
-            "sha256": "be649c06aab74a95ba7c8a3d5f52a8b928030367fe469a3b9306a7bb0d7c3cbe"
+            "size": 22757,
+            "sha256": "5c74e24169a832a03f0d8ea1bb6375cadf8ca010e145690140fde1309c0511bf"
+          },
+          {
+            "path": "test/adaptive-team.test.mjs",
+            "size": 2155,
+            "sha256": "94db62200ecddc26a301c3f0a72b923d31b30c0fa97d9361b33f75fa21833070"
           },
           {
             "path": "test/capabilities.test.mjs",
@@ -10043,13 +10146,13 @@
           },
           {
             "path": "test/transport.test.mjs",
-            "size": 6608,
-            "sha256": "de52792d7a806aa63ee395e5f01621f64f8d0129f64b24d39a3737ca7fd44288"
+            "size": 6695,
+            "sha256": "4d722a1943dbe84218889839eb67c1d1c875e6e84638042fbd773e8ba471fe36"
           },
           {
             "path": "test/viewer.test.mjs",
-            "size": 8580,
-            "sha256": "47f18ce76727e39607e86fe1da8bdac11e293390d5f6afd7917808c7be733694"
+            "size": 8583,
+            "sha256": "2491b29978f8c21563b0bd54e4d0f034a33363e59ab03d37b2b348ff8f3e242c"
           },
           {
             "path": "test/weekly.test.mjs",

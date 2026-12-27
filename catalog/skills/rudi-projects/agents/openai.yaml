@@ -1,4 +1,4 @@
 interface:
-  display_name: "RUDI Workforce Tools"
-  short_description: "Read and update selected RUDI project plans"
-  default_prompt: "Use $rudi-projects to inspect this verified project plan and report its tasks and dependencies."
+  display_name: "RUDI Projects (legacy)"
+  short_description: "Open Workforce with the previous shortcut"
+  default_prompt: "Use $rudi-projects to list initiatives in the active workspace."

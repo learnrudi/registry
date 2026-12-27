@@ -1,8 +1,39 @@
 # RUDI Workforce
 
-Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
+## Agent skills in 0.9.14
 
-This stack packages the editor and plan model from [RUDI Workforce at `44e043a`](https://github.com/learnrudi/rudi-projects/tree/44e043a4bdc659a7ce17ba25dc806c7a58c4c319). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+| Example in Codex | What the agent does |
+| --- | --- |
+| `$rudi-workforce` | Lists initiatives in the active organization and routes follow-up requests. |
+| `$rudi-initiatives open Launch Plan` | Verifies the match before opening it. Also supports list, find, create and edit. |
+| `$rudi-initiative-manager review the selected team` | Checks the adaptive team. Changes require authorized work and a verified selection. |
+| `$rudi-task-manager what is blocked?` | Reports on the selected initiative without editing it. |
+
+Workforce is the primary operator. Install companions with
+`rudi install stack:rudi-projects --with-related-skills`. Existing local
+`$rudi-project` and `$rudi-projects` shortcuts still route to Workforce.
+The CLI remains `rudi-projects` and MCP tools retain the `projects_*` prefix.
+The agent host runs these skills within the user's existing permissions.
+
+## Adaptive teams in RUDI Workforce
+
+Workforce organizes initiatives by type. Projects and Campaigns cover targeted work.
+Operations use the ongoing Role format (`role` in stored plans and tools). For each authorized creation or implementation change,
+use the **RUDI Initiative Manager** skill (`rudi-initiative-manager`) with
+the selected initiative. Check the existing Team on startup, on material
+changes and before finishing. Reuse one verified supervisor and manager.
+Keep regular specialties as Core and occasional ones as On demand. Preserve
+existing responsibilities. The delivery agent can combine roles freely.
+A read-only request, an unrelated conversation or a missing binding must
+never trigger roster edits.
+
+New initiatives start with a manager profile. When the human is confirmed,
+`create` accepts `supervisor` as a display name on supporting writers. With
+an older writer, verify the result and use revision-checked `member` edits.
+Leave missing supervision at Setup required. Reconcile existing initiatives
+only during authorized work. A profile grants no access or execution.
+
+This stack packages the editor and plan model from [RUDI Workforce at `d047947`](https://github.com/learnrudi/rudi-projects/tree/d047947b8108a407ca8d03c5e6ea5a99cbceb6d4). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
 ## Guarded migrations in 0.9.13
 

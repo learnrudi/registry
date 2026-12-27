@@ -34,6 +34,8 @@ worker definition.
 
 ## Worker definitions
 
+[Initiative Manager](initiative-manager/SKILL.md) keeps the supervised team of one Workforce initiative aligned with verified work.
+
 [Client Meeting Update](client-meeting-update/SKILL.md) turns a completed
 client meeting into a verified update to the correct client workspace. Its
 worked example uses Otter, Gmail, Google Calendar, and local client context.

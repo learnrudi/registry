@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Initiative Manager"
+  short_description: "Keep each Workforce team aligned with verified work"
+  default_prompt: "Use $rudi-initiative-manager to compare this initiative's Team with verified work and reconcile authorized changes."

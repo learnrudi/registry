@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Initiatives"
+  short_description: "Find, open, create or update a Workforce initiative"
+  default_prompt: "Use $rudi-initiatives to list the projects, campaigns and operations in this workspace."

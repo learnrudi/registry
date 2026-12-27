@@ -2,8 +2,8 @@
   "name": "@rudi/rudi-projects-stack",
   "private": true,
   "type": "module",
-  "version": "0.9.13",
-  "description": "Shared local project and campaign planning for people and AI agents.",
+  "version": "0.9.14",
+  "description": "Manage RUDI Workforce projects, campaigns and operations with teams, tasks and progress reports.",
   "license": "MIT",
   "engines": {
     "node": ">=20.10.0"
