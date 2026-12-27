@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce"
 description: "Start here for Workforce navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.12
+version: 0.9.14
 category: data
 tags:
   - workforce
