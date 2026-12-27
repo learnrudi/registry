@@ -43,6 +43,34 @@ class RosterTests(unittest.TestCase):
             self.assertIn("Two recurring reviews.", self.team[-1]["context"])
             self.assertIsNone(self.next())
 
+    def test_type_titles_and_setup(self):
+        for kind, title in (("project", "Project Manager"), ("campaign", "Campaign Manager"),
+                            ("role", "Operations Manager")):
+            with self.subTest(kind=kind):
+                self.setUp()
+                self.req["type"] = self.snap["plan"]["type"] = kind
+                self.req["roles"] = []
+                member = self.next()["member"]
+                self.assertEqual((member["name"], member["skills"]), (title, SKILL))
+                self.assertIsNone(self.next())
+                member.update(supervisor="", role=title+" · Setup required")
+                patch = self.next()
+                self.assertEqual(patch["previous"], title)
+                self.assertEqual(member["role"], title+" · Adaptive team review")
+                self.assertIsNone(self.next())
+                member.pop("skills")
+                self.assertEqual(self.next()["previous"], title)
+                self.assertEqual(len(self.team), 2)
+
+    def test_title_conflict_and_unknown_type(self):
+        self.team.append(dict(type="human", name="Operations Manager"))
+        with self.assertRaises(ValueError):
+            self.next()
+        self.team.pop()
+        self.req["type"] = self.snap["plan"]["type"] = "unknown"
+        with self.assertRaises(ValueError):
+            self.next()
+
     def test_custom_manager_and_independent_teams(self):
         other = deepcopy(self.snap)
         self.team.append(dict(type="agent", name="Program Lead", supervisor="Sam", skills="planning",

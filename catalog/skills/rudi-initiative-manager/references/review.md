@@ -40,7 +40,7 @@ explicit request. Never insert private detail into role text or reasons.
 }
 ```
 
-The first proposal adds the manager. After verifying that save and
+The first proposal adds the Campaign Manager with skill `rudi-initiative-manager`. After verifying that save and
 rechecking the binding, update both revisions from the new read. The
 second proposal adds the analyst. The next review returns `null`.
 The helper cannot authenticate the caller or authorize writes. Reject
