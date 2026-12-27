@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workforce Tools"
 description: "Manage tasks, dependencies, teams and deliverables in a verified RUDI Workforce workspace."
-version: 0.9.9
+version: 0.9.10
 category: data
 tags:
   - planning
@@ -31,6 +31,10 @@ Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions
 Check the selected workspace and its explicit opt-in before discovery. Without configuration the server advertises tools but cannot access plans. Follow the installed stack's src/SHARING.md. A missing or ambiguous plan, unexpected identity, stale revision or inaccessible folder is a reason to stop the affected operation. Report incomplete coverage and preserve existing work. Do not create missing plans on navigation or retry a write without checking the result. Confirm before any destructive or externally visible action. Sharing, publishing, granting permissions, restarting services and contacting people require separate authorization.
 
 ## Sections and subtasks
+
+Use Workforce 0.9.10 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
+
+In the local Library, choose List or Grid. Folders start closed. Search and filters show matching documents in closed folders. Choose **+ Add** to upload a file, add a link or create a folder. The local app retains the view choice without saving file content as a preference.
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 

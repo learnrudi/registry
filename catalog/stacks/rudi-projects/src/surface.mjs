@@ -112,7 +112,15 @@ function render() {
   const allowed=viewKeys();
   if(allowed.includes("overview"))drawOverview();
   if(allowed.includes("team"))drawTeam();
-  selectSection(section);
+  // Restore only a tab from this history entry, after rechecking today's permissions.
+  if(firstRender){
+    firstRender=false;
+    const saved=history.state?.workforceTab;
+    const linked=location.hash==="#tasks"?"list":location.hash.slice(1);
+    if(allowed.includes(linked))section=linked;
+    else if(allowed.includes(saved))section=saved;
+  }
+  selectSection(section,true);
 }
 get("workspaceTabs").addEventListener("scroll",event=>tabEdges(event.currentTarget),{passive:true});
 new ResizeObserver(revealSelectedTab).observe(get("workspaceTabs"));
@@ -124,9 +132,9 @@ panel.addEventListener("click",event=>{
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) panel.close();
 });
 
-let section="overview",ganttScroll=0;
+let section="overview",ganttScroll=0,firstRender=true;
 const pristinePlan=()=>editing&&!previewSession&&plan.name==="Untitled project"&&!plan.tasks.length&&!plan.sections?.length&&!plan.team.length&&!plan.links?.length&&!plan.objective;
-function selectSection(name){
+function selectSection(name,rendering=false){
   const allowed=viewKeys();
   const details=get("details");
   if(details?.getAttribute("aria-expanded")==="true"){
@@ -153,6 +161,15 @@ function selectSection(name){
   if(section==="gantt"&&switching)ganttScroll=chart.scrollLeft;
   section=name;
   const start=pristinePlan();
+  if(!start&&name&&(!editing||!previewSession||previewSession.hosted)){
+    const clearLink=!rendering&&location.hash;
+    if(clearLink||history.state?.workforceTab!==name){
+      // Keep separate browser tabs independent and never persist a plan or access decision.
+      try{
+        history.replaceState({...history.state,workforceTab:name},"",clearLink?location.href.split("#")[0]:undefined);
+      }catch{ /* Sandboxed embeds can disable history changes. Navigation still works. */ }
+    }
+  }
   get("workspaceTabs").hidden=start;
 
   get("overview").hidden=start||name!=="overview";
@@ -164,6 +181,7 @@ function selectSection(name){
     tab.setAttribute("aria-pressed",String(key===name));
   }
   const records=get("records");
+  stopLibrary();
   records.hidden=start||["overview","team","gantt","list"].includes(name);
   if(!records.hidden){
     records.setAttribute("aria-label",get(name+"Tab").textContent);
@@ -181,32 +199,6 @@ function selectSection(name){
   if(editing)editorControls(start);
   get("period").hidden=start;
   if(!start)revealSelectedTab();
-}
-let rosterFilter="all";
-function rosterTools(root){
-  const bar=add(root,"div","rosterBar");
-  const options=add(bar,"div","teamFilter");
-  options.setAttribute("role","group");
-  options.setAttribute("aria-label","Team type");
-  const buttons=[];
-  for(const [value,label] of [["all","All"],["human","Humans"],["agent","Agents"]]){
-    const control=action(options,label,()=>{rosterFilter=value;refresh()},"teamChoice");
-    control.value=value;
-    buttons.push(control);
-  }
-  const empty=add(root,"p","helper");
-  function refresh(){
-    const members=[...root.querySelectorAll(".member[data-type]")];
-    for(const button of buttons){
-      button.setAttribute("aria-pressed",String(button.value===rosterFilter));
-      const count=members.filter(row=>button.value==="all"||button.value===row.dataset.type).length;
-      button.dataset.count=count;
-    }
-    for(const member of members)member.hidden=rosterFilter!=="all"&&member.dataset.type!==rosterFilter;
-    empty.hidden=members.some(row=>!row.hidden);
-    empty.textContent=rosterFilter==="agent"?"No agents visible.":rosterFilter==="human"?"No humans visible.":"No team members yet.";
-  }
-  return {refresh};
 }
 const showsSchedule=()=>viewKeys().some(key=>key==="gantt"||key==="list");
 function memberProgress(parent,items){
@@ -226,11 +218,11 @@ function memberProgress(parent,items){
   meter.value=done;
   meter.setAttribute("aria-label","Completed assignments");
 }
+// Build the roster strictly from the active plan and its existing access checks.
 function drawTeam(){
   const root=get("team");
   root.replaceChildren();
   const controls=viewHeading(root,"Team");
-  const roster=editing||hosted?rosterTools(root):null;
   if(editing&&tabLevel("team")==="edit"){
     if(viewerPermissions)viewAction(controls,"Manage access",()=>viewerPermissions(),"settings","Access");
     if(onlinePlan)viewAction(controls,"Invite team",inviteTeam,"link","Invite");
@@ -240,40 +232,29 @@ function drawTeam(){
   const members=new Map(plan.team.map(m=>[m.name,m]));
   if(editing)for(const task of tasks)for(const name of task.assignee.split(",").map(v=>v.trim()))
     if(name&&!members.has(name))members.set(name,{name,type:"unlinked"});
-  if(members.size){
-    const labels=[["memberType","Type"],["memberName","Name"],["memberRole","Role"],["supervisor","Supervisor"]];
-    if(editing)labels.push(["memberAccess","Access level"]);
-    if(roster&&showsSchedule())labels.push(["memberLoad","Tasks done"]);
-    columnHead(root,"teamGrid",labels);
+  function profile(cell,member,row){
+    const trigger=button(cell,"memberHeading",member.name,()=>openMember(member,trigger));
+    trigger.setAttribute("aria-haspopup","dialog");
+    trigger.setAttribute("aria-controls","panel");
+    add(trigger,"b","memberName",member.name);
+    row.onclick=event=>{
+      if(!trigger.contains(event.target)&&!window.getSelection()?.toString())trigger.click();
+    };
   }
-  for(const m of members.values()){
-    const list=memberTasks(editing?scopedPlan:plan,m.name);
-    const row=add(root,"div","member");
-    row.dataset.name=m.name;
-    row.dataset.type=m.type;
-    const head=add(row,editing?"button":"div","memberHeading teamGrid");
-    if(editing){
-      head.type="button";
-      head.setAttribute("aria-haspopup","dialog");
-      head.setAttribute("aria-controls","panel");
-      head.onclick=()=>openMember(m,head);
-    }
-    add(head,"small","caption memberType",m.type==="unlinked"?"Guest":m.type);
-    add(head,"b","memberName",m.name||"Unassigned");
-    labeledValue(head,"small","memberRole","Role",m.role||"—");
-    if(m.type==="agent")labeledValue(head,"small","supervisor","Supervisor",m.supervisor||"Unassigned");
-    else add(head,"small","supervisor notApplicable","—");
-    if(editing){
-      if(m.type==="human")labeledValue(head,"small","memberAccess","Access",accessLabel(m));
-      else add(head,"small","memberAccess notApplicable","—");
-    }
-    if(roster)memberProgress(head,list);
+  function permissions(cell,member){
+    if(member.type==="human")add(cell,"span","fieldValue",accessLabel(member));
   }
-  roster?.refresh();
+  function progress(cell,member){
+    memberProgress(cell,memberTasks(editing?scopedPlan:plan,member.name));
+  }
+  teamTable(root,[...members.values()],{
+    profile:editing&&profile,permissions:editing&&permissions,
+    progress:(editing||hosted)&&showsSchedule()&&progress
+  });
 }
 function drawOverview(){
   const root=get("overview");
-  if(editing&&plan.type==="project")return drawProjectOverview(root);
+  if(plan.type==="project"&&typeof drawProjectOverview==="function")return drawProjectOverview(root);
   root.replaceChildren();
   const controls=viewHeading(root,plan.type==="campaign"?"Campaign brief":plan.type==="role"?"Role brief":"Project brief");
   const hero=add(root,"div","hero");
@@ -368,7 +349,9 @@ function drawScheduleSummary(root){
       }
     });
   }
-  const meetings=plan.reviews??tasks.filter(t=>t.kind==="meeting").map(t=>({date:t.start,name:t.name}));
+  drawReviewDates(root,plan.reviews??tasks.filter(t=>t.kind==="meeting").map(t=>({date:t.start,name:t.name})));
+}
+function drawReviewDates(root,meetings){
   if(meetings.length){
     add(root,"h3","","Scheduled reviews");
     const dates=add(root,"div","reviewDates");
@@ -405,7 +388,6 @@ function onlineFileURL(item){
 }
 function drawLibrary(root,top,lib=currentLibrary()){
   const writable=editing&&tabLevel("library")==="edit";
-  if(writable)libraryActions(top);
   const filters=add(root,"div","viewFilters libraryFilters");
   const search=add(filters,"input");
   search.type="search";
@@ -419,8 +401,18 @@ function drawLibrary(root,top,lib=currentLibrary()){
   const types=[...new Set(lib.items.map(documentKind))].sort();
   const kind=timeSelect(filters,"Filter by document type",[["","All types"],...types.map(type=>[type,type])]);
   if(types.includes(libraryState.type))kind.value=libraryState.type;
+  const updateFilters=libraryFilterToggle(filters,folder,kind);
+  librarySwitch(filters,display);
+  if(editing)libraryToolbar(top,filters,writable);
+  const expandedFolders=new Set();
   const list=add(root,"div","libraryList");
+  let showCards;
   function display(){
+    if(libraryView==="list"||!showCards){
+      stopLibrary();
+      showCards=undefined;
+    }
+    updateFilters();
     libraryState.folder=folder.value;
     libraryState.type=kind.value;
     libraryState.query=search.value;
@@ -429,7 +421,16 @@ function drawLibrary(root,top,lib=currentLibrary()){
     const matches=lib.items.filter(doc=>(!folder.value||folder.value===filingValue(doc))&&
       (!kind.value||kind.value===documentKind(doc))&&
       [doc.title,documentKind(doc),doc.filename,doc.section,doc.folder,doc.url].join(" ").toLowerCase().includes(query));
-    if(matches.length)documentTable(list,matches,writable?lib:null);
+    const groups=editing?libraryGroups(list,lib,matches,expandedFolders,display):
+      matches.length?[{root:list,items:matches}]:[];
+    if(groups.length){
+      if(libraryView==="grid"){
+        showCards??=documentGrid(writable?lib:null);
+        showCards(groups);
+      }else if(editing)libraryRowGroups(groups,writable?lib:null);
+      else if(document.body.dataset.libraryPortal==="true")reviewedFileRows(list,matches);
+      else documentTable(list,matches,null);
+    }
     if(!list.children.length)add(list,"p","",lib.items.length?"No matching documents.":editing?"Upload a file or link a document to get started.":"No shared documents.");
   }
   search.oninput=folder.onchange=kind.onchange=display;
