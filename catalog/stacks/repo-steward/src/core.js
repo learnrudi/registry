@@ -353,12 +353,26 @@ async function readEnrollmentDocument(stateRoot) {
   return document;
 }
 
+// Only local enrollments may outlive a checkout. Keep the identity reserved
+// and never substitute a different directory for its original canonical path.
+async function enrolledPath(value, label) {
+  try {
+    await fs.lstat(value);
+  } catch (error) {
+    if (error.code === "ENOENT") return { path: value, missing: true };
+    throw error;
+  }
+  const resolved = await requireDirectoryRealpath(value, label);
+  if (resolved !== value) throw new Error(`${label} changed its canonical path.`);
+  return { path: resolved };
+}
+
 async function parseEnrollmentRoots(document) {
   const roots = [];
   for (const [index, value] of document.roots.entries()) {
     roots.push({
       id: requireRepositoryId(value.root_id, `enrollment.roots[${index}].root_id`),
-      path: await requireDirectoryRealpath(value.path, `enrollment.roots[${index}].path`),
+      ...await enrolledPath(value.path, `enrollment.roots[${index}].path`),
       fetchAllowed: optionalBoolean(
         value.fetch_allowed,
         `enrollment.roots[${index}].fetch_allowed`
@@ -441,10 +455,12 @@ function repositoryIdForRelativePath(rootId, relativePath) {
 }
 
 async function discoverOneRoot(root) {
-  const queue = [{ directory: root.path, depth: 0 }];
+  const queue = root.missing ? [] : [{ directory: root.path, depth: 0 }];
   let queueIndex = 0;
   const repositories = [];
-  const failures = [];
+  const failures = root.missing
+    ? [{ root_id: root.id, path: root.path, error: "Enrolled directory is missing" }]
+    : [];
   let directoriesVisited = 0;
   let candidates = 0;
   let excludedDirectories = 0;
@@ -747,6 +763,7 @@ export async function preflightRepoSteward(args = {}, options = {}) {
   for (const repository of config.repositories) await assertRepositoryWorktree(repository);
   return {
     configuration_valid: true,
+    missing_enrollment_roots: config.roots.filter((root) => root.missing).map(publicRoot),
     config_path: config.configPath,
     enrollment_version: config.enrollmentVersion,
     state_root: config.stateRoot,

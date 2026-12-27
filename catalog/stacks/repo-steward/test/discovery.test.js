@@ -15,6 +15,7 @@ import test from "node:test";
 
 import {
   discoverRepositories,
+  preflightRepoSteward,
   enrollRepositoryRoot,
   scanFleet,
 } from "../src/core.js";
@@ -173,4 +174,39 @@ test("enrollment rejects overlapping roots and discovery bounds root selection",
     }, options),
     /root_path must be absolute/
   );
+});
+
+test("linked roots and descendants cannot become persistent enrollment", async (t) => {
+  const { root, workspace, stateRoot } = await createDiscoveryFixture(t);
+  const linked = join(root, "task");
+  git(workspace, "worktree", "add", "--detach", linked);
+  await mkdir(join(linked, "inside"));
+  for (const directory of [linked, join(linked, "inside")]) {
+    await assert.rejects(enrollRepositoryRoot({
+      root_path: directory, owner: "review",
+    }, { stateRoot }), /stable workspace/);
+  }
+  assert.equal((await discoverRepositories({}, { stateRoot })).roots.length, 0);
+});
+
+test("missing local root stays reserved and cannot redirect discovery", async (t) => {
+  const { root, workspace, stateRoot } = await createDiscoveryFixture(t);
+  const options = { stateRoot };
+  const legacy = join(root, "legacy");
+  await mkdir(legacy);
+  for (const directory of [workspace, legacy]) {
+    await enrollRepositoryRoot({ root_path: directory, owner: "review" }, options);
+  }
+  await rm(legacy, { recursive: true });
+  const before = await readFile(join(stateRoot, "enrollment.json"), "utf8");
+  const result = await preflightRepoSteward({}, options);
+  assert.equal(result.repository_count, 3);
+  assert.deepEqual(result.missing_enrollment_roots.map(r => r.root_id), ["legacy"]);
+  assert.equal(result.discovery.failed, 1);
+  const selected = await discoverRepositories({ root_ids: ["legacy"] }, options);
+  assert.equal(selected.repositories.length, 0);
+  assert.equal(selected.failures[0].root_id, "legacy");
+  assert.equal(await readFile(join(stateRoot, "enrollment.json"), "utf8"), before);
+  await symlink(workspace, legacy, "dir");
+  await assert.rejects(preflightRepoSteward({}, options), /canonical path/);
 });
