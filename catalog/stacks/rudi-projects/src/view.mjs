@@ -625,6 +625,10 @@ function showMember(member,type){
   const inputs={};
   inputs.name=field("Name","text",member?.name??"",{required:true,max:100});
   inputs.role=field("Role","text",member?.role??"",{max:120});
+  inputs.teamGroup=field("Team group","text",member?.teamGroup??"",{
+    max:80,wide:true,suggestions:plan.team.map(m=>m.teamGroup).filter(Boolean)
+  });
+  inputs.teamGroup.placeholder="Optional · Choose a group or enter a new one";
   if(viewerPermissions&&member&&!agent){
     const note=add(content,"div","editInfo");
     inputs.name.oninput=()=>{note.textContent=inputs.name.value.trim()!==member.name?
@@ -640,7 +644,6 @@ function showMember(member,type){
     const next={...member,type};
     for(const [key,el] of Object.entries(inputs))next[key]=el.value;
     const updated=putMember(plan,next,member?.name);
-    if(!member&&rosterFilter!=="all")rosterFilter=type;
     if(memberView)memberView.name=next.name.trim();
     commit(updated);
     if(member&&!agent&&next.name.trim()!==member.name)viewerPermissions?.refresh();

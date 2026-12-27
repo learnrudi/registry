@@ -41,6 +41,12 @@
 #chart .contextOnly .childCount {display:none}
 .lead .muted {color:var(--sub);opacity:.75}
 .roleLabel,.assigneeLabel {display:block;white-space:normal;overflow-wrap:anywhere}
+#chart.rolesOnly .axislead span+span {display:none}
+#chart.rolesOnly :is(.axislead,.job .lead) {grid-template-columns:minmax(0,1fr)}
+#chart.rolesOnly .job .roleLabel {max-width:100%}
+@media screen and (min-width:681px) {
+  #schedule #chart.rolesOnly {--people:clamp(116px,15vw,170px)}
+}
 .agentName::before {content:"◇";margin-right:4px;font-weight:650;color:var(--deep-teal)}
 @media screen and (min-width:681px) {
   #chart {--task-col:284px;--people:270px;--axis:var(--task-col) var(--people) minmax(0,1fr)}
@@ -129,7 +135,6 @@
 .permissionsEditor .accessSummary strong {display:block;margin-top:10px}
 .permissionsEditor>.textAction {grid-column:1/-1;justify-self:start}
 [data-permissions] :is(.memberAccess .fieldValue,.memberFacts dd,.accessRow small) {white-space:pre-line;overflow-wrap:anywhere}
-[data-permissions] #team .teamGrid:has(.memberAccess) {--access-track:minmax(0,1.35fr)}
 .tabVisibility {display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;border-bottom:1px solid var(--line);font-size:13px}
 .tabVisibility span {color:var(--sub);margin-right:auto;font-variant-numeric:tabular-nums}
 .tabVisibility .textAction {margin:0;color:var(--action);min-height:var(--control)}
@@ -160,6 +165,7 @@
   #chart.listing .axisname {min-height:30px}
   #chart.listing .axis {display:block}
   .page:has(#details) #chart.listing .axis::after {display:flex;align-items:center;height:53px;content:"Role   ·   Assigned to   ·   Dates   ·   Status";font-size:12px;color:var(--sub);padding-left:12px;white-space:pre;border-top:1px solid var(--line)}
+  .page:has(#details) #chart.listing.rolesOnly .axis::after {content:"Role   ·   Dates   ·   Status"}
   .actions .exitPreview {font-size:11px}
 }
 
@@ -196,26 +202,7 @@
 #team .memberHeading small {font-size:12px}
 #team .memberLoad {text-align:right;width:128px;line-height:1.25}
 .memberLoad progress {display:block;accent-color:var(--deep-teal);height:6px;width:100%;margin-top:4px}
-#team .member[hidden],#team .helper:not([hidden])+.teamGrid {display:none}
-/* Keep the header and rows on identical tracks, including restricted views. */
-#team .teamGrid {
-  display:grid;align-items:center;gap:0 var(--team-gap);padding-inline:9px;
-  grid-template-columns:var(--type-width) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr)
-    var(--access-track,) var(--progress-track,) var(--toggle-track,)
-}
-#team {container-type:inline-size;--team-gap:14px;--type-width:64px}
-@media screen and (min-width:681px) and (max-width:760px) {
-  #team {--team-gap:8px;--type-width:50px}
-}
-#team .teamGrid:has(.memberAccess) {--access-track:minmax(0,.9fr);--toggle-track:16px}
-#team .teamGrid:has(.memberLoad) {--progress-track:130px}
-#team .teamGrid>.memberLoad,#team .teamGrid>.caption {width:auto}
-#team .teamGrid.memberHeading {position:relative;border-top:0;border-bottom:1px solid var(--line);font-size:var(--value-size)}
-#team .teamGrid.memberHeading>small:not(.caption) {font-size:var(--label-size)}
-#team .teamGrid small>span {font:inherit}
-@media screen and (min-width:681px) {
-  #team .teamGrid .fieldLabel {display:inline;position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-}
+#team .member[hidden] {display:none}
 @media screen and (max-width:680px) {
   #team .teamLine {gap:5px}
   #team .teamLine .memberLoad {width:auto;text-align:left}

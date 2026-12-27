@@ -93,9 +93,9 @@ test("one shared view ships without private editor capabilities",()=>{
   const guest=build({snapshot,profile});
   for(const id of ["workspaceTabs","overviewTab","teamTab","ganttTab","listTab","libraryTab","schedule","rows","panel"])
     for(const html of [editor,guest])assert.ok(html.includes('id="'+id+'"'),id);
-  for(const fn of ["renderTask","renderGroup","drawTeam","drawOverview","drawLibrary","selectSection"])
+  for(const fn of ["renderTask","renderGroup","drawTeam","drawOverview","drawProjectOverview","drawLibrary","selectSection"])
     for(const html of [editor,guest])assert.ok(html.includes("function "+fn+"("),fn);
-  assert.doesNotMatch(guest,/id="(?:addTask|moreActions|addSection|baseline|undo)"|function (?:commit|editor|enableDragging|saveShared|saveCopy)\(|localStorage|<form|<input/);
+  assert.doesNotMatch(guest,/id="(?:addTask|moreActions|addSection|baseline|undo)"|function (?:commit|editor|enableDragging|saveShared|saveCopy|overviewEditActions|overviewManager|taskReport)\(|localStorage|<form|<input/);
   assert.match(guest,/script-src 'sha256-/);
 });
 
@@ -137,4 +137,23 @@ test("standalone, Cloud and reviewed pages bundle the same controls and design s
   const js=guest.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
   const {createHash}=await import("node:crypto");
   assert.ok(guest.includes("sha256-"+createHash("sha256").update(js).digest("base64")));
+});
+
+test("team group labels require separate approval and current team access",()=>{
+  const {plan,profile}=example();
+  const person=plan.team[0];
+  person.role="Planner";
+  person.teamGroup="Delivery unit";
+  const {name,role,teamGroup}=person;
+  const render=()=>build({snapshot:encodePlan(plan,"sample"),profile});
+  profile.workspace={team:[{name,role}]};
+  assert.doesNotMatch(render(),/Delivery unit/);
+  profile.workspace.team[0].teamGroup=teamGroup;
+  assert.match(render(),/Delivery unit/);
+  profile.workspace.tabs={overview:"view"};
+  assert.doesNotMatch(render(),/Delivery unit|Internal contact/);
+  profile.workspace.team[0].teamGroup="Unapproved";
+  assert.throws(render,/team group/);
+  person.teamGroup="a".repeat(81);
+  assert.throws(render,/team group/);
 });

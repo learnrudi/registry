@@ -25,6 +25,11 @@ test("the installed command advertises the exact Projects tool set without a pla
   const page=spawnSync(process.execPath,["src/package.mjs"],{cwd,encoding:"utf8"});
   assert.equal(page.status,0,page.stderr);
   assert.match(readFileSync(join(cwd,"index.html"),"utf8"),/data:image\/svg\+xml;base64,[A-Za-z0-9+/]{50}/);
+  const html=readFileSync(join(cwd,"index.html"),"utf8");
+  assert.match(html,/function libraryGroups\(/);
+  assert.match(html,/function libraryCard\(/);
+  assert.match(html,/function libraryTable\(/);
+  assert.match(html,/member\.teamGroup/);
   const portfolio=spawnSync(process.execPath,["--input-type=module","-e",`
     import {localPortfolio} from "./src/portfolio.mjs";
     const open=localPortfolio((_,{id})=>({plan:{name:id,sections:[],tasks:[]}}),["a","b"]);

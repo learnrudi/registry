@@ -57,7 +57,7 @@ function documentTable(root,items,lib){
     const cell=add(row,"td");
     const file=libraryFile(doc);
     if(file){
-      const open=()=>previewFile(file);
+      const open=()=>previewFile(items,doc);
       name.textContent="";
       const title=action(name,doc.title,open,"fileTitle");
       title.tabIndex=-1;
@@ -84,9 +84,10 @@ function documentTable(root,items,lib){
     if(!lib)continue;
     const actions=add(row,"td","docActions");
     action(actions,"Edit",()=>documentForm(!doc.url,doc));
-    action(actions,"Remove",()=>{
-      if(confirm("Remove “"+doc.title+"” from this workspace?"))
-        saveLibrary({...lib,items:lib.items.filter(i=>i!==doc)});
-    });
+    action(actions,"Remove",()=>removeLibraryItem(lib,doc));
   }
+}
+function removeLibraryItem(lib,doc){
+  if(confirm("Remove “"+doc.title+"” from this workspace?"))
+    saveLibrary({...lib,items:lib.items.filter(i=>i!==doc)});
 }

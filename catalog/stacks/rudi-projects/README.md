@@ -2,9 +2,13 @@
 
 Projects remains a feature in RUDI Workforce. Existing `stack:rudi-projects`, `$rudi-projects` and `projects_*` integrations keep their identifiers.
 
-This stack adds the [initiative folder changes](https://github.com/learnrudi/rudi-projects/commit/a1b7b69ac5eac1719bc5aa87789bd2d522f6b243) to [RUDI Workforce at `3129c6d`](https://github.com/learnrudi/rudi-projects/tree/3129c6df64a3b3dd9ed1987214f394f7ec8f0f2a). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages the editor and plan model from [RUDI Workforce at `2a50345`](https://github.com/learnrudi/rudi-projects/tree/2a50345c29d08872b9f408d0cc1ac77407d5b303). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
-## Updating to 0.9.10
+## Updating to 0.9.11
+
+Use this version on all writers before editing plans with team groups. Older installations can lose group labels on save. Team groups stay private in a reviewed export unless the owner explicitly includes them. Existing project, campaign and recurring operation files keep their formats.
+
+In Library, switch between List and Grid. Expand a folder to see its files and links or search across closed folders. Use **+ Add** to upload, link or create a folder. The included PDF.js preview uses the pinned upstream asset with its bundled license and works offline.
 
 Update the stack and its operator skill with `rudi update stack:rudi-projects --with-related-skills`. Reopen local editors and reconnect MCP sessions. Use 0.9.6 or later on all writers to keep partial parent progress consistent. This update keeps the existing file versions.
 
