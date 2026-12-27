@@ -173,3 +173,17 @@ repository lease.
 ```bash
 npm test
 ```
+
+## Worktree lifecycle
+
+Enroll a durable workspace. New roots inside linked worktrees or other
+indirect Git roots are rejected. Existing entries stay reserved. A missing
+local enrollment appears in preflight under `missing_enrollment_roots` and
+as a discovery failure. Other roots remain available. Inspect failures before
+claiming full coverage. External configuration and access errors remain strict.
+
+After each merge, check the owning primary with `git worktree list --porcelain`.
+Include links outside discovery roots. Queue the exact path for owner review
+only after verifying acceptance, recovery, local and ignored files, stashes
+and consumers. Never schedule removal. Recheck preflight after approved
+retirement. Daily reviews should compare paths and report scope changes.

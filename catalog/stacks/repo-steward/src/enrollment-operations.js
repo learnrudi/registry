@@ -1,5 +1,22 @@
+import { lstat } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+
+// A linked checkout has a .git file. Refuse indirect Git roots and
+// descendants without following or parsing their metadata.
+async function requireStableRoot(directory) {
+  for (let current = directory; ; current = path.dirname(current)) {
+    try {
+      const marker = await lstat(path.join(current, ".git"));
+      if (!marker.isDirectory()) {
+        throw new Error("Enroll a stable workspace, not a linked worktree or indirect Git root.");
+      }
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    if (current === path.dirname(current)) return;
+  }
+}
 
 export function createEnrollmentOperations(dependencies) {
   const {
@@ -64,6 +81,7 @@ export function createEnrollmentOperations(dependencies) {
           root: existingByPath,
         };
       }
+      await requireStableRoot(root.path);
       const existingById = sources.roots.find((candidate) => candidate.id === root.id);
       if (existingById) {
         throw new Error(`Root ID already belongs to another path: ${root.id}.`);
