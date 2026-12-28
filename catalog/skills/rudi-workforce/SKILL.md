@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.26
+version: 0.9.27
 category: data
 tags:
   - workforce
@@ -40,10 +40,31 @@ The local CLI and stdio MCP keep their folder scope and existing arguments.
 The `rudi-projects` CLI and local MCP server share a tool contract. A web
 sign-in does not select a local folder. Never substitute an exported copy
 for a hosted initiative. Check the installed tool list before using the
-0.9.26 initiative commands in the [tool guide](references/tools.md). Keep access,
+0.9.27 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
-For a separately configured 0.9.25 remote owner MCP, use
+Each initiative has its own responsible Team. During authorized hosted Team
+maintenance, the initiative manager checks the destination Team first. Before
+adding a specialist, search the RUDI directory for a suitable existing agent by
+name or role. Confirm the exact ID and fit, even when names match. If no agent
+fits, create an ad hoc agent with a verified local human supervisor. A business
+unit can contain initiatives with different Teams. Its membership is never a
+staffing rule. Keep local-only sessions and narrower bindings in their scope.
+
+RUDI owners can reuse people and AI teammates from **Team → Add to initiative**.
+Business units filter the directory by initiative. Membership in a unit never grants access.
+In Claude and Codex, select RUDI and page through `directory_list` to choose the exact
+profile ID. Pass `profileId`, the existing name and type, and a destination role to
+`teams_member_save`. An agent needs a human supervisor already on the destination Team.
+Review the fresh initiative revision first. Do not infer identity from names or copy
+private context between initiatives. Check the new membership and the returned revision.
+
+For the online CLI run `rudi-projects --help directory`. The separate `--owner` commands
+`directory list`, `directory target` and `directory assign` use the hosted owner connection.
+They require an authenticated host bridge or a short-lived owner token and never use
+local folders, local plan copies or report-only sessions.
+
+For a separately configured 0.9.27 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.

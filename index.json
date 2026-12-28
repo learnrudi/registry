@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-28T15:56:46.000Z",
+  "generatedAt": "2026-12-28T18:18:59.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -3309,7 +3309,7 @@
       "id": "skill:rudi-workforce",
       "kind": "skill",
       "name": "RUDI Workspace",
-      "version": "0.9.26",
+      "version": "0.9.27",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9433,7 +9433,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workspace",
-      "version": "0.9.26",
+      "version": "0.9.27",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9540,23 +9540,23 @@
           },
           {
             "path": "README.md",
-            "size": 22374,
-            "sha256": "8408241b5b43478923e420e22370d4208fb8d94abc61886c08a42f7506cb4236"
+            "size": 23859,
+            "sha256": "841a83d6e19d8e4daed5f2d45bc287a2d004eb624c8fb13580ac25b46f6972f5"
           },
           {
             "path": "manifest.json",
             "size": 2410,
-            "sha256": "eb3abeef007496e7acb3ea224b1a609eeb97f32b7969800d2da22eb66eb1799d"
+            "sha256": "fd26b0ff9504430179efcf0d449767dd4f8058b13090740be6f17ae6f225bbba"
           },
           {
             "path": "package.json",
             "size": 479,
-            "sha256": "b9920d07f36d00c14716c9aec09eb1eb59dff9817e95ea506cd013cc726e0ee8"
+            "sha256": "797451a2e98984f559d28223d1f34ad64b741abbc1df304bc48a3f265589b3b8"
           },
           {
             "path": "src/SHARING.md",
             "size": 29411,
-            "sha256": "e685d1b37ae0d2e64a256554c042b19bdee4fce3cfcc37c5588730bf6f33a12b"
+            "sha256": "fa127b9b6a7da917f3438395123fd4e8198e753bfe9ceab119479a31a0eb7073"
           },
           {
             "path": "src/access.mjs",
@@ -9585,8 +9585,8 @@
           },
           {
             "path": "src/cli-mcp.md",
-            "size": 16823,
-            "sha256": "ac5493a028f00afacbc51fc2063eccf79d5221c876b2a8a16c391bf3fe3dc85c"
+            "size": 17135,
+            "sha256": "ad51952625a22da292e597b9884bb1adf5c23bf0a72140ca21a72e93940c9466"
           },
           {
             "path": "src/cloud-calendar.css",
@@ -9789,6 +9789,11 @@
             "sha256": "5da8a8e17f5ada31734e56ecf56cdabbd189dc5f55cfdc625766436cbccf118f"
           },
           {
+            "path": "src/owner-directory.mjs",
+            "size": 5307,
+            "sha256": "7b9c219e33c27895513aa5137b32c2795507027cf66ce149360eaf00952b349b"
+          },
+          {
             "path": "src/package.mjs",
             "size": 2121,
             "sha256": "3218f892872b6271dd75498495f596c78adfd862195db815f19c0f50ef5bff9f"
@@ -9905,8 +9910,8 @@
           },
           {
             "path": "src/projects.mjs",
-            "size": 5876,
-            "sha256": "350c0ee4fead10cc5cb0043519acdb8b2855a261dd66faa5eeebded44ec4a5ce"
+            "size": 6275,
+            "sha256": "028f401d7562e088e21b04e0b421217b23a499ceb77b200be107fdba8dbd44bb"
           },
           {
             "path": "src/publish.mjs",
@@ -10015,8 +10020,8 @@
           },
           {
             "path": "src/team-table.mjs",
-            "size": 6127,
-            "sha256": "398415d51bb36b6ca966eecde71c4248935f2843738cfda15a5ea65756b82427"
+            "size": 6166,
+            "sha256": "5ba58ee5231b7941417e78ac6848bf3be62337fdd847f5d394140018fda43e52"
           },
           {
             "path": "src/template.html",
@@ -10030,8 +10035,8 @@
           },
           {
             "path": "src/tool-reference.mjs",
-            "size": 3560,
-            "sha256": "e334449e398646c52fe75ced1936b4a3f9503716154a8d048ba1c005130d194d"
+            "size": 3961,
+            "sha256": "bcbb07327a60bed02cd375e633e72f197d443033c65465e2f278f2f3eee5605b"
           },
           {
             "path": "src/view-controls.mjs",
@@ -10162,6 +10167,11 @@
             "path": "test/multi-year.test.mjs",
             "size": 6638,
             "sha256": "c3d3dd4288f5eef02fa8724356d6b276c1510c336b72f16d3636b0191b095bf5"
+          },
+          {
+            "path": "test/owner-directory.test.mjs",
+            "size": 1578,
+            "sha256": "71bceb55227b23f8376b5ae08933c646ae7d8c7e496119babe42719b81dab793"
           },
           {
             "path": "test/package-contract.test.mjs",
