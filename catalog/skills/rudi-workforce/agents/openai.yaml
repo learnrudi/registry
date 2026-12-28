@@ -1,4 +1,4 @@
 interface:
-  display_name: "RUDI Workforce"
+  display_name: "RUDI Workspace"
   short_description: "Manage initiatives, teams and tasks in one workspace"
   default_prompt: "Use $rudi-workforce to show initiatives in the active organization."

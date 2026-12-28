@@ -45,4 +45,4 @@ rechecking the binding, update both revisions from the new read. The
 second proposal adds the analyst. The next review returns `null`.
 The helper cannot authenticate the caller or authorize writes. Reject
 any change in owner, initiative, scope, supervisor or caller between steps.
-Use the approved Workforce edit route only, with its own revision checks.
+Use the approved Workspace edit route only, with its own revision checks.

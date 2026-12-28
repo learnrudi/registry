@@ -1,7 +1,7 @@
 ---
-name: "RUDI Workforce"
-description: "Start here for Workforce navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.16
+name: "RUDI Workspace"
+description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
+version: 0.9.17
 category: data
 tags:
   - workforce
@@ -11,7 +11,7 @@ requires:
     - stack:rudi-projects
 ---
 
-# RUDI Workforce
+# RUDI Workspace
 
 ## Check the active organization first
 
@@ -21,7 +21,7 @@ the original directory for all lookups. Stop before discovery on an unknown,
 different or mixed owner and ask the user to open the owning workspace.
 A client label on the current organization's work leaves ownership unchanged.
 
-Use the host's private Workforce guide when configured (including
+Use the host's private Workspace guide when configured (including
 `../rudi-projects/references/workspace.md` on hosts with the legacy locator).
 Follow its scoped lookup and storage rules. If a required check or source
 is unavailable, stop. Never substitute the router default or another owner.
