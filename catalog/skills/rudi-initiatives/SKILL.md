@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiatives"
 description: "List, find, open, create or update Workspace projects, campaigns and operations by name or ID, including tasks, dependencies and deliverables."
-version: 0.1.3
+version: 0.1.4
 category: data
 tags:
   - workforce
@@ -18,7 +18,14 @@ directory before discovery. Use the Workspace operator's workspace rules
 (`rudi-workforce`), including any private locator. Stop on missing or mixed
 scope. Never change directories, switch owners or widen a failed lookup.
 
-The 0.9.23 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The hosted **RUDI Workspace Owner** connector lists the signed-in RUDI portfolio.
+Use `initiatives_list` with `status` set to `Current` (default, excludes archived),
+`Active`, `Completed`, `Paused`, `Archived` or `All`. Follow `nextOffset` until null,
+including empty pages. Check `writable` before an edit. Original projects,
+client-labeled RUDI plans and shared views are read-only in this connector.
+The local CLI and stdio MCP keep their folder scope and existing arguments.
+
+The 0.9.24 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
