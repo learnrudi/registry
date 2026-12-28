@@ -25,12 +25,12 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-The 0.9.28 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.29 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
 and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
-aliases for the same 25 operations. Use only one name per edit. The restricted
+aliases for the same 32 operations. Use only one name per edit. The restricted
 report-only session still exposes only `projects_report`.
 
 Use `teams_member_save` (CLI `member`) for profiles and `teams_inbox` (CLI
@@ -79,3 +79,5 @@ For compatibility, `rudi-projects` still accepts the verb after `projects_`. Kee
 keep `--workspace-tree` with the verified root. For existing one-level folders
 keep `--initiative-tree` with their original owner folder. Check CLI support first.
 Never fall back to creating a flat record.
+
+For repeatable Operations work use the installed rudi-workforce workflow guide. Start with `operations_context` and `workflows_list`. Keep one run per request and human decisions in Workspace.
