@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.17
+version: 0.9.18
 category: data
 tags:
   - workforce
