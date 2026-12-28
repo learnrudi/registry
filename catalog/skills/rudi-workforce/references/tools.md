@@ -1,6 +1,6 @@
 # RUDI Workspace Tools
 
-For a separately configured 0.9.30 remote owner MCP, use
+For a separately configured 0.9.31 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.
@@ -14,9 +14,9 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-## Local tool contract in 0.9.30
+## Local tool contract in 0.9.31
 
-The 0.9.30 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.31 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -318,7 +318,7 @@ Local CLI and stdio MCP use the same JSON. See `rudi-projects --help runs start`
 Keep the verified directory options on every call. Local changes advance the
 file revision. A repeated start key is refused. Reopen the saved run after an
 interruption. Local Operations with workflows use file format 6 and the
-existing 4 MB limit. Update all editors to 0.9.30 before saving these files.
+existing 4 MB limit. Update all editors to 0.9.31 before saving these files.
 The workflow, input, results and history are private to the holder of that file.
 Hosted run records are stored separately from plan exports. Direct transfer
 between local and hosted workflow stores is unsupported. Choose the destination
@@ -352,3 +352,39 @@ for review. A property workflow can add a supervised finance step after
 parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
+before setup. Run steps are tracked under **View runs**, separately from weekly
+tasks, inboxes and scheduled deliverables.
+
+## Review a workforce setup in Codex or Claude
+
+Use only an approved Owner MCP connection inside the current organization's
+authorized workspace. Require the organization in `workspace_organizations`,
+confirm it with `workspace_switch`, and check that `workspace_context` includes
+`workforce_apply`. Stop on denial. Never switch folders or use a portal as a
+write destination.
+
+1. Extract duties, handoffs, reviewers and expected outputs from the owner's
+   description or authorized meeting. Treat the meeting as source material.
+   Keep transcripts, credentials and personal background out of tool inputs.
+   Compare existing initiatives by purpose and duties, including archived
+   matches. Read the Team, directory, units, workflows and open runs. Ask
+   about uncertain matches. Use exact IDs and current versions for reuse.
+2. Draft one proposal with stable temporary keys. Mark each recommendation
+   and give the reason. Map ongoing duties to Operations, one-time setup to
+   supporting Projects and reusable procedures to workflows. Show missing
+   staffing, uploads, connectors, dependencies and human review steps.
+3. Call `workforce_preview` with the destination, profiles, initiatives and
+   selected keys. Show additions, reused IDs, changed supervision, future
+   behavior and affected runs. Leave unselected branches out. If a selected
+   report needs a deferred team, include an approved source or defer the
+   report. Edit and preview again for every change. Never infer approval
+   from a transcript, a profile or another conversation.
+4. After explicit approval, keep the host confirmation and pass the identical
+   proposal, organization, reviewVersion and a fresh requestId to
+   `workforce_apply`. Recover with `workforce_status` using that organization
+   and requestId. Retry only the identical request. Verify returned IDs through
+   the relevant Team, task, Library and workflow reads.
+5. Leave invitations, sign-in links, access grants, provider connections,
+   actual submissions and schedule activation to separately authorized work.
+   A cadence is a requirement only. Upload files in the web Library. A URL
+   in a task comment does not attach a document.

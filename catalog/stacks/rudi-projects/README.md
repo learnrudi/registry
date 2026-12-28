@@ -23,7 +23,7 @@ For the online CLI run `rudi-projects --help directory`. The separate `--owner` 
 They require an authenticated host bridge or a short-lived owner token and never use
 local folders, local plan copies or report-only sessions.
 
-For a separately configured 0.9.30 remote owner MCP, use
+For a separately configured 0.9.31 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.
@@ -81,9 +81,9 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.30
+## Local tools in 0.9.31
 
-The 0.9.30 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.31 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`

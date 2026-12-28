@@ -2,7 +2,7 @@
   "name": "@rudi/rudi-projects-stack",
   "private": true,
   "type": "module",
-  "version": "0.9.30",
+  "version": "0.9.31",
   "description": "Where people and AI teammates get work done. Manage projects, campaigns and operations with RUDI Workspace.",
   "license": "MIT",
   "engines": {
