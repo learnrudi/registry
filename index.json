@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-27T21:43:35.000Z",
+  "generatedAt": "2026-12-28T00:19:18.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -9561,8 +9561,8 @@
           },
           {
             "path": "src/cloud-calendar.mjs",
-            "size": 14716,
-            "sha256": "3f3902c111dbd7c76e8bd65dc7f1f9a2872dad838bd31f48c1ff89e40aaef17a"
+            "size": 14859,
+            "sha256": "d9018c9bcc50dc5822c1314085ba4fcef38c5d36a916fa41ba01cf21f9eaa047"
           },
           {
             "path": "src/cloud-drag.mjs",
