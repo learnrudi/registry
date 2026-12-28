@@ -43,6 +43,14 @@ for a hosted initiative. Check the installed tool list before using the
 0.9.27 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
+Each initiative has its own responsible Team. During authorized hosted Team
+maintenance, the initiative manager checks the destination Team first. Before
+adding a specialist, search the RUDI directory for a suitable existing agent by
+name or role. Confirm the exact ID and fit, even when names match. If no agent
+fits, create an ad hoc agent with a verified local human supervisor. A business
+unit can contain initiatives with different Teams. Its membership is never a
+staffing rule. Keep local-only sessions and narrower bindings in their scope.
+
 RUDI owners can reuse people and AI teammates from **Team → Add to initiative**.
 Business units filter the directory by initiative. Membership in a unit never grants access.
 In Claude and Codex, select RUDI and page through `directory_list` to choose the exact
