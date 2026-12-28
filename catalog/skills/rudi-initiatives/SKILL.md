@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiatives"
 description: "List, find, open, create or update Workspace projects, campaigns and operations by name or ID, including tasks, dependencies and deliverables."
-version: 0.1.4
+version: 0.1.5
 category: data
 tags:
   - workforce
@@ -80,4 +80,4 @@ keep `--workspace-tree` with the verified root. For existing one-level folders
 keep `--initiative-tree` with their original owner folder. Check CLI support first.
 Never fall back to creating a flat record.
 
-For repeatable Operations work use the installed rudi-workforce workflow guide. Start with `operations_context` and `workflows_list`. Keep one run per request and human decisions in Workspace.
+For repeatable Operations work use the installed rudi-workforce workflow guide. Use `operations_discover` to find a unique trigger, then `operations_context` and `workflows_list`. Read back linked tasks and results with `operations_work`. Keep one run per request and human decisions in Workspace.
