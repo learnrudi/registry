@@ -27,6 +27,8 @@ test("the installed command advertises the exact Projects tool set without a pla
   assert.match(readFileSync(join(cwd,"index.html"),"utf8"),/data:image\/svg\+xml;base64,[A-Za-z0-9+/]{50}/);
   const html=readFileSync(join(cwd,"index.html"),"utf8");
   assert.match(html,/function libraryGroups\(/);
+  assert.match(html,/function taskDocumentButton\(/);
+  assert.match(html,/Show detailed rows/);
   assert.match(html,/function libraryCard\(/);
   assert.match(html,/function libraryTable\(/);
   assert.match(html,/member\.teamGroup/);

@@ -1,6 +1,12 @@
 # RUDI Workforce
 
-## Agent skills in 0.9.15
+## Task documents in 0.9.16
+
+Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
+
+Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Plans with task links use format 4. Earlier writers refuse those files. After the last link is removed, the file uses format 3 for cross-project prerequisites, 2 for a chosen finish, or 1 otherwise.
+
+## Agent skills
 
 | Example in Codex | What the agent does |
 | --- | --- |
