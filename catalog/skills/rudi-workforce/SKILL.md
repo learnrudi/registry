@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.24
+version: 0.9.25
 category: data
 tags:
   - workforce
@@ -40,15 +40,20 @@ The local CLI and stdio MCP keep their folder scope and existing arguments.
 The `rudi-projects` CLI and local MCP server share a tool contract. A web
 sign-in does not select a local folder. Never substitute an exported copy
 for a hosted initiative. Check the installed tool list before using the
-0.9.24 initiative commands in the [tool guide](references/tools.md). Keep access,
+0.9.25 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
-For a separately configured 0.9.24 remote owner MCP, use
+For a separately configured 0.9.25 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.
 Never substitute another organization on failure. The local CLI and stdio
 server keep their original folder boundaries and do not provide these tools.
+
+For writable RUDI initiatives, page through `tasks_list` to check dependencies.
+Pass the exact `taskId` for notes and comment history. For approved work use
+`tasks_save` with the latest revision and `task.appendNote` to preserve prior
+evidence. Read back the saved item. Browser refresh is optional for review.
 
 ## Choose the action
 
