@@ -2,6 +2,10 @@
 
 Where people and AI teammates get work done.
 
+## Workspace in 0.9.18
+
+[Sign in to RUDI Workspace](https://workspace.learnrudi.com/) to open your private portfolio. The [public demo](https://rudi-projects-demo.pages.dev/) keeps example edits in your browser. **Save online** opens a separate sign-in window for review. Existing invitation links, guest links and the earlier workspace address remain supported. Keep using the original browser and address for unsaved demo drafts.
+
 ## Workspace in 0.9.17
 
 Search section and task names in Tasks or Gantt, then combine the search with the status, assignee and document filters available to you. Team uses People and AI teammates. The hosted workspace handles sign-in, private profiles and permissions separately. Existing file formats, skill IDs and tools remain compatible.
