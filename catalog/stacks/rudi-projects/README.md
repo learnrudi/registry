@@ -2,7 +2,22 @@
 
 Where people and AI teammates get work done.
 
-## Local tools in 0.9.20
+## Local tools in 0.9.21
+
+The 0.9.21 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+`initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
+commands with `rudi-projects --help initiatives create`. Prefer MCP names
+`initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
+and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
+aliases for the same 25 operations. Use only one name per edit. The restricted
+report-only session still exposes only `projects_report`.
+
+Use `project`, `campaign` or `operation` when creating an initiative.
+An Operation is stored as `role`. New campaigns default to Deliverables.
+Select `"capabilities":["deliverables","outreach"]` to add Prospects, Sequences
+and Pipeline. Older campaign records without capabilities keep Outreach.
+Changing the displayed tools preserves existing records. Tool visibility
+does not change access. Local commands never select a hosted plan by name.
 
 The [command reference](src/cli-mcp.md) lists all 25 CLI and MCP operations.
 Use [the worked example](src/SHARING.md#library-and-connection-tools) to read
@@ -55,7 +70,8 @@ Update every editor, CLI and hosted workspace before linking documents. Reopen o
 Workspace is the primary operator. Install companions with
 `rudi install stack:rudi-projects --with-related-skills`. Existing local
 `$rudi-project` and `$rudi-projects` shortcuts still route to Workspace.
-The CLI remains `rudi-projects` and MCP tools retain the `projects_*` prefix.
+Use the `rudi-projects` CLI or the initiative and task MCP tools. Existing
+`projects_*` calls still work through compatibility aliases.
 The agent host runs these skills within the user's existing permissions.
 
 ## Adaptive teams in RUDI Workspace
