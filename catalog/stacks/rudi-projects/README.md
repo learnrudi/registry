@@ -2,9 +2,17 @@
 
 Where people and AI teammates get work done.
 
+## Workspace in 0.9.19
+
+Campaigns and Operations use the Projects overview. Select progress to filter tasks, an avatar to open a teammate or a row to inspect the work. Campaigns include follow-ups and a pipeline shortcut. Operations use the selected week for progress, responsibilities, upcoming work and deliverables.
+
+Open the initiative’s **Settings → Connectors and data sources** to record services and sources for this initiative. In **Team → AI teammate → Edit profile**, choose skills such as RUDI Router and select relevant sources as data context. You can search, add a label or edit existing text. Context is saved with the teammate. Editing initiative settings leaves those assignments intact. Older profile connector notes remain under Settings for reference.
+
+Labels do not connect providers, grant permissions or run tools. The owner controls setup. Team viewers can see context included in a profile. Keep credentials out of these fields. Saved plans with connection labels use format 5. Upgrade all editors and tools to 0.9.19 before adding these labels. Plans without them keep their original format.
+
 ## Workspace in 0.9.18
 
-[Sign in to RUDI Workspace](https://workspace.learnrudi.com/) to open your private portfolio. The [public demo](https://rudi-projects-demo.pages.dev/) keeps example edits in your browser. **Save online** opens a separate sign-in window for review. Existing invitation links, guest links and the earlier workspace address remain supported. Keep using the original browser and address for unsaved demo drafts.
+[Sign in to RUDI Workspace](https://workspace.learnrudi.com/) to open your private portfolio. The [public demo](https://demo.workspace.learnrudi.com/) keeps example edits in your browser. **Save online** opens a separate sign-in window for review. Existing invitation links, guest links and the earlier workspace address remain supported. Keep using the original browser and address for unsaved demo drafts.
 
 ## Workspace in 0.9.17
 

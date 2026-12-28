@@ -1,5 +1,11 @@
 # RUDI Workspace Tools
 
+## Initiative connections and AI profiles
+
+Owners use initiative settings to describe connectors and data sources. Version 5 snapshots protect these labels. Update editors and writers to 0.9.19 before adding them. Older files retain their format until an owner adds labels. Keep any previous teammate connector notes intact. Do not promote them automatically.
+
+For `projects_member`, preserve `skills` and `context` as strings. The editor joins multiple labels with a spaced middle dot (`RUDI Router · Research`). Preserve existing text, including commas and manager skill identifiers. A profile can reference selected sources as context visible to Team viewers. No label authorizes an account or a tool. Check the host’s current capabilities and permissions before acting.
+
 ## Adaptive teams in RUDI Workspace
 
 Workspace organizes initiatives by type. Projects and Campaigns cover targeted work.
