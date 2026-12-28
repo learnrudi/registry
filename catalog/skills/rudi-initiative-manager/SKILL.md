@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiative Manager"
-description: "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workforce initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work."
-version: 0.1.2
+description: "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workspace initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work."
+version: 0.1.3
 category: agents
 tags:
   - capability:project-management
@@ -20,7 +20,7 @@ authorizes work. No persistent listener, transcript search or timer.
 ## Start with the right initiative
 
 1. Apply the host's original-workspace and organization checks before any
-   lookup. Follow the RUDI Workforce operator (`rudi-workforce`). Resolve the
+   lookup. Follow the RUDI Workspace operator (`rudi-workforce`). Resolve the
    exact organization, workspace, initiative ID, type, current revision and
    permitted action. A name or folder alone is insufficient. A verified
    explicit binding or an initiative already selected in this authorized

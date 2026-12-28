@@ -1,4 +1,10 @@
-# RUDI Workforce
+# RUDI Workspace
+
+Where people and AI teammates get work done.
+
+## Workspace in 0.9.17
+
+Search section and task names in Tasks or Gantt, then combine the search with the status, assignee and document filters available to you. Team uses People and AI teammates. The hosted workspace handles sign-in, private profiles and permissions separately. Existing file formats, skill IDs and tools remain compatible.
 
 ## Task documents in 0.9.16
 
@@ -15,15 +21,15 @@ Update every editor, CLI and hosted workspace before linking documents. Reopen o
 | `$rudi-initiative-manager review the selected team` | Checks the adaptive team. Changes require authorized work and a verified selection. |
 | `$rudi-task-manager what is blocked?` | Reports on the selected initiative without editing it. |
 
-Workforce is the primary operator. Install companions with
+Workspace is the primary operator. Install companions with
 `rudi install stack:rudi-projects --with-related-skills`. Existing local
-`$rudi-project` and `$rudi-projects` shortcuts still route to Workforce.
+`$rudi-project` and `$rudi-projects` shortcuts still route to Workspace.
 The CLI remains `rudi-projects` and MCP tools retain the `projects_*` prefix.
 The agent host runs these skills within the user's existing permissions.
 
-## Adaptive teams in RUDI Workforce
+## Adaptive teams in RUDI Workspace
 
-Workforce organizes initiatives by type. Projects and Campaigns cover targeted work.
+Workspace organizes initiatives by type. Projects and Campaigns cover targeted work.
 Operations use the ongoing Role format (`role` in stored plans and tools). For each authorized creation or implementation change,
 use the **RUDI Initiative Manager** skill (`rudi-initiative-manager`) with
 the selected initiative. Check the existing Team on startup, on material
@@ -42,11 +48,11 @@ an older writer, verify the result and use revision-checked `member` edits.
 Leave missing supervision at Setup required. Reconcile existing initiatives
 only during authorized work. A profile grants no access or execution.
 
-This stack packages the editor and plan model from [RUDI Workforce at `d047947`](https://github.com/learnrudi/rudi-projects/tree/d047947b8108a407ca8d03c5e6ea5a99cbceb6d4). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This stack packages the editor and plan model from [RUDI Workspace at `5eb773c`](https://github.com/learnrudi/rudi-projects/tree/5eb773c50e92b021141e57480ddd6ccab06014ce). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
 
 ## Guarded migrations in 0.9.13
 
-For a separately approved move, verify an independent restore and the exact current bytes first. Use Workforce 0.9.13 or later for guarded saves. While all writers are idle, reserve the old exclusive-create path by creating a new directory `<id>.rudi.json.lock/` in the owner folder. Stop if that path or `<id>.rudi.json.tree.lock` already exists. Put the exact UTF-8 `guardText` from `src/initiative-tree.mjs` in its `README.md`. Keep this directory permanently. It contains no plan data. Old writers that require the flat lock cannot create a second plan.
+For a separately approved move, verify an independent restore and the exact current bytes first. Use Workspace 0.9.13 or later for guarded saves. While all writers are idle, reserve the old exclusive-create path by creating a new directory `<id>.rudi.json.lock/` in the owner folder. Stop if that path or `<id>.rudi.json.tree.lock` already exists. Put the exact UTF-8 `guardText` from `src/initiative-tree.mjs` in its `README.md`. Keep this directory permanently. It contains no plan data. Old writers that require the flat lock cannot create a second plan.
 
 Recheck the revision, move the unchanged file into the ID folder without replacing anything and reopen with the tree flags. Guarded saves and prerequisite checks use the transient sibling `<id>.rudi.json.tree.lock`. Unguarded rehearsals keep their original lock. Never clear a reservation as a stale lock. A rollback requires all writers stopped, exclusive ownership of the active lock, a verified copy of the latest nested bytes and an absent flat destination. Move those bytes back first, then retire the reservation and reopen. Never restore an older copy over later work.
 

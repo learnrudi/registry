@@ -1,8 +1,8 @@
-# RUDI Workforce Tools
+# RUDI Workspace Tools
 
-## Adaptive teams in RUDI Workforce
+## Adaptive teams in RUDI Workspace
 
-Workforce organizes initiatives by type. Projects and Campaigns cover targeted work.
+Workspace organizes initiatives by type. Projects and Campaigns cover targeted work.
 Operations use the ongoing Role format (`role` in stored plans and tools). For each authorized creation or implementation change,
 use the **RUDI Initiative Manager** skill (`rudi-initiative-manager`) with
 the selected initiative. Check the existing Team on startup, on material
@@ -50,7 +50,7 @@ Update every editor, CLI and hosted workspace before linking documents. Reopen o
 
 ## Sections and subtasks
 
-Use Workforce 0.9.11 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
+Use Workspace 0.9.11 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
 
 In the local Library, choose List or Grid. Folders start closed. Search and filters show matching documents in closed folders. Choose **+ Add** to upload a file, add a link or create a folder. The local app retains the view choice without saving file content as a preference.
 
@@ -58,7 +58,7 @@ In **Gantt** and **Tasks**, each section starts open and subtasks start collapse
 
 Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
 
-Use RUDI Workforce (formerly RUDI Projects) 0.6.0 or later for every writer before using hierarchy.
+Use RUDI Workspace (formerly RUDI Projects) 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
 Existing plans keep their phase names and order. Sections and `task.parentId`
 are optional fields and do not change the file version.
@@ -109,7 +109,7 @@ copied folders and `confirm-folder`, which a person must decide.
 
 ## Local Portfolio Gantt
 
-With Workforce 0.9.8 or later, use `rudi-projects portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
+With Workspace 0.9.8 or later, use `rudi-projects portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
 
 In 0.9.9, the details show which task comes first when a prerequisite is due the day another task starts. **Pending decision** marks an unfinished same-day decision milestone. The footer counts open same-day links across the portfolio, even when filtered. A shared date never releases a hold.
 

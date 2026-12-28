@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-28T00:19:18.000Z",
+  "generatedAt": "2026-12-28T00:32:05.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -3080,7 +3080,7 @@
       "id": "skill:rudi-initiative-manager",
       "kind": "skill",
       "name": "RUDI Initiative Manager",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3092,7 +3092,7 @@
         ]
       },
       "meta": {
-        "description": "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workforce initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work.",
+        "description": "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workspace initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work.",
         "category": "agents",
         "tags": [
           "capability:project-management",
@@ -3175,7 +3175,7 @@
       "id": "skill:rudi-projects",
       "kind": "skill",
       "name": "RUDI Projects (legacy)",
-      "version": "0.9.14",
+      "version": "0.9.17",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3187,7 +3187,7 @@
         ]
       },
       "meta": {
-        "description": "Compatibility shortcut for existing rudi-projects skill requests. Use RUDI Workforce for new requests.",
+        "description": "Compatibility shortcut for existing rudi-projects skill requests. Use RUDI Workspace for new requests.",
         "category": "data",
         "tags": [
           "workforce",
@@ -3308,8 +3308,8 @@
     "skill:rudi-workforce": {
       "id": "skill:rudi-workforce",
       "kind": "skill",
-      "name": "RUDI Workforce",
-      "version": "0.9.16",
+      "name": "RUDI Workspace",
+      "version": "0.9.17",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -3321,7 +3321,7 @@
         ]
       },
       "meta": {
-        "description": "Start here for Workforce navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks.",
+        "description": "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks.",
         "category": "data",
         "tags": [
           "workforce",
@@ -9432,8 +9432,8 @@
     "stack:rudi-projects": {
       "id": "stack:rudi-projects",
       "kind": "stack",
-      "name": "RUDI Workforce",
-      "version": "0.9.16",
+      "name": "RUDI Workspace",
+      "version": "0.9.17",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9489,7 +9489,7 @@
         "cwd": "."
       },
       "meta": {
-        "description": "Manage RUDI Workforce projects, campaigns and operations with teams, tasks and progress reports.",
+        "description": "Where people and AI teammates get work done. Manage projects, campaigns and operations with RUDI Workspace.",
         "author": "RUDI",
         "license": "MIT",
         "category": "data",
@@ -9511,33 +9511,33 @@
           },
           {
             "path": "README.md",
-            "size": 15813,
-            "sha256": "9cb6be621602075d9d14bd8b00f30d6882d509a6c9f2378699b7a24a9eda558a"
+            "size": 16202,
+            "sha256": "84ebaee714ee958088cb8cadda093ec018f0dfccdd329d2205e181544686602b"
           },
           {
             "path": "manifest.json",
-            "size": 1616,
-            "sha256": "b481ac00042c40487516a718784608b18cbe84aa1da661d476d5a156f514a43e"
+            "size": 1627,
+            "sha256": "02de5e78c4d22ef77191530f1e8749e3d4bf91826432c4c80fbcdfc594ba4dd9"
           },
           {
             "path": "package.json",
-            "size": 468,
-            "sha256": "dc7a0ddf96ba5335b98004caf4004564361aea2e27d349a50699d2409e303e17"
+            "size": 479,
+            "sha256": "09ac5d073d50071000544a0746f30156799f43ad1d90b7c8425308e24db2c69a"
           },
           {
             "path": "src/SHARING.md",
             "size": 23833,
-            "sha256": "b7ac475180febe83816ca283e313f9db6e7ea9d7e56c573c5daebea597ede37d"
+            "sha256": "d59c1802cc82e5404ea9f01bfd6ca7c1cc638807b420c73764aa2d259cc08530"
           },
           {
             "path": "src/access.mjs",
-            "size": 5453,
-            "sha256": "86c117f1961e61b05c826e950073bd3ffedb4fcb7ee6402e8291d5c150ada25a"
+            "size": 5455,
+            "sha256": "269fad61d92c2e61c039bdce1194b70b512df9e18603483d768f235c0ab527b7"
           },
           {
             "path": "src/assignment.mjs",
-            "size": 4780,
-            "sha256": "a98b8e9ba61a8fdcbf60d73406e93e1c9086c5109c608d85f72a5fc167e6a407"
+            "size": 4786,
+            "sha256": "737b5e95dcefacb7beae7db22923dd1559659d2a5291d786d249e0411b15f3b8"
           },
           {
             "path": "src/branding.css",
@@ -9576,8 +9576,8 @@
           },
           {
             "path": "src/design-system.css",
-            "size": 16436,
-            "sha256": "490e8f2e3f5429f8ef54e684820692106f1e5aa45711f01863b47cc856735d87"
+            "size": 17332,
+            "sha256": "fb8246129230bef178377eafa83bff72ba402ff7251513864fd7fe40881d37cf"
           },
           {
             "path": "src/display.mjs",
@@ -9606,13 +9606,13 @@
           },
           {
             "path": "src/examples.html",
-            "size": 3692,
-            "sha256": "d2dbb1ee4c365cd5644c29cba7cf3dca14387a0841833203b06b88db95928516"
+            "size": 3698,
+            "sha256": "671030ce35d16d9b5502c1e122e5640085d94e5fde7f051b6e1712f0029d9105"
           },
           {
             "path": "src/examples.mjs",
-            "size": 16401,
-            "sha256": "c7a6d00c415f8197f5f32bf4fd68ecba4c64967326d8fd0c894e74b955629391"
+            "size": 16407,
+            "sha256": "cd99febe894319f801b253be491dcf9af5fd954210439b87679a1b178e826f6e"
           },
           {
             "path": "src/file-preview.css",
@@ -9626,8 +9626,8 @@
           },
           {
             "path": "src/filters.mjs",
-            "size": 8461,
-            "sha256": "02b4c996c533fbe72f5ba96570a2d2552a8b97442623d45e2fb80c390d1c0844"
+            "size": 9045,
+            "sha256": "c1dc10fc43ed876b445d6fd23030d4c6a7d7451cf92bbf2419021f200c0fe8ae"
           },
           {
             "path": "src/folder-identity.mjs",
@@ -9646,8 +9646,8 @@
           },
           {
             "path": "src/insights.mjs",
-            "size": 8845,
-            "sha256": "881c062e8a626f7dc437c1379df0f350e8aec7b4484f43deb7e8792bdca762b3"
+            "size": 8870,
+            "sha256": "a8a80646d236b558a2b9749124febf7f7e4e661ae0a105355cfb3d946ec52ca3"
           },
           {
             "path": "src/layout.css",
@@ -9691,8 +9691,8 @@
           },
           {
             "path": "src/manager-panel.mjs",
-            "size": 7250,
-            "sha256": "bad5c66b1ce3e9ac03acbec53f3617b925cda9291a075687ee9ac1bcc213bdf3"
+            "size": 7262,
+            "sha256": "6f4146d270bc923e365f2a5c9328076e92cffa6ee5f18175e61675f40bc55569"
           },
           {
             "path": "src/manager.css",
@@ -9711,8 +9711,8 @@
           },
           {
             "path": "src/member-drawer.mjs",
-            "size": 5740,
-            "sha256": "32de70cf0241fbaa430bd28df5416c2b223ec4f19c3e3b9b6c87a42bdbd7b6d2"
+            "size": 5753,
+            "sha256": "1fa53a657d025bd86bb2bc36f7872f9b9dae0624c6478ef7806f2e19af51adba"
           },
           {
             "path": "src/monitor.mjs",
@@ -9726,8 +9726,8 @@
           },
           {
             "path": "src/online.mjs",
-            "size": 2893,
-            "sha256": "3c81bc8cd6a410436ad2b97dd02569c71e4c3c9b448cc211bbdea6440c70f671"
+            "size": 3070,
+            "sha256": "6c1487d5f13732b7749a25614a337e6d569590577edd5825d43f6bd73aca489f"
           },
           {
             "path": "src/overview-editor.mjs",
@@ -9741,8 +9741,8 @@
           },
           {
             "path": "src/overview.mjs",
-            "size": 9389,
-            "sha256": "76206464de59550239e129cad74a14b10f0803f2685395e6aa1dc642cea5f714"
+            "size": 9396,
+            "sha256": "4d2980b5fb89a1ccd55f30f46506fd062ec5bb0654db4adbed6c118059428669"
           },
           {
             "path": "src/package.mjs",
@@ -9881,8 +9881,8 @@
           },
           {
             "path": "src/role.mjs",
-            "size": 9460,
-            "sha256": "1515a5cef2f5bb4636d1e024a2c6442d92101068058aa73471a89e1167db6b3e"
+            "size": 9473,
+            "sha256": "529fd64f6c5da720e6d6077d06332a2db98c10de48a65b616f6c2ee5de0a58bf"
           },
           {
             "path": "src/rudi-wordmark.svg",
@@ -9901,8 +9901,8 @@
           },
           {
             "path": "src/session.mjs",
-            "size": 3073,
-            "sha256": "f030ec08a79214e58ebf8918916eac55cd6f5a5bdd60ac44c2bcea19a8061665"
+            "size": 3538,
+            "sha256": "dae7d4b2a6d5bb852dfcea799e30ffb95bab987b1d1a24b37e71fc36482c4a80"
           },
           {
             "path": "src/settings.mjs",
@@ -9916,8 +9916,8 @@
           },
           {
             "path": "src/surface.mjs",
-            "size": 20027,
-            "sha256": "4c68d32be01240f93bc90887ff49b7813d267c30b5e826e2cfbc50829110ff81"
+            "size": 20219,
+            "sha256": "ac0d0e8c6d86b5bcfe3d090a590089bc4b3b36863a4bc8b68c1f1c4d0b259f51"
           },
           {
             "path": "src/tab-permissions.mjs",
@@ -9947,7 +9947,7 @@
           {
             "path": "src/task-interface.mjs",
             "size": 13165,
-            "sha256": "126995ddb341b148c49127eca3f11c3b57e166701822200f10a20d89e588d6b6"
+            "sha256": "924588acd966d5444d24c157990ac087dd4bff8c1ef8f2ad0587c91c48dea95b"
           },
           {
             "path": "src/task-manager.mjs",
@@ -9956,8 +9956,8 @@
           },
           {
             "path": "src/team-interface.mjs",
-            "size": 10869,
-            "sha256": "47a97ed2eff25a6b896c93213091bdb57195acee44db1093924146af742b7802"
+            "size": 10914,
+            "sha256": "253edfbe1d560bede05df7b69535da6c8de885f39b06fea3238e9370b5aaa5a2"
           },
           {
             "path": "src/team-table.css",
@@ -9966,13 +9966,13 @@
           },
           {
             "path": "src/team-table.mjs",
-            "size": 5857,
-            "sha256": "211086189b0ff660578fa46b699160de3b7c2d9f214e04e1e21f2d7e8d29dcf0"
+            "size": 6127,
+            "sha256": "398415d51bb36b6ca966eecde71c4248935f2843738cfda15a5ea65756b82427"
           },
           {
             "path": "src/template.html",
             "size": 8013,
-            "sha256": "68406efedff16b7b6f465e3ea8f0fb37bb5c3a9e62b69d7b2ae0d03ab322d626"
+            "sha256": "b2c3744b34080dacb71cd2e96e340824d5c98d9022c9fdc004350a1bfefb0198"
           },
           {
             "path": "src/timeline.mjs",
@@ -9986,13 +9986,13 @@
           },
           {
             "path": "src/view.mjs",
-            "size": 32693,
-            "sha256": "6bb4378e99b1768a3a5eaf5775a150894380d37838fdeda3f26392219fb92e4a"
+            "size": 32716,
+            "sha256": "ab1e6b37caea714d375e60b6f9a3b8d0d0996e2686d9ffcfe06894b75bae7389"
           },
           {
             "path": "src/viewer.js",
-            "size": 4548,
-            "sha256": "6e56f1b177d9f92872c2242aeffb07cc859826a866eb78bf87d18d245fc833e1"
+            "size": 5013,
+            "sha256": "37325596dcefe88cf7159bfaf5aebb5e2df5f46c00f6f9c6c3edc1699a922fc3"
           },
           {
             "path": "src/visibility.mjs",
@@ -10102,7 +10102,7 @@
           {
             "path": "test/page.test.mjs",
             "size": 1841,
-            "sha256": "01f3e25c2b911cf77be0e7fcf98a2dc162200e65fea4f650f74e969716078abe"
+            "sha256": "590c9fef3b31f7729bb2e11583be2c824ab44ea8255ad5bab67c1f01f13ca542"
           },
           {
             "path": "test/plan.test.mjs",

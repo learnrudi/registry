@@ -1,4 +1,4 @@
 interface:
   display_name: "RUDI Projects (legacy)"
-  short_description: "Open Workforce with the previous shortcut"
+  short_description: "Open Workspace with the previous shortcut"
   default_prompt: "Use $rudi-projects to list initiatives in the active workspace."
