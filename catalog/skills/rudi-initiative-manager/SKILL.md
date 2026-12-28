@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiative Manager"
 description: "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workspace initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work."
-version: 0.1.3
+version: 0.1.4
 category: agents
 tags:
   - capability:project-management

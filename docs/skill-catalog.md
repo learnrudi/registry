@@ -1,5 +1,7 @@
 # Skill catalog organization
 
+The [RUDI Workspace operator](../catalog/skills/rudi-workforce/SKILL.md) retains the `rudi-workforce` ID. Its companions handle initiatives, supervised team review and read-only reporting.
+
 Each skill has one stable package ID and one folder:
 
 ```text

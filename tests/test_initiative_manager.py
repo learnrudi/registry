@@ -93,6 +93,20 @@ class RosterTests(unittest.TestCase):
         self.assertEqual(self.next()["member"]["supervisor"], "Sam")
         self.assertEqual(len(self.team), 2)
 
+    def test_pending_manager_badges_preserve_other_skills(self):
+        self.req["roles"] = []
+        for labels in [SKILL+" · Research", "Draft, review · "+SKILL]:
+            self.team[1:] = [dict(type="agent", name="Operations Manager", skills=labels,
+                                  supervisor="", role="Operations Manager · Setup required")]
+            self.assertEqual(self.next()["member"]["supervisor"], "Sam")
+            self.assertEqual(self.team[1]["skills"], labels)
+            self.assertIsNone(self.next())
+        for invalid in ["prefix-"+SKILL, "not "+SKILL, "Research, "+SKILL]:
+            self.team[1:] = [dict(type="agent", name="Operations Manager", skills=invalid,
+                                  supervisor="", role="Operations Manager · Setup required")]
+            with self.assertRaises(ValueError):
+                self.next()
+
     def test_wrong_or_stale_scope(self):
         for k in ("id", "type", "revision", "supervisor"):
             with self.assertRaises(ValueError):
