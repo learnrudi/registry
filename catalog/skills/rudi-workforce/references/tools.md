@@ -42,6 +42,12 @@ Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions
 
 Check the selected workspace and its explicit opt-in before discovery. Without configuration the server advertises tools but cannot access plans. Follow the installed stack's src/SHARING.md. A missing or ambiguous plan, unexpected identity, stale revision or inaccessible folder is a reason to stop the affected operation. Report incomplete coverage and preserve existing work. Do not create missing plans on navigation or retry a write without checking the result. Confirm before any destructive or externally visible action. Sharing, publishing, granting permissions, restarting services and contacting people require separate authorization.
 
+## Task documents in 0.9.16
+
+Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
+
+Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Plans with task links use format 4. Earlier writers refuse those files. After the last link is removed, the file uses format 3 for cross-project prerequisites, 2 for a chosen finish, or 1 otherwise.
+
 ## Sections and subtasks
 
 Use Workforce 0.9.11 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
