@@ -32,6 +32,14 @@ criteria answer “when is this run done?” A timer or event listener detects a
 trigger; its existence and authorization must be verified separately from the
 worker definition.
 
+## RUDI Workspace
+
+A Workspace initiative stores the approved team and task assignments.
+The [operator](../skills/rudi-workforce/SKILL.md) checks the selected workspace.
+An authorized host follows the relevant worker definition and reports
+verified results. Skill badges, connector labels, data context and team groups
+describe the work. They cannot start a worker or change provider permissions.
+
 ## Worker definitions
 
 [Initiative Manager](initiative-manager/SKILL.md) keeps the supervised team of one Workforce initiative aligned with verified work.

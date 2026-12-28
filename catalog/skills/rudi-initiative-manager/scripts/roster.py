@@ -1,4 +1,4 @@
-"""Prepare the next Workforce member edit from a manager's verified review.
+"""Prepare the next Workspace member edit from a manager's verified review.
 
 Offline only. A caller handles identity, authority, evidence and revision checks.
 Never read a project file, contact a service or execute plan content here.
@@ -54,11 +54,11 @@ def manager_profile(team, supervisor, selected, title):
     patch = {}
     if prior.get("supervisor") != supervisor:
         require(not prior.get("supervisor") and prior.get("role") in (SETUP, title+" · Setup required")
-                and prior.get("skills") == SKILL, "Supervisor changed or missing")
+                and SKILL in prior.get("skills", "").split(" · "), "Supervisor changed or missing")
         prefix = MANAGER if prior["role"] == SETUP else title
         patch.update(supervisor=supervisor, role=prefix+" · Adaptive team review")
     if SKILL not in prior.get("skills", "").replace(",", " ").split():
-        skills = ", ".join(filter(None, [prior.get("skills"), SKILL]))
+        skills = " · ".join(filter(None, [prior.get("skills"), SKILL]))
         patch["skills"] = label(skills, 600)
         context = " ".join(filter(None, [prior.get("context"), SCOPE]))
         patch["context"] = label(context, 600)

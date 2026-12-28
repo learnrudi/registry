@@ -2,6 +2,25 @@
 
 Where people and AI teammates get work done.
 
+## Local tools in 0.9.20
+
+The [command reference](src/cli-mcp.md) lists all 25 CLI and MCP operations.
+Use [the worked example](src/SHARING.md#library-and-connection-tools) to read
+connection labels, patch sources and link documents to tasks. Teammate edits
+also accept `teamGroup`. Use `rudi-projects --help <command>` for exact inputs.
+A browser sign-in does not select local storage. Hosted access, activity and
+business units remain in the Cloudflare application.
+
+## Local workspace folders
+
+Select one verified private workspace with `--workspace-tree --direct --dir <root>` on **every** CLI or direct MCP call. Check the installed help for `--workspace-tree` first. Use `list` and `read` before editing. Only explicit `create` makes folders. A Project lives in `projects/<id>/initiative.rudi.json`, a Campaign in `campaigns/<id>/initiative.rudi.json` and an Operation in `operations/<id>/initiative.rudi.json`. Creation accepts `operation` and the compatible `role`. Saved operations still use `role`. Keep the ID unique across categories and equal to the saved `edition`. Supporting files stay outside the Library unless added explicitly.
+
+Existing one-level folders keep `--initiative-tree --direct --dir <owner-folder>`. Flat files keep their original direct or registered workflow. Neither tree mode follows registrations. Never switch layouts on a miss, move a plan or clear a reservation to resolve a conflict. Keep the workspace root stable for dependency checks.
+
+See [the folder guide](src/workspace-tree.md) for the complete tree, examples and compatibility rules.
+
+The editor uses compact dropdowns with a 44 px touch target on phones and tablets. Native menus and keyboard selection remain available.
+
 ## Workspace in 0.9.19
 
 Campaigns and Operations use the Projects overview. Select progress to filter tasks, an avatar to open a teammate or a row to inspect the work. Campaigns include follow-ups and a pipeline shortcut. Operations use the selected week for progress, responsibilities, upcoming work and deliverables.
@@ -22,7 +41,7 @@ Search section and task names in Tasks or Gantt, then combine the search with th
 
 Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
 
-Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Plans with task links use format 4. Earlier writers refuse those files. After the last link is removed, the file uses format 3 for cross-project prerequisites, 2 for a chosen finish, or 1 otherwise.
+Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Task links use format 4 unless initiative connection labels require format 5. Removing the last link preserves format 5 while labels remain. Otherwise prerequisites, a chosen finish or the base plan determine the format.
 
 ## Agent skills
 
@@ -42,7 +61,7 @@ The agent host runs these skills within the user's existing permissions.
 ## Adaptive teams in RUDI Workspace
 
 Workspace organizes initiatives by type. Projects and Campaigns cover targeted work.
-Operations use the ongoing Role format (`role` in stored plans and tools). For each authorized creation or implementation change,
+Operations keep `role` as their saved type for compatibility. For each authorized creation or implementation change,
 use the **RUDI Initiative Manager** skill (`rudi-initiative-manager`) with
 the selected initiative. Check the existing Team on startup, on material
 changes and before finishing. Reuse one verified supervisor and manager.
@@ -60,7 +79,7 @@ an older writer, verify the result and use revision-checked `member` edits.
 Leave missing supervision at Setup required. Reconcile existing initiatives
 only during authorized work. A profile grants no access or execution.
 
-This stack packages the editor and plan model from [RUDI Workspace at `5eb773c`](https://github.com/learnrudi/rudi-projects/tree/5eb773c50e92b021141e57480ddd6ccab06014ce). It includes the local plan model, editor, CLI and stdio MCP server for Projects, Campaigns and Roles. No provider credentials or third-party Node modules are required. The hosted workspace and its account permissions are separate and stay upstream.
+This package builds on [the 0.9.19 application base](https://github.com/learnrudi/rudi-projects/tree/13c925b243450b8a1a1f436ff32099f62cd41bc1) with the local tool changes described above. It includes the local editor, CLI and stdio MCP server for Projects, Campaigns and Operations. They need no provider credentials. Verify the accepted [application](https://github.com/learnrudi/rudi-projects) and registry revisions together before distributing a release.
 
 ## Guarded migrations in 0.9.13
 
@@ -80,11 +99,11 @@ When a linked task finishes, reopens or becomes unavailable, the local editor up
 
 Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visible. In the local editor, open a saved prerequisite to see the exact source task. Readable prerequisites include the assignee. Unavailable sources stay private.
 
-## Local initiative folders in 0.9.10
+## Existing single-level folders since 0.9.10
 
 Use `rudi-projects list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
 
-The pilot refuses creation, ambiguous locations, links and records the writer cannot preserve. Normal saves refuse to shadow a nested record. Reopen after a location change. Keep older writers away from nested records. No file moves, automatic folder imports, access changes or migrations occur on update.
+This compatibility mode refuses creation, ambiguous locations, links and records the writer cannot preserve. Normal saves refuse to shadow a nested record. Reopen after a location change. Keep older writers away from nested records. No file moves, automatic folder imports, access changes or migrations occur on update.
 
 ## Follow work across local projects
 
@@ -96,18 +115,22 @@ In 0.9.9, the details show which task comes first when a prerequisite is due the
 
 ## File compatibility since 0.9.5
 
-Existing projects and campaigns on the default three months keep their file version. Catalog 0.9.4 and earlier refuse a Role and both file versions below, and leave the file unchanged. They can open other plans but drop newer document types and sections when they save.
+Existing projects and campaigns on the default three months keep their file version. Catalog 0.9.4 and earlier reject an Operation and formats 2 and above, and leave the file unchanged. They can open other plans but drop newer document types and sections when they save.
 
 | When you save | File version |
 | --- | --- |
 | A chosen project finish (`endDate`) | 2 |
 | A task that waits for work in another project | 3 |
+| A Library item linked to a task | 4 |
+| Initiative connections | 5 |
+
+Use the highest applicable format.
 
 Update every editor, CLI, MCP installation and hosted workspace that shares the plan first. Then reconnect agent sessions and reopen editors. An older file that already has a finish date moves to version 2 the next time 0.9.5 saves it. Installing 0.9.4 over a newer local build can also lose access to a plan with a chosen finish.
 
 ## Plan and track work
 
-A project covers three calendar months unless you choose **Project finish** in the brief. It can then run for years. A finish that would leave scheduled work out is refused. Roles have no finish.
+A project covers three calendar months unless you choose **Project finish** in the brief. It can then run for years. A finish that would leave scheduled work out is refused. Operations have no finish.
 
 Open a task and use **In other projects** to make it wait for a task or milestone in another plan. Only the waiting task saves the link. [Prerequisites in other projects](src/SHARING.md#prerequisites-in-other-projects) covers states, copied folders and the `confirm-folder` command, which a person must run.
 
@@ -143,7 +166,7 @@ Use **Library** to create folders, search, upload, move, rename, download or rem
 
 The default viewer excludes these fields. For a reviewed workspace, add a `workspace` object to the private export profile. An empty object opens Overview with the reviewed schedule, lead teams and downloadable brief and activity list. Set `branding` to `true` only to approve the current identity, or supply a reviewed object with `name`, `header`, `foreground`, `accent` and an optional PNG data URL in `logo`. Supply `team` as a list of approved human `name` and `role` pairs. A mismatch stops the export. Supply `documents` as a list of approved `title` and HTTPS `url` pairs. No uploaded file is included. Review the entire HTML before sharing. A viewer file carries no authentication of its own.
 
-## Shared interface in Projects 0.9.0
+## Shared editor controls
 
 Editor and reviewed exports use the same template, CSS, tabs, Overview, Team, schedule and Library components. Editors include the local forms, storage and save logic. A reviewed export receives only the approved projection and has no writer. Regenerate older HTML files to adopt the shared layout.
 

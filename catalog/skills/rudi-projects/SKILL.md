@@ -1,7 +1,7 @@
 ---
 name: "RUDI Projects (legacy)"
 description: "Compatibility shortcut for existing rudi-projects skill requests. Use RUDI Workspace for new requests."
-version: 0.9.19
+version: 0.9.20
 category: data
 tags:
   - workforce

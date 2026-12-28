@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.19
+version: 0.9.20
 category: data
 tags:
   - workforce
@@ -28,6 +28,14 @@ is unavailable, stop. Never substitute the router default or another owner.
 For standalone use, verify the explicitly selected workspace and its opt-in.
 Use only a scoped direct CLI for isolated owners.
 
+## Local and hosted work
+
+The `rudi-projects` CLI and local MCP server share a tool contract. A web
+sign-in does not select a local folder. Never substitute an exported copy
+for a hosted initiative. Check the installed tool list before using the
+0.9.20 additions in the [tool guide](references/tools.md). Keep access,
+business units and hosted activity in the authorized Cloudflare workspace.
+
 ## Choose the action
 
 Preserve the full request and filters. A bare invocation lists authorized
@@ -46,6 +54,13 @@ its procedure. If companions are absent, use the [tool guide](references/tools.m
 for supported actions. Do not invent missing team automation or run agents.
 The old `rudi-projects` and `rudi-project` shortcuts on existing hosts preserve
 the original request. The CLI remains `rudi-projects` and MCP uses `projects_*`.
+
+## Select the saved layout
+
+For a categorized workspace use `--workspace-tree --direct --dir <root>`.
+For existing one-level folders keep `--initiative-tree --direct --dir <owner-folder>`.
+Check the CLI supports the selected layout. Keep flat and registered routes
+unchanged. See [folder rules](references/tools.md#local-workspace-folders).
 
 ## Work with a verified initiative
 

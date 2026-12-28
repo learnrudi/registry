@@ -43,6 +43,18 @@ For stacks, create `catalog/stacks/{id}/manifest.json` and add the implementatio
 under the package directory. Use schema-v2 package IDs such as `stack:slack` and
 dependency IDs such as `binary:ffmpeg`.
 
+## Workspace package changes
+
+For `catalog/stacks/rudi-projects`, compare the accepted application source,
+manifests, tool schemas, CLI verbs, tests and generated reference together.
+Run `node src/tool-reference.mjs --write` from the stack folder after contract
+edits. Check the primary skill, companions and Initiative Manager worker.
+Preserve local-only scope and the legacy installation names. Run
+`npm test --prefix catalog/stacks/rudi-projects` and
+`python3 -B tests/test_initiative_manager.py` from this repository.
+After index generation use the app’s `scripts/check-workspace-stack.mjs`
+with the registry checkout path and record both tested revisions.
+
 ## Required Verification
 
 ```bash

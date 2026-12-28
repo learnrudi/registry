@@ -1,5 +1,10 @@
 # Preparing a member edit
 
+For a pending manager, retain the exact `rudi-initiative-manager` badge when
+adding another skill. Separate badges with a spaced middle dot. Never infer
+manager authority from a name or a phrase containing part of the identifier.
+Confirm the human supervisor and leave conflicting assignments for review.
+
 The manager interprets the work and checks equivalent responsibilities
 before proposing a change. This optional Python 3 helper validates the
 proposal. It has no filesystem discovery, provider access or write mode.

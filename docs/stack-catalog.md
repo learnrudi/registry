@@ -1,5 +1,7 @@
 # Stack catalog organization
 
+The [RUDI Workspace package](../catalog/stacks/rudi-projects/README.md) keeps `stack:rudi-projects`, the `rudi-projects` CLI and `projects_*` tools. The packaged stdio server operates on local folders. Cloudflare hosting is separate.
+
 Each stack keeps one stable `stack:<id>` and one folder at
 `catalog/stacks/<id>/`, with `manifest.json`, implementation, dependencies and
 its verification contract. Categories belong in metadata, never in additional

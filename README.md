@@ -3,6 +3,16 @@
 Official registry of MCP stacks, binaries, agents, runtimes, and skills for the
 RUDI CLI. The catalog uses schema version 2 with unversioned canonical paths.
 
+## RUDI Workspace
+
+[Workspace](catalog/stacks/rudi-projects/README.md) distributes the local
+editor, CLI and MCP tools under `stack:rudi-projects`. The primary
+[Workspace skill](catalog/skills/rudi-workforce/SKILL.md) routes authorized
+requests to the initiative, manager and reporting skills. See the
+[tool reference](catalog/stacks/rudi-projects/src/cli-mcp.md) and
+[worker definitions](catalog/workers/README.md). Cloudflare hosting is
+maintained in the [application repository](https://github.com/learnrudi/rudi-projects).
+
 ## Package Types
 
 | Type | Description | Canonical source |

@@ -1,6 +1,6 @@
 ---
 name: initiative-manager
-description: Maintain one RUDI Workforce initiative's adaptive team during authorized work.
+description: Maintain one RUDI Workspace initiative's adaptive team during authorized work.
 ---
 
 # Initiative Manager
@@ -19,7 +19,7 @@ completion. Leave unchanged plans untouched.
 
 ## Capabilities
 
-Use the Workforce operator to read the selected initiative and make authorized
+Use the Workspace operator to read the selected initiative and make authorized
 revision-checked member edits. The agent host supplies execution.
 
 ## Context
