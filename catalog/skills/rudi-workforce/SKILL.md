@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Start here for Workspace navigation and management across Projects, Campaigns and Operations. Route requests for initiatives, adaptive teams and progress checks."
-version: 0.9.21
+version: 0.9.22
 category: data
 tags:
   - workforce
@@ -33,7 +33,7 @@ Use only a scoped direct CLI for isolated owners.
 The `rudi-projects` CLI and local MCP server share a tool contract. A web
 sign-in does not select a local folder. Never substitute an exported copy
 for a hosted initiative. Check the installed tool list before using the
-0.9.21 initiative commands in the [tool guide](references/tools.md). Keep access,
+0.9.22 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
 ## Choose the action

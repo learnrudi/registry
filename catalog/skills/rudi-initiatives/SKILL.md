@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiatives"
 description: "List, find, open, create or update Workspace projects, campaigns and operations by name or ID, including tasks, dependencies and deliverables."
-version: 0.1.2
+version: 0.1.3
 category: data
 tags:
   - workforce
@@ -18,13 +18,19 @@ directory before discovery. Use the Workspace operator's workspace rules
 (`rudi-workforce`), including any private locator. Stop on missing or mixed
 scope. Never change directories, switch owners or widen a failed lookup.
 
-The 0.9.21 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.22 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
 and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
 aliases for the same 25 operations. Use only one name per edit. The restricted
 report-only session still exposes only `projects_report`.
+
+Use `teams_member_save` (CLI `member`) for profiles and `teams_inbox` (CLI
+`inbox`) for direct assignments. Set `task.assignee` in `tasks_save` to the
+full list of exact Team names separated by commas. Omit it to keep the list
+or send an empty string to clear it. Confirm a human supervisor before
+assigning an AI teammate. Assignments never launch agents or grant access.
 
 Use `project`, `campaign` or `operation` when creating an initiative.
 An Operation is stored as `role`. New campaigns default to Deliverables.
