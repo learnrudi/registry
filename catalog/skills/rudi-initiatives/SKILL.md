@@ -18,7 +18,7 @@ directory before discovery. Use the Workspace operator's workspace rules
 (`rudi-workforce`), including any private locator. Stop on missing or mixed
 scope. Never change directories, switch owners or widen a failed lookup.
 
-The 0.9.22 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.23 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`

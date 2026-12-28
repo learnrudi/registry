@@ -2,9 +2,16 @@
 
 Where people and AI teammates get work done.
 
-## Local tools in 0.9.22
+For a separately configured 0.9.23 remote owner MCP, use
+`workspace_organizations` and `workspace_switch` within the host's authorized
+organization. Repeat the returned `organization` ID on every operation.
+Verify the selected workspace, `readOnly` and `writes` before a save.
+Never substitute another organization on failure. The local CLI and stdio
+server keep their original folder boundaries and do not provide these tools.
 
-The 0.9.22 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+## Local tools in 0.9.23
+
+The 0.9.23 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
