@@ -1,6 +1,21 @@
 # RUDI Workspace Tools
 
-## Local tool contract in 0.9.20
+## Local tool contract in 0.9.21
+
+The 0.9.21 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+`initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
+commands with `rudi-projects --help initiatives create`. Prefer MCP names
+`initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
+and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
+aliases for the same 25 operations. Use only one name per edit. The restricted
+report-only session still exposes only `projects_report`.
+
+Use `project`, `campaign` or `operation` when creating an initiative.
+An Operation is stored as `role`. New campaigns default to Deliverables.
+Select `"capabilities":["deliverables","outreach"]` to add Prospects, Sequences
+and Pipeline. Older campaign records without capabilities keep Outreach.
+Changing the displayed tools preserves existing records. Tool visibility
+does not change access. Local commands never select a hosted plan by name.
 
 Check the installed version and tool list. For a verified local plan, read
 `projects_connections` before editing settings. With owner authorization

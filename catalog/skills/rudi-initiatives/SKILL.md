@@ -1,7 +1,7 @@
 ---
 name: "RUDI Initiatives"
 description: "List, find, open, create or update Workspace projects, campaigns and operations by name or ID, including tasks, dependencies and deliverables."
-version: 0.1.1
+version: 0.1.2
 category: data
 tags:
   - workforce
@@ -17,6 +17,21 @@ Apply the host's organization and access checks in the original working
 directory before discovery. Use the Workspace operator's workspace rules
 (`rudi-workforce`), including any private locator. Stop on missing or mixed
 scope. Never change directories, switch owners or widen a failed lookup.
+
+The 0.9.21 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+`initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
+commands with `rudi-projects --help initiatives create`. Prefer MCP names
+`initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
+and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
+aliases for the same 25 operations. Use only one name per edit. The restricted
+report-only session still exposes only `projects_report`.
+
+Use `project`, `campaign` or `operation` when creating an initiative.
+An Operation is stored as `role`. New campaigns default to Deliverables.
+Select `"capabilities":["deliverables","outreach"]` to add Prospects, Sequences
+and Pipeline. Older campaign records without capabilities keep Outreach.
+Changing the displayed tools preserves existing records. Tool visibility
+does not change access. Local commands never select a hosted plan by name.
 
 Use the selected workspace's locator or the scoped `projects_list` result.
 Keep explicit owner, unit and type filters. Use `project`, `campaign` and
@@ -46,7 +61,7 @@ Keep explicit owner, unit and type filters. Use `project`, `campaign` and
 - **Status** uses `rudi-task-manager` or a single read-only `projects_report`.
   An adaptive roster review belongs to `rudi-initiative-manager`.
 
-CLI equivalents use `rudi-projects` and the verb after `projects_`. Keep
+For compatibility, `rudi-projects` still accepts the verb after `projects_`. Keep
 `--direct --dir <verified-folder>` on direct calls. For categorized initiatives
 keep `--workspace-tree` with the verified root. For existing one-level folders
 keep `--initiative-tree` with their original owner folder. Check CLI support first.
