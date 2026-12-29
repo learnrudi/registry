@@ -46,3 +46,15 @@ export async function verifyArchive(status, base, reference, evidence, runGit, o
     return false;
   }
 }
+
+export function checkArchiveTransition(existing, status, state, classification, acceptanceReference, approvalReference) {
+  if (acceptanceReference?.startsWith("archive-v1") &&
+      !["blocked", "retained", "preservation_required"].includes(state)) {
+    if (acceptanceReference !== existing.acceptance_reference || !existing.cleanup.eligible ||
+        existing.git.head !== status.head || existing.git.branch !== status.branch ||
+        classification !== "archive_candidate" ||
+        (state === "cleanup_approved" && approvalReference !== "Retire " + status.path + " at " + status.head)) {
+      throw new Error("Archive review requires unchanged identity, eligible evidence and exact retirement approval.");
+    }
+  }
+}

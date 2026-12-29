@@ -1,4 +1,4 @@
-import { verifyArchive } from "./archive.js";
+import { verifyArchive, checkArchiveTransition } from "./archive.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -621,15 +621,7 @@ export function createCloseoutOperations(dependencies) {
           existing.git.base.ref,
           existing.git.base.head
         );
-        if (acceptanceReference?.startsWith("archive-v1") &&
-            !["blocked", "retained", "preservation_required"].includes(state)) {
-          if (acceptanceReference !== existing.acceptance_reference || !existing.cleanup.eligible ||
-              existing.git.head !== status.head || existing.git.branch !== status.branch ||
-              classification !== "archive_candidate" ||
-              (state === "cleanup_approved" && approvalReference !== "Retire " + status.path + " at " + status.head)) {
-            throw new Error("Archive review requires unchanged identity, eligible evidence and exact retirement approval.");
-          }
-        }
+        checkArchiveTransition(existing, status, state, classification, acceptanceReference, approvalReference);
         const cleanup = await cleanupEligibility(
           status,
           base,
