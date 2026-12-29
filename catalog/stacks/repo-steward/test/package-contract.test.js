@@ -36,7 +36,7 @@ test("package contract keeps Repo Steward portable and non-mutating", async () =
   const closeoutContract = await fs.readFile(closeoutContractPath, "utf8");
 
   assert.equal(manifest.id, "stack:repo-steward");
-  assert.equal(manifest.version, "0.3.6");
+  assert.equal(manifest.version, "0.3.7");
   assert.deepEqual(manifest.requires, { binaries: ["git"], secrets: [] });
   assert.equal(manifest.related.operatorSkill, "skill:rudi-repo-steward");
   assert.ok(manifest.related.skills.includes("skill:swe-compliance-checklist"));
@@ -48,6 +48,7 @@ test("package contract keeps Repo Steward portable and non-mutating", async () =
     "repo_steward_update_root_policy",
     "repo_steward_discover_repositories",
     "repo_steward_scan_fleet",
+    "repo_steward_verify_batch",
     "repo_steward_get_status",
     "repo_steward_acquire_lease",
     "repo_steward_release_lease",
@@ -62,7 +63,7 @@ test("package contract keeps Repo Steward portable and non-mutating", async () =
     false
   );
   assert.equal(packageJson.scripts.verify, "npm test");
-  assert.equal(packageJson.version, "0.3.6");
+  assert.equal(packageJson.version, "0.3.7");
   assert.match(skill, /- stack:repo-steward/);
   assert.match(skill, /- stack:github/);
   assert.match(readme, /REPO_STEWARD_CONFIG_PATH/);

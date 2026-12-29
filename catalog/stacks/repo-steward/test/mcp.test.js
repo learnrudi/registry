@@ -48,6 +48,7 @@ test("MCP exposes the complete Repo Steward surface and executes preflight", asy
     "repo_steward_update_root_policy",
     "repo_steward_discover_repositories",
     "repo_steward_scan_fleet",
+    "repo_steward_verify_batch",
     "repo_steward_get_status",
     "repo_steward_acquire_lease",
     "repo_steward_release_lease",
@@ -71,6 +72,12 @@ test("MCP exposes the complete Repo Steward surface and executes preflight", asy
   assert.equal(body.fetch_enabled_count, 0);
   assert.equal(body.repository_mutation_tools_exposed, false);
   assert.equal(body.local_state_tools_exposed, true);
+
+  const batch = await client.callTool({ name: "repo_steward_verify_batch", arguments: {
+    targets: [{ repo_id: "fixture", path: body.repositories[0].path, files: ["README.md"],
+      head: execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" }).trim() }],
+  } });
+  assert.equal(JSON.parse(batch.content[0].text).verified, true);
 
   const enrollmentResult = await client.callTool({
     name: "repo_steward_enroll_root",

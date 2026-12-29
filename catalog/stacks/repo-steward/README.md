@@ -212,3 +212,27 @@ Steward checks local ancestry or patch equivalence and the operator's attestatio
 It does not contact the remote or restore files. Recheck live refs, ignored
 files, consumers and exact owner approval separately before normal removal.
 Unknown tracking counts remain null.
+
+### Batch verification and recovery (0.3.7)
+
+Call `repo_steward_verify_batch` with 1–64 distinct configured targets. Each
+needs `repo_id`, canonical `path` and the expected full `head`. Discovery runs
+once per call. An optional `receipt_id` and `receipt_version` pair checks a
+stored cleanup approval against current Git state. Existing receipt writes,
+leases and independent retirement checks remain separate.
+
+Select up to 500 safe source paths per target in `files`. Use only reviewed
+non-sensitive paths. Regular files up to 32 MiB are compared by SHA-256 and
+executable bit across targets, including renamed files. Ignored untracked
+files, links, unsafe paths and common secret names fail verification. Check
+all errors and dirty counts. A match proves only selected bytes and mode.
+Verification never authorizes removal or implies publication or a clean tree.
+
+For separately approved local history preservation, supply `checkpoint` with
+`owner`, active `lease_id` and `approval_reference` for that exact target.
+A private unique directory under `~/.rudi/archives/output-recovery/repo-steward`
+holds a HEAD bundle and SHA-256 manifest with restore commands. An independent
+bare restore and full integrity check must pass. Only committed HEAD history
+is included. Preserve edits, stashes, ignored evidence, submodule contents
+and external assets separately. Review history for sensitive material first.
+A failed batch can leave partial local artifacts. Trust only verified manifests.
