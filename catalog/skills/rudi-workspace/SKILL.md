@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Manage initiatives, teams and tasks in RUDI Workspace. Match incoming requests and bare inputs to Operations before using individual tools."
-version: 0.9.35
+version: 0.9.36
 category: data
 tags:
   - workspace
@@ -45,7 +45,7 @@ The local CLI and stdio MCP keep their folder scope and existing arguments.
 The `rudi-workspace` CLI and local MCP server share a tool contract. A web
 sign-in does not select a local folder. Never substitute an exported copy
 for a hosted initiative. Check the installed tool list before using the
-0.9.35 initiative commands in the [tool guide](references/tools.md). Keep access,
+0.9.36 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
 Each initiative has its own responsible Team. During authorized hosted Team
@@ -69,12 +69,22 @@ For the online CLI run `rudi-workspace --help directory`. The separate `--owner`
 They require an authenticated host bridge or a short-lived owner token and never use
 local folders, local plan copies or report-only sessions.
 
-For a separately configured 0.9.35 remote owner MCP, use
+For a separately configured 0.9.36 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.
 Never substitute another organization on failure. The local CLI and stdio
 server keep their original folder boundaries and do not provide these tools.
+
+On the 0.9.36 RUDI Owner connection, read `sections` with `initiatives_read`
+and use `initiatives_section` to create or rename a section. A task can move
+under another work parent or detach with an empty `parentId`. Use `kind`
+for work, meetings, estimates and milestones. A milestone reads back as
+`decision`. For external dependencies use `tasks_prerequisites` to check
+both directions and `tasks_prerequisite` with a source initiative UUID and
+task ID to change a link. Check `initiatives_report` with `detail: true`
+for blockers, decisions, readiness and supervision. Preview authorized
+edits at the latest revision, then verify the saved result from a fresh read.
 
 Check the active RUDI Owner schema with `workspace_context` after selection.
 Compare `serverVersion` and `managementFields` with the tools loaded in this
