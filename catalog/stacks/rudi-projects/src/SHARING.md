@@ -9,7 +9,7 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-Use an authorized local plan with the 0.9.32 tools. Confirm the organization,
+Use an authorized local plan with the 0.9.33 tools. Confirm the organization,
 folder and initiative before editing. The CLI and MCP server use the same
 JSON inputs. Run `rudi-projects --help tasks document` for a schema without
 opening a folder. Replace the example IDs and each revision with the latest
@@ -77,15 +77,13 @@ that tool before editing. Never strip fields to make a file open.
 
 Choose **New project**, **New campaign** or **New operation** on the start screen. Overview tracks the brief, next available task and progress. In Team, add a human first, then add an agent with a supervisor. Expand any member and choose Add task. Profile fields are instructions for a host, not credentials or access grants. The host decides what to run. This application never invokes a model or sends outreach.
 
-## Local workspace folders
+### Selecting a file layout
 
-Select one verified private workspace with `--workspace-tree --direct --dir <root>` on **every** CLI or direct MCP call. Check the installed help for `--workspace-tree` first. Use `initiatives list` and `initiatives read` before editing. Only explicit `initiatives create` makes folders. A Project lives in `projects/<id>/initiative.rudi.json`, a Campaign in `campaigns/<id>/initiative.rudi.json` and an Operation in `operations/<id>/initiative.rudi.json`. Creation accepts `operation` and the compatible `role`. Saved operations still use `role`. Keep the ID unique across categories and equal to the saved `edition`. Supporting files stay outside the Library unless added explicitly.
-
-Existing one-level folders keep `--initiative-tree --direct --dir <owner-folder>`. Flat files keep their original direct or registered workflow. Neither tree mode follows registrations. Never switch layouts on a miss, move a plan or clear a reservation to resolve a conflict. Keep the workspace root stable for dependency checks.
+See the [workspace file tree](docs/workspace-tree.md) for the category folders, example commands, saved types and compatibility rules. The flat and registered examples below describe existing workspaces. Use `--workspace-tree --direct --dir <root>` for every categorized call, including `mcp`. Only an explicit create builds an initiative folder.
 
 ### Operations
 
-Use the installed CLI or MCP with `type: "operation"` for creation. Existing callers can use `"role"`, which remains the saved type. The brief’s `strategy` field stores the job description, up to 5,000 characters with line breaks. Task `group` names the responsibility, `lead` describes the role, `assignee` names the person or agent, and optional `sources` describes the inputs in up to 600 characters. Use references only. Operations support the same deliverable and analytics operations as projects.
+Use this checkout’s local CLI or MCP with `type: "operation"` for creation. Existing callers can use `"role"`, which remains the saved type. The brief’s `strategy` field stores the job description, up to 5,000 characters with line breaks. Task `group` names the responsibility, `lead` describes the role, `assignee` names the person or agent, and optional `sources` describes the inputs in up to 600 characters. Use references only. Operations support the same deliverable and analytics operations as projects.
 
 Operations keep their original start month. Recurring tasks and deliverables continue beyond the initial timeline. The current week is available to local workspace reads. The editor can open any week back to the operation’s starting month. Week navigation alone never writes to the workspace. When you save edits, dated records take precedence over generated occurrences.
 
@@ -142,8 +140,8 @@ its current `revision`, the waiting `taskId` and a `prerequisite` holding the
 other `project` and `task` IDs.
 
 ```sh
-node src/projects.mjs tasks prerequisite '{"id":"harbor","revision":"<revision>","taskId":"dock","prerequisite":{"project":"permits","task":"grant"}}' --dir /work/plans
-node src/projects.mjs tasks prerequisites '{"id":"harbor"}' --dir /work/plans
+node scripts/projects.mjs tasks prerequisite '{"id":"harbor","revision":"<revision>","taskId":"dock","prerequisite":{"project":"permits","task":"grant"}}' --dir /work/plans
+node scripts/projects.mjs tasks prerequisites '{"id":"harbor"}' --dir /work/plans
 ```
 
 - `operation` is `add` by default. Use `remove` with the same IDs to drop a
@@ -211,9 +209,9 @@ plan in its place.
 Cross-project prerequisites require at least format 3. Task links raise this to 4 and connection labels to 5.
 
 **Every catalog release before 0.9.5 refuses a version 3 file and leaves it
-unchanged.** So do older local builds labeled 0.9.3. Update every editor,
+unchanged.** This includes earlier builds labeled 0.9.3. Update every editor,
 CLI, MCP installation and hosted workspace that shares a plan before linking
-it. An installation supports these links if `node src/projects.mjs --help`
+it. An installation supports these links if `node scripts/projects.mjs --help`
 lists `tasks_prerequisite` or its older alias `projects_prerequisite`.
 
 ### Plan folders
@@ -228,8 +226,8 @@ and links into that folder show Unavailable until a person says what it is. Chec
 one of these in that folder.
 
 ```sh
-node src/projects.mjs confirm-folder '{"as":"original"}' --dir /work/plans
-node src/projects.mjs confirm-folder '{"as":"copy"}' --dir /work/plans
+node scripts/projects.mjs confirm-folder '{"as":"original"}' --dir /work/plans
+node scripts/projects.mjs confirm-folder '{"as":"copy"}' --dir /work/plans
 ```
 
 `original` keeps the ID, so existing links work again. `copy` gives the folder
@@ -265,7 +263,7 @@ version 2 support refuse the file and leave it unchanged. Before this change,
 an older writer could open a long plan and save it without its finish date.
 
 Update every editor, CLI, MCP installation and hosted workspace that shares a
-plan before saving a finish date with 0.9.5. An installation that was
+plan before saving a finish date with this release. An installation that was
 missed reports an unrecognized or unreadable plan until it is updated. Existing
 version 1 files with a finish date still open, and move to at least version 2 on their
 next save.
@@ -298,9 +296,9 @@ From the source folder use Node 24. Run the CLI from this checkout. For an isola
 
 ```sh
 export RUDI_PROJECTS_DIR="$(mktemp -d)"
-node src/projects.mjs initiatives create '{"id":"pilot","name":"Pilot","type":"campaign","month":"2027-01"}'
-node src/projects.mjs initiatives read '{"id":"pilot"}'
-node src/projects.mjs serve pilot
+node scripts/projects.mjs initiatives create '{"id":"pilot","name":"Pilot","type":"campaign","month":"2027-01"}'
+node scripts/projects.mjs initiatives read '{"id":"pilot"}'
+node scripts/projects.mjs serve pilot
 ```
 
 Pass the latest revision from `initiatives read` to each edit. Provide JSON as one argument or on standard input.
@@ -330,18 +328,22 @@ Use `outreach` for prospect, sequence and pipeline actions, `deliverables list` 
 
 Each command takes the initiative ID. Reads use numeric offset and limit (default 10, maximum 50) for record lists. All writes need the current revision from the latest read or successful edit. `initiatives read` returns the brief, team and tasks plus record counts. Use the paginated tools for individual records. Reload an open editor after an external edit.
 
+### Single-file rehearsal
+
+The [K–12 initiative tree pilot](docs/k12-initiative-tree.md) exercises a fictional project in a private temporary directory. The local `--initiative-tree` flag requires `--direct --dir` and the owner folder one level above the initiative. Existing workspaces keep their normal layout. For a [guarded migration](docs/k12-initiative-tree.md#guarded-migrations), preserve the permanent legacy lock directory and upgrade every writer to 0.9.13 or later.
+
 ### Plans stored with their projects
 
 CLI, editor and MCP commands stay in their selected directory by default.
 Use the parent folder of the selected plan for private, directory-only access.
-For example, `node src/projects.mjs initiatives list --direct --dir /work/music`
+For example, `node scripts/projects.mjs initiatives list --direct --dir /work/music`
 ignores all registrations. Use both flags for every command in an isolated
 workspace, including MCP or the editor. The same ID can be used independently
 in different workspaces.
 
 For combined discovery, register only folders belonging to the same owner.
-Opt in explicitly with `node src/projects.mjs initiatives list --registered --dir /work/plans`
-or `node src/projects.mjs mcp --registered --dir /work/plans`.
+Opt in explicitly with `node scripts/projects.mjs initiatives list --registered --dir /work/plans`
+or `node scripts/projects.mjs mcp --registered --dir /work/plans`.
 Update the internal MCP launch arguments on upgrade. Older installations may
 automatically follow mappings and may not support these flags. Verify installed
 help and use only directories without registrations on older client deployments.
@@ -510,7 +512,7 @@ Local CLI and stdio MCP use the same JSON. See `rudi-projects --help runs start`
 Keep the verified directory options on every call. Local changes advance the
 file revision. A repeated start key is refused. Reopen the saved run after an
 interruption. Local Operations with workflows use file format 6 and the
-existing 4 MB limit. Update all editors to 0.9.32 before saving these files.
+existing 4 MB limit. Update all editors to 0.9.33 before saving these files.
 The workflow, input, results and history are private to the holder of that file.
 Hosted run records are stored separately from plan exports. Direct transfer
 between local and hosted workflow stores is unsupported. Choose the destination
@@ -526,7 +528,7 @@ an empty result. Intake is manual or host-driven. No timer watches an inbox.
 
 Every run is a separate request. **Tasks** groups the assigned steps and
 their states by request. **Deliverables** tracks the expected outputs and
-shows submissions. **Library** opens and downloads submitted text. Select a
+shows submissions. **Library** opens and downloads submitted text and files. Select a
 row to inspect its evidence or prerequisites. Use **Refresh requests** to
 pick up host changes. These private sections span all weeks, including past
 runs. The weekly schedule, its counts and shared files stay separate.
@@ -544,3 +546,42 @@ for review. A property workflow can add a supervised finance step after
 parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
+
+### Plan work and require real files
+
+For an authorized workflow, set each step's `days` to 1–90 calendar days and
+`format` to `text` (default), `xlsx`, `png`, `jpg`, `pdf`, `csv` or `md`.
+Use a separate work step for each required file. Decisions use text. The
+private Gantt groups requests by run. Expand a row to see planned dates,
+responsibilities, dependencies and status. The plan begins on the UTC intake
+date. Independent branches can overlap. A successor starts the day after the
+latest planned prerequisite finish. Actual execution follows readiness.
+
+Claim the step normally. A required file step needs a summary in `result`
+and `file` with a plain `filename` and standard `base64` on the same
+`runs_update` submission. Up to 1 MiB per file. Verify the format, source
+and actual content before submission. Do not invent bytes or put a path in
+the payload. Block a step if the host lacks its required tool. The browser
+also accepts a local attachment on a claimed step. Read metadata with
+`operations_work` and use `runs_read` with `fileStep` for a specific download.
+Only request bytes on a host that can handle the response. Private file
+previews and downloads check current access.
+
+For Claude Code, an operator can opt in for one session by setting
+`RUDI_OPERATION_OUTPUTS` to a canonical, private directory and registering
+`node /absolute/path/to/src/claude-attachment.mjs` as a PreToolUse command
+matched only to `mcp__rudi-workspace-owner__runs_update`. Use fresh, owned
+0700 directories for the exchange and each run. The host writes only its
+authorized output under `<runId>/<stepKey>.<format>`. Use that basename for
+`filename` and the literal `@attach` for `base64`. The hook resolves the
+bytes before submission. It does not grant tool permission or read arbitrary
+paths. Verify the saved result before disposing of temporary files.
+
+Only on explicit instruction, promote a completed request with `runs_update`,
+`action` set to `promote` and a new `projectName`. Supply the run ID, current
+run version, Operation ID, revision and a unique request ID. In hosted
+Workspace use **View run → Promote to Project**. This creates one private
+Project with its own schedule, evidence linked to the completed tasks and a
+follow-up task. Keep membership separate. Future edits stay independent.
+Local promotion uses the writable flat or categorized workspace and the
+portable Library's 2 MiB total file limit.
