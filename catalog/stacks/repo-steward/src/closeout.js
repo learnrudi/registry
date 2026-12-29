@@ -1,3 +1,4 @@
+import { verifyArchive } from "./archive.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -479,10 +480,13 @@ export function createCloseoutOperations(dependencies) {
     base,
     validationEvidence,
     acceptanceReference,
-    preservation
+    preservation, options, state
   ) {
     const reasons = [];
-    if (!await verifyLinkedRecovery(status, base, acceptanceReference, validationEvidence)) {
+    if (acceptanceReference?.startsWith("archive-v1")) {
+      if (!await verifyArchive(status, base, acceptanceReference, validationEvidence, runGit, options,
+        state === "observed" || state === "cleanup_approved")) reasons.push("archive_recovery_unverified");
+    } else if (!await verifyLinkedRecovery(status, base, acceptanceReference, validationEvidence)) {
       reasons.push("linked_recovery_unverified");
     }
     if (status.dirty.total > 0) reasons.push("worktree_is_dirty");
@@ -617,12 +621,21 @@ export function createCloseoutOperations(dependencies) {
           existing.git.base.ref,
           existing.git.base.head
         );
+        if (acceptanceReference?.startsWith("archive-v1") &&
+            !["blocked", "retained", "preservation_required"].includes(state)) {
+          if (acceptanceReference !== existing.acceptance_reference || !existing.cleanup.eligible ||
+              existing.git.head !== status.head || existing.git.branch !== status.branch ||
+              classification !== "archive_candidate" ||
+              (state === "cleanup_approved" && approvalReference !== "Retire " + status.path + " at " + status.head)) {
+            throw new Error("Archive review requires unchanged identity, eligible evidence and exact retirement approval.");
+          }
+        }
         const cleanup = await cleanupEligibility(
           status,
           base,
           existing.validation_evidence,
           acceptanceReference,
-          preservation
+          preservation, options, state
         );
         if ((!existing.git.upstream.ref || !existing.git.branch) &&
             ["archive_eligible", "cleanup_pending_approval", "cleanup_approved"].includes(state) &&
@@ -634,6 +647,9 @@ export function createCloseoutOperations(dependencies) {
             !["retained", "blocked", "preservation_required"].includes(state) &&
             (status.upstream !== existing.git.upstream.ref || status.head !== existing.git.head)) {
           throw new Error("Tracked merge identity changed. Start a new closeout review.");
+        }
+        if (state === "cleanup_approved" && acceptanceReference?.startsWith("archive-v1")) {
+          await assertActiveLease(config, repository, owner, leaseId, options);
         }
         cleanup.approval_reference = approvalReference;
         if (
@@ -729,7 +745,7 @@ export function createCloseoutOperations(dependencies) {
           base,
           normalized.validation_evidence,
           normalized.acceptance_reference,
-          normalized.preservation_requirements
+          normalized.preservation_requirements, options, state
         ),
         observed_at: now,
         created_at: now,
