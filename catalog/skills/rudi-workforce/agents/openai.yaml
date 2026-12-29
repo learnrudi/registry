@@ -1,4 +1,6 @@
 interface:
-  display_name: "RUDI Workspace"
-  short_description: "Manage initiatives, teams and tasks in one workspace"
-  default_prompt: "Use $rudi-workforce to show the initiatives in my active workspace, grouped by type."
+  display_name: "RUDI Workspace (shortcut)"
+  short_description: "Use the previous shortcut for RUDI Workspace"
+  default_prompt: "Use $rudi-workforce to list initiatives in my active workspace."
+policy:
+  allow_implicit_invocation: false

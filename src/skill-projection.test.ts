@@ -40,13 +40,20 @@ describe("portable native skills", () => {
     }
   });
 
-  it("shows Workspace and Initiatives while preserving existing package IDs", async () => {
+  it("routes Workspace through its primary skill and retires project shortcuts", async () => {
     const { packages } = JSON.parse(await fs.readFile(path.join(root, "index.json"), "utf8"));
     expect(packages["stack:rudi-projects"].name).toBe("RUDI Workspace");
-    expect(packages["skill:rudi-workforce"].name).toBe("RUDI Workspace");
+    expect(packages["skill:rudi-workspace"].name).toBe("RUDI Workspace");
+    expect(packages["skill:rudi-workforce"].name).toBe("RUDI Workspace (shortcut)");
+    expect(packages["skill:rudi-projects"]).toBeUndefined();
+    expect(packages["skill:rudi-project"]).toBeUndefined();
+    const { related } = packages["stack:rudi-projects"];
+    expect(related.operatorSkill).toBe("skill:rudi-workspace");
+    expect(related.skills).toContain("skill:rudi-workforce");
+    expect(related.skills).not.toContain("skill:rudi-projects");
     expect(packages["skill:rudi-initiatives"].name).toBe("RUDI Initiatives");
     const ids = [
-      "stack:rudi-projects", "skill:rudi-projects", "skill:rudi-workforce",
+      "stack:rudi-projects", "skill:rudi-workspace", "skill:rudi-workforce",
       "skill:rudi-initiatives", "skill:rudi-initiative-manager", "skill:rudi-task-manager",
     ];
     for (const id of ids) {
@@ -73,7 +80,7 @@ describe("portable native skills", () => {
   });
 
   it.each([
-    "rudi-decision-frontier", "swe-compliance-checklist", "trace-feature-lineage",
+    "rudi-workforce", "rudi-decision-frontier", "swe-compliance-checklist", "trace-feature-lineage",
     "publish-task-changes", "repo-red-team-review", "handoff", "codex-tasks",
     "rudi-context-gardener", "map-my-work", "rudi-design-rulebook", "rudi-ai-policy-assessor",
     "business-communication-secretary", "rudi-chief-of-staff", "plan-and-route",

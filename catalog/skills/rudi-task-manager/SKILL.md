@@ -1,7 +1,7 @@
 ---
 name: "RUDI Task Manager"
 description: "Report saved progress, dependencies, blockers, handoffs and decisions for one RUDI Workspace initiative. Read only."
-version: 0.1.2
+version: 0.9.34
 category: data
 tags:
   - workspace
@@ -16,7 +16,7 @@ requires:
 
 Apply the host's organization and access checks in the original working
 directory before discovery. Use the Workspace operator's workspace rules
-(`rudi-workforce`), including any private locator. Stop on missing or mixed
+(`rudi-workspace`), including any private locator. Stop on missing or mixed
 scope. Never change directories, switch owners or widen a failed lookup.
 
 Use only the verified initiative and approved evidence. If none is selected,
@@ -32,7 +32,7 @@ report-only session, use only `projects_report` for the bound ID. For direct
 access, substitute the verified ID and directory in this example.
 
 ```sh
-rudi-projects initiatives report '{"id":"example"}' --direct --dir "<verified-folder>"
+rudi-workspace initiatives report '{"id":"example"}' --direct --dir "<verified-folder>"
 ```
 
 Add `--workspace-tree` for a categorized record and use its workspace root.

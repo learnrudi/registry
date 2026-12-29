@@ -14,11 +14,11 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-## Local tool contract in 0.9.33
+## Local tool contract in 0.9.34
 
-The 0.9.33 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.34 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
-commands with `rudi-projects --help initiatives create`. Prefer MCP names
+commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
 and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
 aliases for the same actions. Use only one name per edit. The restricted
@@ -178,7 +178,7 @@ copied folders and `confirm-folder`, which a person must decide.
 
 ## Local Portfolio Gantt
 
-With Workspace 0.9.8 or later, use `rudi-projects portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
+With Workspace 0.9.8 or later, use `rudi-workspace portfolio <id> <id> [...] --direct --dir <plan-folder>` when asked to open a combined schedule. Verify each selected plan in that folder and that the user may view them together. Keep the loopback address private. The portfolio is read-only. Individual task links open the regular editor. Use **All tasks** to see blockers, direct and indirect downstream work, and **Open source**. **Blocked or waiting** filters dependencies independently of saved status. An unavailable source stays on hold.
 
 In 0.9.9, the details show which task comes first when a prerequisite is due the day another task starts. **Pending decision** marks an unfinished same-day decision milestone. The footer counts open same-day links across the portfolio, even when filtered. A shared date never releases a hold.
 
@@ -314,7 +314,7 @@ hyphens). A run update needs the current **run** `version`. On conflict read
 again and reconcile. Never retry an uncertain action with a new key. A claim
 coordinates participating hosts. It never proves provider access or execution.
 
-Local CLI and stdio MCP use the same JSON. See `rudi-projects --help runs start`.
+Local CLI and stdio MCP use the same JSON. See `rudi-workspace --help runs start`.
 Keep the verified directory options on every call. Local changes advance the
 file revision. A repeated start key is refused. Reopen the saved run after an
 interruption. Local Operations with workflows use file format 6 and the

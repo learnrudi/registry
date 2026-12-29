@@ -49,7 +49,7 @@ For `catalog/stacks/rudi-projects`, compare the accepted application source,
 manifests, tool schemas, CLI verbs, tests and generated reference together.
 Run `node src/tool-reference.mjs --write` from the stack folder after contract
 edits. Check the primary skill, companions and Initiative Manager worker.
-Preserve local-only scope and the legacy installation names. Run
+Preserve local-only scope, the stack ID and existing CLI integrations. Use `rudi-workspace` for the primary skill and command. Run
 `npm test --prefix catalog/stacks/rudi-projects` and
 `python3 -B tests/test_initiative_manager.py` from this repository.
 After index generation use the app’s `scripts/check-workspace-stack.mjs`

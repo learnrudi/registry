@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUDI Workspace"
+  short_description: "Manage initiatives, teams and tasks in one workspace"
+  default_prompt: "Use $rudi-workspace to show the initiatives in my active workspace, grouped by type."
