@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Manage initiatives, teams and tasks in RUDI Workspace. Match incoming requests and bare inputs to Operations before using individual tools."
-version: 0.9.38
+version: 0.9.39
 category: data
 tags:
   - workspace
@@ -45,7 +45,7 @@ The local CLI and stdio MCP keep their folder scope and existing arguments.
 The `rudi-workspace` CLI and local MCP server share a tool contract. A web
 sign-in does not select a local folder. Never substitute an exported copy
 for a hosted initiative. Check the installed tool list before using the
-0.9.38 initiative commands in the [tool guide](references/tools.md). Keep access,
+0.9.39 initiative commands in the [tool guide](references/tools.md). Keep access,
 business units and hosted activity in the authorized Cloudflare workspace.
 
 Each initiative has its own responsible Team. During authorized hosted Team

@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-29T19:34:28.000Z",
+  "generatedAt": "2026-12-29T19:45:47.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -3314,7 +3314,7 @@
       "id": "skill:rudi-workspace",
       "kind": "skill",
       "name": "RUDI Workspace",
-      "version": "0.9.38",
+      "version": "0.9.39",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9465,7 +9465,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workspace",
-      "version": "0.9.38",
+      "version": "0.9.39",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9592,18 +9592,18 @@
           },
           {
             "path": "README.md",
-            "size": 31786,
-            "sha256": "d6d0a01011056d9c77e5b5bbbde5ce75fc9b0ceec6e25cf82e5794132898bcc3"
+            "size": 32747,
+            "sha256": "192ac2c06a69477b7b326fb1bc04ebc4617ecd92de1a8b95091c72ee1fdbfd74"
           },
           {
             "path": "manifest.json",
             "size": 2964,
-            "sha256": "acf305d36f26f10ef665478e4d1b8bb5a663f833145c1bfb986855a25633c48b"
+            "sha256": "9d6dc2ce7a7b72a69ee4bae97d396f2f247e04161d9850c5ea74e11b97a2a61a"
           },
           {
             "path": "package.json",
             "size": 633,
-            "sha256": "4d129c5f5bc3463883b93e7a72bc5300707bd2c7300c69dd0a0299cc3f62ce90"
+            "sha256": "6dba95f35bb3a8e19409e2d02b328826d11ba10e36de44f588e199ace77944e7"
           },
           {
             "path": "src/SHARING.md",
@@ -9612,8 +9612,8 @@
           },
           {
             "path": "src/access.mjs",
-            "size": 5493,
-            "sha256": "c23e1a0c8ab77f09870ff0e8dd2e12aeeb9e9b305600d3ed4dc1f595e4b0ef13"
+            "size": 5776,
+            "sha256": "d41849173e66ad8b92a7fa56eb088224e2548ffaf09f45018956a04c12f3d380"
           },
           {
             "path": "src/assignment.mjs",
@@ -9643,7 +9643,7 @@
           {
             "path": "src/cli-mcp.md",
             "size": 23244,
-            "sha256": "eb1e49b24bc8dafb27f83662dc932f7ce352cc6f486aa4f9a74cfdebec062541"
+            "sha256": "af9a6c0233272026b75794e3aeebbfc421423e4f947fefdd5a2d1e147a68762d"
           },
           {
             "path": "src/cloud-calendar.css",
@@ -9747,8 +9747,8 @@
           },
           {
             "path": "src/layout.css",
-            "size": 44389,
-            "sha256": "e7aafe9e394630497a1cff81f995ebdca691eaabdca6e93ac364c6b2e5603f82"
+            "size": 45404,
+            "sha256": "79d42edabb9132a8eb55ed40ea1a412237f022a698eaabd6a6471745c4f62aae"
           },
           {
             "path": "src/library-grid.css",
@@ -9812,8 +9812,8 @@
           },
           {
             "path": "src/member-drawer.mjs",
-            "size": 5931,
-            "sha256": "d3a74b38f2cf7cf4e2aaa8ae3dc2375df2d085c8ad4db768491b8d8dd324f856"
+            "size": 5954,
+            "sha256": "ee0c1215d35b80735b33a8fc9a30f739a9b8336e77c7b4e3d612bf4bb335b65f"
           },
           {
             "path": "src/monitor.mjs",
@@ -10027,8 +10027,8 @@
           },
           {
             "path": "src/session.mjs",
-            "size": 3563,
-            "sha256": "bc946929cc47bb4008a4b8f53c784fd4906cab6861a21dda51f6fc0e37aa4e73"
+            "size": 3782,
+            "sha256": "8fafb83352b441077ea80f43384c8c124f27ba480c8f741c76ac43fe77e2d4a1"
           },
           {
             "path": "src/settings.mjs",
@@ -10042,8 +10042,8 @@
           },
           {
             "path": "src/surface.mjs",
-            "size": 19749,
-            "sha256": "a906c7b894cd3a4dc50fbc5f5562b651cfe7f87eb304ba20fef8a78cec766d54"
+            "size": 22507,
+            "sha256": "fcaefd436d7ef2ffd131456c0dba71b00a0cd5bbc5579ff5132ce53e8319b5ae"
           },
           {
             "path": "src/tab-permissions.mjs",
@@ -10057,13 +10057,13 @@
           },
           {
             "path": "src/task-documents.css",
-            "size": 6334,
-            "sha256": "a4201e82336438b708b6c8adfe667bbae9b47b5d6357b57b4200ff2e99549dca"
+            "size": 8955,
+            "sha256": "3e5235857497170a449e65f7dbcb68bbaa8a7fbfd6f9ece862037f300cb7b18c"
           },
           {
             "path": "src/task-documents.mjs",
-            "size": 13803,
-            "sha256": "ae6269ffeadd8a3a12a6dd2fd7f39e016e166bd78a0c5f813040adb4c231b795"
+            "size": 16992,
+            "sha256": "602fa1d365e5db437f9a2efa91442c12ecffdef171558a8fd129d4a4f55955eb"
           },
           {
             "path": "src/task-interface.css",
@@ -10112,18 +10112,18 @@
           },
           {
             "path": "src/view-controls.mjs",
-            "size": 5602,
-            "sha256": "dde699e866d8c8a7c1622b95ad81e24263c1fcad88d301d1fd0f48eb207aca9c"
+            "size": 5639,
+            "sha256": "7c8e6362ab9d54868a2f96c8c96001b31eb5920b0311e991f69f69a58dace8f2"
           },
           {
             "path": "src/view.mjs",
-            "size": 33209,
-            "sha256": "a26201f9306c1a3d1af2a4d295af69e7b6cd5f8fbf27af37606533a24d18ea1f"
+            "size": 35579,
+            "sha256": "6d8651cfe78e80dd03628b513a35b18325b60d63e889de0229659ca7902cd56b"
           },
           {
             "path": "src/viewer.js",
-            "size": 5013,
-            "sha256": "37325596dcefe88cf7159bfaf5aebb5e2df5f46c00f6f9c6c3edc1699a922fc3"
+            "size": 5030,
+            "sha256": "9cc57adf901dbb02d8c05109642cdbaca958bdebf4453b0a8192abbe452ba19e"
           },
           {
             "path": "src/visibility.mjs",

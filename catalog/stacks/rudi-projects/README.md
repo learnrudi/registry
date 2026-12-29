@@ -120,9 +120,9 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.38
+## Local tools in 0.9.39
 
-The 0.9.38 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.39 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -179,6 +179,12 @@ Labels do not connect providers, grant permissions or run tools. The owner contr
 Search section and task names in Tasks or Gantt, then combine the search with the status, assignee and document filters available to you. Team uses People and AI teammates. The hosted workspace handles sign-in, private profiles and permissions separately. Existing file formats and tools remain compatible.
 
 ## Task documents in 0.9.16
+
+Open a task or subtask in **Tasks** or **Gantt**. **Previous** and **Next** follow the visible rows in order, including expanded subtasks. The position stays at the top while you scroll. Use ↑ and ↓ outside fields, or press Escape to return to the current row. Save changes before moving on. If prompted, cancel the discard to keep editing.
+
+Read **Notes**, open a title under **Links**, preview **Documents** or review **Comments**. Open **Task details** to change the name, status, assignment, dates and dependencies. New tasks start with these fields open.
+
+Web addresses in Notes appear in Links without changing the note or adding Library items. **Add link** stages an HTTPS link with a title in the Library. It requires edit access to both the schedule and Library. **Save changes** keeps the link with the task. An attached link takes precedence over a matching address in Notes. Unlinking it leaves the Library item and any original text in place.
 
 Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
 
