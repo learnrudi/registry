@@ -14,9 +14,9 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-## Local tool contract in 0.9.32
+## Local tool contract in 0.9.33
 
-The 0.9.32 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.33 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -318,7 +318,7 @@ Local CLI and stdio MCP use the same JSON. See `rudi-projects --help runs start`
 Keep the verified directory options on every call. Local changes advance the
 file revision. A repeated start key is refused. Reopen the saved run after an
 interruption. Local Operations with workflows use file format 6 and the
-existing 4 MB limit. Update all editors to 0.9.32 before saving these files.
+existing 4 MB limit. Update all editors to 0.9.33 before saving these files.
 The workflow, input, results and history are private to the holder of that file.
 Hosted run records are stored separately from plan exports. Direct transfer
 between local and hosted workflow stores is unsupported. Choose the destination
@@ -334,7 +334,7 @@ an empty result. Intake is manual or host-driven. No timer watches an inbox.
 
 Every run is a separate request. **Tasks** groups the assigned steps and
 their states by request. **Deliverables** tracks the expected outputs and
-shows submissions. **Library** opens and downloads submitted text. Select a
+shows submissions. **Library** opens and downloads submitted text and files. Select a
 row to inspect its evidence or prerequisites. Use **Refresh requests** to
 pick up host changes. These private sections span all weeks, including past
 runs. The weekly schedule, its counts and shared files stay separate.
@@ -388,3 +388,42 @@ write destination.
    actual submissions and schedule activation to separately authorized work.
    A cadence is a requirement only. Upload files in the web Library. A URL
    in a task comment does not attach a document.
+
+### Plan work and require real files
+
+For an authorized workflow, set each step's `days` to 1–90 calendar days and
+`format` to `text` (default), `xlsx`, `png`, `jpg`, `pdf`, `csv` or `md`.
+Use a separate work step for each required file. Decisions use text. The
+private Gantt groups requests by run. Expand a row to see planned dates,
+responsibilities, dependencies and status. The plan begins on the UTC intake
+date. Independent branches can overlap. A successor starts the day after the
+latest planned prerequisite finish. Actual execution follows readiness.
+
+Claim the step normally. A required file step needs a summary in `result`
+and `file` with a plain `filename` and standard `base64` on the same
+`runs_update` submission. Up to 1 MiB per file. Verify the format, source
+and actual content before submission. Do not invent bytes or put a path in
+the payload. Block a step if the host lacks its required tool. The browser
+also accepts a local attachment on a claimed step. Read metadata with
+`operations_work` and use `runs_read` with `fileStep` for a specific download.
+Only request bytes on a host that can handle the response. Private file
+previews and downloads check current access.
+
+For Claude Code, an operator can opt in for one session by setting
+`RUDI_OPERATION_OUTPUTS` to a canonical, private directory and registering
+`node /absolute/path/to/src/claude-attachment.mjs` as a PreToolUse command
+matched only to `mcp__rudi-workspace-owner__runs_update`. Use fresh, owned
+0700 directories for the exchange and each run. The host writes only its
+authorized output under `<runId>/<stepKey>.<format>`. Use that basename for
+`filename` and the literal `@attach` for `base64`. The hook resolves the
+bytes before submission. It does not grant tool permission or read arbitrary
+paths. Verify the saved result before disposing of temporary files.
+
+Only on explicit instruction, promote a completed request with `runs_update`,
+`action` set to `promote` and a new `projectName`. Supply the run ID, current
+run version, Operation ID, revision and a unique request ID. In hosted
+Workspace use **View run → Promote to Project**. This creates one private
+Project with its own schedule, evidence linked to the completed tasks and a
+follow-up task. Keep membership separate. Future edits stay independent.
+Local promotion uses the writable flat or categorized workspace and the
+portable Library's 2 MiB total file limit.
