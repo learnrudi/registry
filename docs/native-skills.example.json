@@ -44,7 +44,7 @@
       "name": "file-search-and-audit"
     },
     "skill:rudi-projects": {
-      "name": "rudi-projects-tools"
+      "hosts": []
     },
     "skill:rudi-repo-steward": {
       "name": "repo-maintenance"

@@ -3,8 +3,7 @@
 Where people and AI teammates get work done.
 
 An initiative is a Project, Campaign or Operation. Use the grouped commands
-in the [CLI and MCP reference](src/cli-mcp.md). The original installation
-names, saved types and shortcuts remain compatible.
+in the [CLI and MCP reference](src/cli-mcp.md). Use `rudi-workspace` for the CLI and `$rudi-workspace` for the skill.
 
 Each initiative has its own responsible Team. During authorized hosted Team
 maintenance, the initiative manager checks the destination Team first. Before
@@ -22,7 +21,7 @@ profile ID. Pass `profileId`, the existing name and type, and a destination role
 Review the fresh initiative revision first. Do not infer identity from names or copy
 private context between initiatives. Check the new membership and the returned revision.
 
-For the online CLI run `rudi-projects --help directory`. The separate `--owner` commands
+For the online CLI run `rudi-workspace --help directory`. The separate `--owner` commands
 `directory list`, `directory target` and `directory assign` use the hosted owner connection.
 They require an authenticated host bridge or a short-lived owner token and never use
 local folders, local plan copies or report-only sessions.
@@ -85,11 +84,11 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.33
+## Local tools in 0.9.34
 
-The 0.9.33 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.34 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
-commands with `rudi-projects --help initiatives create`. Prefer MCP names
+commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
 and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
 aliases for the same actions. Use only one name per edit. The restricted
@@ -111,7 +110,7 @@ does not change access. Local commands never select a hosted plan by name.
 The [command reference](src/cli-mcp.md) lists all 25 CLI and MCP operations.
 Use [the worked example](src/SHARING.md#library-and-connection-tools) to read
 connection labels, patch sources and link documents to tasks. Teammate edits
-also accept `teamGroup`. Use `rudi-projects --help <command>` for exact inputs.
+also accept `teamGroup`. Use `rudi-workspace --help <command>` for exact inputs.
 A browser sign-in does not select local storage. Hosted access, activity and
 business units remain in the Cloudflare application.
 
@@ -139,7 +138,7 @@ Labels do not connect providers, grant permissions or run tools. The owner contr
 
 ## Workspace in 0.9.17
 
-Search section and task names in Tasks or Gantt, then combine the search with the status, assignee and document filters available to you. Team uses People and AI teammates. The hosted workspace handles sign-in, private profiles and permissions separately. Existing file formats, skill IDs and tools remain compatible.
+Search section and task names in Tasks or Gantt, then combine the search with the status, assignee and document filters available to you. Team uses People and AI teammates. The hosted workspace handles sign-in, private profiles and permissions separately. Existing file formats and tools remain compatible.
 
 ## Task documents in 0.9.16
 
@@ -151,15 +150,16 @@ Update every editor, CLI and hosted workspace before linking documents. Reopen o
 
 | Example in Codex | What the agent does |
 | --- | --- |
-| `$rudi-workforce` | Lists initiatives in the active organization and routes follow-up requests. |
+| `$rudi-workspace` | Lists initiatives in the active organization and routes follow-up requests. |
 | `$rudi-initiatives open Launch Plan` | Verifies the match before opening it. Also supports list, find, create and edit. |
 | `$rudi-initiative-manager review the selected team` | Checks the adaptive team. Changes require authorized work and a verified selection. |
 | `$rudi-task-manager what is blocked?` | Reports on the selected initiative without editing it. |
 
 Workspace is the primary operator. Install companions with
-`rudi install stack:rudi-projects --with-related-skills`. Existing local
-`$rudi-project` and `$rudi-projects` shortcuts still route to Workspace.
-Use the `rudi-projects` CLI or the initiative and task MCP tools. Existing
+`rudi install stack:rudi-projects --with-related-skills`. Use
+`$rudi-workspace` or its shortcut `$rudi-workforce`. The older skill shortcuts
+`$rudi-project` and `$rudi-projects` are retired.
+The `rudi-workspace` CLI keeps `rudi-projects` available for existing scripts. Existing
 `projects_*` calls still work through compatibility aliases.
 The agent host runs these skills within the user's existing permissions.
 
@@ -206,13 +206,13 @@ Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visi
 
 ## Existing single-level folders since 0.9.10
 
-Use `rudi-projects initiatives list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
+Use `rudi-workspace initiatives list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
 
 This compatibility mode refuses creation, ambiguous locations, links and records the writer cannot preserve. Normal saves refuse to shadow a nested record. Reopen after a location change. Keep older writers away from nested records. No file moves, automatic folder imports, access changes or migrations occur on update.
 
 ## Follow work across local projects
 
-Run `rudi-projects portfolio permits dock launch --direct --dir /path/to/plans` with the IDs of at least two existing plans you may view together. Open the private local address printed by the command and keep it private. Stop the server with Control-C.
+Run `rudi-workspace portfolio permits dock launch --direct --dir /path/to/plans` with the IDs of at least two existing plans you may view together. Open the private local address printed by the command and keep it private. Stop the server with Control-C.
 
 In **All tasks**, look below the task for the project holding it up. Select a source to see which tasks it affects directly and indirectly. Choose **All dependencies → Blocked or waiting** to narrow the list without changing saved status. Choose **Open source** in a task’s details to open the exact prerequisite in its usual editor. Missing or unverified sources show **Unavailable**. The portfolio is read-only. It rechecks on return and every 40 seconds while visible.
 
@@ -260,7 +260,9 @@ From the catalog checkout run `npm run verify` for offline contract, model, work
 
 The catalog splits the editor source into tab controls, links, workspace settings, the schedule, record views and the shared session. The packager concatenates them in upstream order within the same module scope.
 
-The catalog keeps all runtime files under `src/` so the standard remote installer includes them. Launch via the manifest. Update any custom CLI link pointing to `scripts/projects.mjs` to run `node src/projects.mjs` from the installed stack. Reconnect sessions that cached the old command.
+The catalog keeps all runtime files under `src/` so the standard remote installer includes them. Launch via the manifest. For a standard local installation, link the executable once with
+`ln -s "$HOME/.rudi/stacks/rudi-projects/src/projects.mjs" "$HOME/.rudi/bins/rudi-workspace"`.
+Check existing links before adding one. The optional `rudi-workforce` command uses the same entry point. Reconnect sessions that cached the old command.
 
 ## Workspace branding and Library
 

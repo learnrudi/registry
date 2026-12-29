@@ -35,7 +35,7 @@ worker definition.
 ## RUDI Workspace
 
 A Workspace initiative stores the approved team and task assignments.
-The [operator](../skills/rudi-workforce/SKILL.md) checks the selected workspace.
+The [operator](../skills/rudi-workspace/SKILL.md) checks the selected workspace.
 An authorized host follows the relevant worker definition and reports
 verified results. Skill badges, connector labels, data context and team groups
 describe the work. They cannot start a worker or change provider permissions.
