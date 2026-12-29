@@ -430,7 +430,27 @@ export function createCloseoutOperations(dependencies) {
     return { ref: baseRef, head, ahead: counts[0], behind: counts[1] };
   }
 
-  function cleanupEligibility(
+  // A published PR merge can be one ahead of its feature tip. Require both
+  // the pinned destination and the current remote-tracking main to contain it.
+  async function acceptedFeatureMerge(status, base, acceptance) {
+    if (status.ahead !== 1 || status.behind !== 0 || base.ahead !== 0 ||
+        !status.branch || !status.upstream?.startsWith("origin/") ||
+        status.upstream === "origin/main" || !acceptance?.includes(status.head) ||
+        !["origin/main", "refs/remotes/origin/main"].includes(base.ref)) return false;
+
+    const read = async (...args) => (await runGit(status.path, [
+      "--no-replace-objects", ...args,
+    ], { operation: "Verify accepted feature merge" })).stdout.trim();
+    const parents = (await read("show", "-s", "--format=%P", status.head)).split(" ");
+    if (parents.length !== 2) return false;
+    const tip = await read("rev-parse", "--verify", "@{upstream}");
+    if (tip !== parents[1]) return false;
+    return await read("rev-list", "--count", tip + ".." + status.head) === "1" &&
+      await read("rev-list", "--count", base.head + ".." + status.head) === "0" &&
+      await read("rev-list", "--count", "refs/remotes/origin/main.." + status.head) === "0";
+  }
+
+  async function cleanupEligibility(
     status,
     base,
     validationEvidence,
@@ -440,7 +460,8 @@ export function createCloseoutOperations(dependencies) {
     const reasons = [];
     if (status.dirty.total > 0) reasons.push("worktree_is_dirty");
     if (status.dirty.conflicted > 0) reasons.push("worktree_has_conflicts");
-    if (status.ahead !== null && status.ahead > 0) {
+    if (status.ahead !== null && status.ahead > 0 &&
+        !await acceptedFeatureMerge(status, base, acceptanceReference)) {
       reasons.push("local_commits_are_ahead_of_upstream");
     }
     if (base.ahead > 0) reasons.push("local_commits_are_ahead_of_base");
@@ -569,13 +590,18 @@ export function createCloseoutOperations(dependencies) {
           existing.git.base.ref,
           existing.git.base.head
         );
-        const cleanup = cleanupEligibility(
+        const cleanup = await cleanupEligibility(
           status,
           base,
           existing.validation_evidence,
           acceptanceReference,
           preservation
         );
+        if (existing.git.upstream.ahead === 1 && existing.cleanup.eligible &&
+            !["retained", "blocked", "preservation_required"].includes(state) &&
+            (status.upstream !== existing.git.upstream.ref || status.head !== existing.git.head)) {
+          throw new Error("Tracked merge identity changed. Start a new closeout review.");
+        }
         cleanup.approval_reference = approvalReference;
         if (
           ["archive_eligible", "cleanup_pending_approval", "cleanup_approved"].includes(state) &&
@@ -665,7 +691,7 @@ export function createCloseoutOperations(dependencies) {
         classification: null,
         disposition: { state, summary: normalized.summary },
         preservation_requirements: normalized.preservation_requirements,
-        cleanup: cleanupEligibility(
+        cleanup: await cleanupEligibility(
           status,
           base,
           normalized.validation_evidence,
