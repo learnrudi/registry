@@ -50,9 +50,9 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-## Local tool contract in 0.9.38
+## Local tool contract in 0.9.39
 
-The 0.9.38 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.39 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -163,7 +163,7 @@ In the local Library, choose List or Grid. Folders start closed. Search and filt
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 
-Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
+Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Review visible rows with **Previous**, **Next** or the up and down arrows outside form fields. Escape returns focus to the current row. Save draft comments, links and uploads before moving on. The editor shows Notes, Links, Documents and Comments above **Task details**. Only attached Library items count as saved links. Web addresses detected in Notes remain part of the original text. Reviewed exports show the approved schedule and dependency links without editing controls.
 
 Use RUDI Workspace 0.6.0 or later for every writer before using hierarchy.
 Reopen existing editors. Older writers can discard empty sections and parent links.
