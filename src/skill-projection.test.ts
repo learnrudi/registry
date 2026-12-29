@@ -40,6 +40,27 @@ describe("portable native skills", () => {
     }
   });
 
+  it("shows Workspace and Initiatives while preserving existing package IDs", async () => {
+    const { packages } = JSON.parse(await fs.readFile(path.join(root, "index.json"), "utf8"));
+    expect(packages["stack:rudi-projects"].name).toBe("RUDI Workspace");
+    expect(packages["skill:rudi-workforce"].name).toBe("RUDI Workspace");
+    expect(packages["skill:rudi-initiatives"].name).toBe("RUDI Initiatives");
+    const ids = [
+      "stack:rudi-projects", "skill:rudi-projects", "skill:rudi-workforce",
+      "skill:rudi-initiatives", "skill:rudi-initiative-manager", "skill:rudi-task-manager",
+    ];
+    for (const id of ids) {
+      const { name, meta } = packages[id];
+      expect(meta.tags, id).toEqual(expect.arrayContaining(["workspace", "initiatives"]));
+      const labels = [name, meta.description, ...meta.tags];
+      if (id.startsWith("skill:")) {
+        const ui = await fs.readFile(path.join(catalog, id.slice(6), "agents/openai.yaml"), "utf8");
+        labels.push(...ui.split("\n").filter(line => /^\s*(display_name|short_description):/.test(line)));
+      }
+      expect(labels.join(" "), id).not.toMatch(/workforce|rudi[ -]projects\b/i);
+    }
+  });
+
   it("ships complete picker text and a prompt the CLI can rename", async () => {
     for (const id of await skillIds()) {
       const slug = id.slice(6);

@@ -1,10 +1,11 @@
 ---
 name: "RUDI Task Manager"
-description: "Report saved progress, dependencies, blockers, handoffs and decisions for one Workspace project, campaign or operation. Read only."
-version: 0.1.1
+description: "Report saved progress, dependencies, blockers, handoffs and decisions for one RUDI Workspace initiative. Read only."
+version: 0.1.2
 category: data
 tags:
-  - workforce
+  - workspace
+  - initiatives
   - capability:project-management
 requires:
   stacks:
@@ -26,12 +27,12 @@ Connector labels and skill badges describe context. They provide no evidence
 of a provider connection, execution or acceptance. A report-only session
 cannot enumerate documents, account settings or other initiatives.
 
-Use `projects_report` with the verified ID in a matching MCP scope. A
-report-only session exposes only this tool for one bound ID. For direct
+Use `initiatives_report` for a verified ID in a matching MCP scope. In a
+report-only session, use only `projects_report` for the bound ID. For direct
 access, substitute the verified ID and directory in this example.
 
 ```sh
-rudi-projects report '{"id":"example"}' --direct --dir "<verified-folder>"
+rudi-projects initiatives report '{"id":"example"}' --direct --dir "<verified-folder>"
 ```
 
 Add `--workspace-tree` for a categorized record and use its workspace root.

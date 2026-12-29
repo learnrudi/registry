@@ -1,17 +1,18 @@
 ---
-name: "RUDI Projects (legacy)"
-description: "Compatibility shortcut for existing rudi-projects skill requests. Use RUDI Workspace for new requests."
-version: 0.9.22
+name: "RUDI Workspace (compatibility)"
+description: "Preserve earlier shortcuts and filters when listing or managing initiatives in RUDI Workspace."
+version: 0.9.23
 category: data
 tags:
-  - workforce
+  - workspace
+  - initiatives
   - capability:project-management
 requires:
   stacks:
     - stack:rudi-projects
 ---
 
-# RUDI Projects (legacy)
+# RUDI Workspace (compatibility)
 
 Follow the `rudi-workforce` operator with the entire original request and
 filters. Keep the original workspace and apply its organization check before
