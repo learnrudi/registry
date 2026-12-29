@@ -1,9 +1,11 @@
 ---
 name: "RUDI Initiative Manager"
 description: "Act as Project Manager, Campaign Manager or Operations Manager for one verified RUDI Workspace initiative. During authorized creation and implementation, reconcile progress across linked sessions, verify task updates, maintain the team and flag decisions for the human supervisor. Skip questions, read-only reviews and unrelated work."
-version: 0.1.4
+version: 0.1.5
 category: agents
 tags:
+  - workspace
+  - initiatives
   - capability:project-management
   - capability:coordinate
 requires:
@@ -90,8 +92,8 @@ never private conversations, credentials, responses or raw tool output.
 
 ## Save minimal differences
 
-With roster maintenance authorized, use the existing `projects_member`
-tool or the verified direct CLI `member` route. Use the latest revision,
+With roster maintenance authorized, use `teams_member_save`
+or the verified direct CLI command `teams member_save`. Use the latest revision,
 `previous` for a patch, and one member per edit. Preserve unrelated fields.
 The optional [offline helper](references/review.md) prepares the next edit
 after the manager has matched work to responsibilities. Compare the result

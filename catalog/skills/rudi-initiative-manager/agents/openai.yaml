@@ -1,4 +1,4 @@
 interface:
   display_name: "RUDI Initiative Manager"
-  short_description: "Manage project, campaign or operations progress and teams"
+  short_description: "Manage a supervised initiative’s progress and Team"
   default_prompt: "Use $rudi-initiative-manager to choose the manager title from the verified initiative type and reconcile progress and team changes within scope."

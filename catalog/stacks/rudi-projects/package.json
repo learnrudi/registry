@@ -2,8 +2,8 @@
   "name": "@rudi/rudi-projects-stack",
   "private": true,
   "type": "module",
-  "version": "0.9.31",
-  "description": "Where people and AI teammates get work done. Manage projects, campaigns and operations with RUDI Workspace.",
+  "version": "0.9.32",
+  "description": "Where people and AI teammates get work done. Organize initiatives in RUDI Workspace as Projects, Campaigns or Operations.",
   "license": "MIT",
   "engines": {
     "node": ">=20.10.0"

@@ -2,6 +2,10 @@
 
 Where people and AI teammates get work done.
 
+An initiative is a Project, Campaign or Operation. Use the grouped commands
+in the [CLI and MCP reference](src/cli-mcp.md). The original installation
+names, saved types and shortcuts remain compatible.
+
 Each initiative has its own responsible Team. During authorized hosted Team
 maintenance, the initiative manager checks the destination Team first. Before
 adding a specialist, search the RUDI directory for a suitable existing agent by
@@ -81,18 +85,18 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.31
+## Local tools in 0.9.32
 
-The 0.9.31 CLI supports `rudi-projects initiatives list`, `initiatives read`,
+The 0.9.32 CLI supports `rudi-projects initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-projects --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
 and `tasks_save`. The short CLI verbs and `projects_*` names are compatibility
-aliases for the same 32 operations. Use only one name per edit. The restricted
+aliases for the same actions. Use only one name per edit. The restricted
 report-only session still exposes only `projects_report`.
 
-Use `teams_member_save` (CLI `member`) for profiles and `teams_inbox` (CLI
-`inbox`) for direct assignments. Set `task.assignee` in `tasks_save` to the
+Use `teams_member_save` (CLI `teams member_save`) for profiles and `teams_inbox` (CLI
+`teams inbox`) for direct assignments. Set `task.assignee` in `tasks_save` to the
 full list of exact Team names separated by commas. Omit it to keep the list
 or send an empty string to clear it. Confirm a human supervisor before
 assigning an AI teammate. Assignments never launch agents or grant access.
@@ -113,7 +117,7 @@ business units remain in the Cloudflare application.
 
 ## Local workspace folders
 
-Select one verified private workspace with `--workspace-tree --direct --dir <root>` on **every** CLI or direct MCP call. Check the installed help for `--workspace-tree` first. Use `list` and `read` before editing. Only explicit `create` makes folders. A Project lives in `projects/<id>/initiative.rudi.json`, a Campaign in `campaigns/<id>/initiative.rudi.json` and an Operation in `operations/<id>/initiative.rudi.json`. Creation accepts `operation` and the compatible `role`. Saved operations still use `role`. Keep the ID unique across categories and equal to the saved `edition`. Supporting files stay outside the Library unless added explicitly.
+Select one verified private workspace with `--workspace-tree --direct --dir <root>` on **every** CLI or direct MCP call. Check the installed help for `--workspace-tree` first. Use `initiatives list` and `initiatives read` before editing. Only explicit `initiatives create` makes folders. A Project lives in `projects/<id>/initiative.rudi.json`, a Campaign in `campaigns/<id>/initiative.rudi.json` and an Operation in `operations/<id>/initiative.rudi.json`. Creation accepts `operation` and the compatible `role`. Saved operations still use `role`. Keep the ID unique across categories and equal to the saved `edition`. Supporting files stay outside the Library unless added explicitly.
 
 Existing one-level folders keep `--initiative-tree --direct --dir <owner-folder>`. Flat files keep their original direct or registered workflow. Neither tree mode follows registrations. Never switch layouts on a miss, move a plan or clear a reservation to resolve a conflict. Keep the workspace root stable for dependency checks.
 
@@ -175,7 +179,7 @@ New projects start with a Project Manager, campaigns with a Campaign Manager
 and operations (stored as `role`) with an Operations Manager. All three use
 `rudi-initiative-manager`. Reuse existing manager names and assignments.
 When the human is confirmed,
-`create` accepts `supervisor` as a display name on supporting writers. With
+`initiatives create` accepts `supervisor` as a display name on supporting writers. With
 an older writer, verify the result and use revision-checked `member` edits.
 Leave missing supervision at Setup required. Reconcile existing initiatives
 only during authorized work. A profile grants no access or execution.
@@ -202,7 +206,7 @@ Gantt and Tasks share a compact status footer. Gantt keeps the chart legend visi
 
 ## Existing single-level folders since 0.9.10
 
-Use `rudi-projects list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
+Use `rudi-projects initiatives list --initiative-tree --direct --dir <owner-folder>` for a verified local folder containing existing plans. This explicit mode reads both `<id>.rudi.json` and `<id>/initiative.rudi.json` one level down. Use the same flags for read, report, serve, edits and direct stdio MCP. The ID is the directory name and must match the saved edition. The owner folder stays the same for dependency links and locks. The normal host profile and registered workspaces do not opt in.
 
 This compatibility mode refuses creation, ambiguous locations, links and records the writer cannot preserve. Normal saves refuse to shadow a nested record. Reopen after a location change. Keep older writers away from nested records. No file moves, automatic folder imports, access changes or migrations occur on update.
 
@@ -236,7 +240,7 @@ A project covers three calendar months unless you choose **Project finish** in t
 
 Open a task and use **In other projects** to make it wait for a task or milestone in another plan. Only the waiting task saves the link. [Prerequisites in other projects](src/SHARING.md#prerequisites-in-other-projects) covers states, copied folders and the `confirm-folder` command, which a person must run.
 
-Use `projects_report` (CLI `report`) for read-only progress, blockers, decisions and supervision. `mcp --report-only <id> --direct --dir <folder>` offers an agent that one tool for one plan.
+Use `initiatives_report` (CLI `initiatives report`) for progress, blockers, decisions and supervision. A restricted `mcp --report-only <id> --direct --dir <folder>` session exposes only `projects_report` for that initiative.
 
 Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. A planned parent moves to **In progress** when some subtasks are complete and **Done** when all are complete. Reopening a subtask resumes work. A parent marked **Blocked** stays blocked while work remains and returns to **Blocked** if reopened. Decisions stay manual.
 
@@ -244,7 +248,7 @@ In **Gantt** and **Tasks**, each section starts open and subtasks start collapse
 
 Open a work item in **Gantt** or **Tasks** to see its details on the right. On phones the panel uses the full width. Close it with **Escape** or the close button to return to your row. Editors keep their task controls and Notes. Reviewed exports show the approved schedule and dependency links without editing controls.
 
-Choose **Add link** in Overview to save private resource links. Edit or remove them in place and use the arrows to reorder them. The CLI command `link` and the `projects_link` MCP tool use the same saved order and revision rules. Reviewed schedule exports omit these references. Use 0.7.0 or later for every writer before adding links. Reopen older editors to avoid losing data.
+Choose **Add link** in Overview to save private resource links. Edit or remove them in place and use the arrows to reorder them. The CLI command `initiatives link` and the `initiatives_link` MCP tool use the same saved order and revision rules. Reviewed schedule exports omit these references. Use 0.7.0 or later for every writer before adding links. Reopen older editors to avoid losing data.
 
 Navigation and the status footer stay in place as the active view scrolls. Analytics shows saved assignments in progress, blockers and open milestones. The app does not run agents or track their processes.
 

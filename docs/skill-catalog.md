@@ -1,6 +1,6 @@
 # Skill catalog organization
 
-The [RUDI Workspace operator](../catalog/skills/rudi-workforce/SKILL.md) retains the `rudi-workforce` ID. Its companions handle initiatives, supervised team review and read-only reporting.
+The [RUDI Workspace operator](../catalog/skills/rudi-workforce/SKILL.md) routes work to [Initiatives](../catalog/skills/rudi-initiatives/SKILL.md), [Initiative Manager](../catalog/skills/rudi-initiative-manager/SKILL.md) and [Task Manager](../catalog/skills/rudi-task-manager/SKILL.md). An initiative is a Project, Campaign or Operation. Use **RUDI Workspace** in display names and **Initiatives** for the collection. Keep existing package IDs, shortcuts, CLI names and stored types for compatibility. The [command reference](../catalog/stacks/rudi-projects/src/cli-mcp.md) lists grouped commands and aliases.
 
 Each skill has one stable package ID and one folder:
 
