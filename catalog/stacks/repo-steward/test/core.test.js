@@ -1278,3 +1278,45 @@ test("accepted feature merge requires the exact tracked second parent and publis
   assert.equal((await observe("linear", linear)).cleanup.eligible, false);
   await releaseRepositoryLease(lease, options);
 });
+
+test("linked recovery pins detached and untracked reviews to published history", async (t) => {
+  const options = await createFixture(t);
+  const { repo, root, configPath } = options;
+  const path = join(root, "linked");
+  git(repo, "worktree", "add", "--detach", path);
+  const head = git(path, "rev-parse", "HEAD");
+  const ref = "refs/remotes/origin/main";
+  git(repo, "update-ref", ref, head);
+  await writeFile(configPath, JSON.stringify({ schemaVersion: 1,
+    repositories: [{ id: "fixture", path, fetchAllowed: false }] }));
+  const identity = { repo_id: "fixture", owner: "review" };
+  const { lease_id } = await acquireRepositoryLease({ ...identity, ttl_seconds: 60 }, options);
+  const check = async (receipt_id, acceptance_reference, base_ref = ref, restore = false) =>
+    (await recordRepositoryCloseout({
+      ...identity, lease_id, receipt_id, acceptance_reference, base_ref, expected_version: 0,
+      state: "observed", task_lineage: { task_id: "review" },
+      agent_lineage: { agent_id: "review" }, summary: "Review recovery",
+      validation_evidence: [{ command: restore ? "git bundle verify and independent restore" : "git status",
+        outcome: "passed", exit_code: 0, summary: base_ref + " " + "a".repeat(64),
+        at: "2026-12-29T12:00:00.000Z" }], preservation_requirements: [],
+    }, options)).cleanup.eligible;
+  const proof = "published " + head + " " + head;
+  assert.equal(await check("self", proof, "HEAD"), false);
+  assert.equal(await check("missing", "merged"), false);
+  assert.equal(await check("published", proof), true);
+  git(path, "checkout", "-b", "local");
+  assert.equal(await check("local", proof), true);
+  await writeFile(join(path, "tracked.txt"), "changed\n");
+  assert.equal(await check("dirty", proof), false);
+  git(path, "commit", "-am", "original");
+  const original = git(path, "rev-parse", "HEAD");
+  git(repo, "cherry-pick", "--no-commit", original);
+  git(repo, "commit", "-m", "accepted");
+  const main = git(repo, "rev-parse", "HEAD");
+  git(repo, "update-ref", ref, main);
+  const restored = "restored " + original + " " + main;
+  assert.equal(await check("unverified", restored, original), false);
+  assert.equal(await check("restored", restored, original, true), true);
+  git(repo, "update-ref", ref, head);
+  assert.equal(await check("drift", restored, original, true), false);
+});

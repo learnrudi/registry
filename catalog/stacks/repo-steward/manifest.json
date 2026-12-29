@@ -2,7 +2,7 @@
   "id": "stack:repo-steward",
   "kind": "stack",
   "name": "Repo Steward",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "delivery": "remote",
   "install": {
     "source": "catalog",
