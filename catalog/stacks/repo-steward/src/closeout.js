@@ -450,6 +450,30 @@ export function createCloseoutOperations(dependencies) {
       await read("rev-list", "--count", "refs/remotes/origin/main.." + status.head) === "0";
   }
 
+  // A linked checkout cannot establish its own publication by naming HEAD.
+  async function verifyLinkedRecovery(status, base, acceptance, evidence) {
+    if (status.branch && status.upstream) return true;
+    const read = async (...args) => (await runGit(status.path, [
+      "--no-replace-objects", ...args,
+    ], { operation: "Verify linked checkout recovery" })).stdout.trim();
+    const dirs = (await read("rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir")).split("\n");
+    if (dirs.length !== 2) return false;
+    if (dirs[0] === dirs[1]) return true;
+    const mainRef = "refs/remotes/origin/main";
+    const main = await read("rev-parse", "--verify", mainRef + "^{commit}");
+    const head = status.head;
+    if (base.ref === mainRef && main === base.head && acceptance === "published " + head + " " + main) {
+      return await read("rev-list", "--count", main + ".." + head) === "0";
+    }
+    // Only a single patch-equivalent commit with an independently tested restore.
+    if (base.ref !== head || base.head !== head || acceptance !== "restored " + head + " " + main) return false;
+    const restored = evidence.some(item => item.outcome === "passed" &&
+      item.command === "git bundle verify and independent restore" &&
+      item.summary.startsWith(head + " ") && /^[a-f0-9]{64}$/.test(item.summary.slice(41)));
+    return restored && await read("rev-list", "--count", main + ".." + head) === "1" &&
+      await read("cherry", main, head) === "- " + head;
+  }
+
   async function cleanupEligibility(
     status,
     base,
@@ -458,6 +482,9 @@ export function createCloseoutOperations(dependencies) {
     preservation
   ) {
     const reasons = [];
+    if (!await verifyLinkedRecovery(status, base, acceptanceReference, validationEvidence)) {
+      reasons.push("linked_recovery_unverified");
+    }
     if (status.dirty.total > 0) reasons.push("worktree_is_dirty");
     if (status.dirty.conflicted > 0) reasons.push("worktree_has_conflicts");
     if (status.ahead !== null && status.ahead > 0 &&
@@ -597,6 +624,12 @@ export function createCloseoutOperations(dependencies) {
           acceptanceReference,
           preservation
         );
+        if ((!existing.git.upstream.ref || !existing.git.branch) &&
+            ["archive_eligible", "cleanup_pending_approval", "cleanup_approved"].includes(state) &&
+            (existing.git.head !== status.head || existing.git.branch !== status.branch ||
+             existing.git.upstream.ref !== status.upstream)) {
+          throw new Error("Recovery identity changed. Start a new closeout review.");
+        }
         if (existing.git.upstream.ahead === 1 && existing.cleanup.eligible &&
             !["retained", "blocked", "preservation_required"].includes(state) &&
             (status.upstream !== existing.git.upstream.ref || status.head !== existing.git.head)) {

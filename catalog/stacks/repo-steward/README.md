@@ -197,3 +197,18 @@ Include links outside discovery roots. Queue the exact path for owner review
 only after verifying acceptance, recovery, local and ignored files, stashes
 and consumers. Never schedule removal. Recheck preflight after approved
 retirement. Daily reviews should compare paths and report scope changes.
+
+### Linked checkout recovery (0.3.6)
+
+For a detached or untracked linked checkout, first verify live origin/main
+against the local remote-tracking ref. Supply full commit IDs. Use base
+`refs/remotes/origin/main` and acceptance `published HEAD_ID MAIN_ID` for
+contained commits. For one patch-equivalent unpublished commit use its exact
+ID as base and `restored HEAD_ID MAIN_ID` only after comparing accepted files
+and independently restoring a verified bundle. Record passing evidence with
+command `git bundle verify and independent restore` and summary
+`HEAD_ID BUNDLE_SHA256`. Keep the bundle and restore manifest separately.
+Steward checks local ancestry or patch equivalence and the operator's attestation.
+It does not contact the remote or restore files. Recheck live refs, ignored
+files, consumers and exact owner approval separately before normal removal.
+Unknown tracking counts remain null.
