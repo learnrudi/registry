@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-29T01:17:28.000Z",
+  "generatedAt": "2026-12-29T02:08:00.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -3314,7 +3314,7 @@
       "id": "skill:rudi-workspace",
       "kind": "skill",
       "name": "RUDI Workspace",
-      "version": "0.9.34",
+      "version": "0.9.35",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9439,7 +9439,7 @@
       "id": "stack:rudi-projects",
       "kind": "stack",
       "name": "RUDI Workspace",
-      "version": "0.9.34",
+      "version": "0.9.35",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9566,23 +9566,23 @@
           },
           {
             "path": "README.md",
-            "size": 29175,
-            "sha256": "b7cdcbfc3a979ca20b3d1936ff811be3bcc2a5c0c3674c0ad476d92ec649cc5d"
+            "size": 29811,
+            "sha256": "afc13656d7b8d5440035233f4be7cf865789c31e6ad19cd621127e693376d7f1"
           },
           {
             "path": "manifest.json",
             "size": 2964,
-            "sha256": "ceec1720504324919957b28046b52832d394a106dbadad0529c55cc15818bbb5"
+            "sha256": "5a4709aafbf110754b288a8bd155cbe4e6e0266f8fc8ed3f9fa372afde6d5d81"
           },
           {
             "path": "package.json",
             "size": 633,
-            "sha256": "1904057a6648d9fbb82fcc8bd5b83870562c501bef2ea18a0cb87c2a387b8b38"
+            "sha256": "d5002ba9b00ea96b625fd09344da1628e817353c97e299b36f639cc8944ca61d"
           },
           {
             "path": "src/SHARING.md",
             "size": 39541,
-            "sha256": "b390c26a817de2f3c8c6212291f5d32ed1d6993bf3dd6ed8b03d67870b860872"
+            "sha256": "033c2f37309ef6f8cb168bf9bd3e5609d49ac7069136dcbb837a70b329378fbc"
           },
           {
             "path": "src/access.mjs",
@@ -9616,8 +9616,8 @@
           },
           {
             "path": "src/cli-mcp.md",
-            "size": 23164,
-            "sha256": "6384daedc948e2641443f6c3a626a213c5beb0d553f7496de818ea031f60a232"
+            "size": 23244,
+            "sha256": "c73da3678cddb6d29b8c97cba0017cd11f91db2f2bac6fdab9c0e27aea2fa16b"
           },
           {
             "path": "src/cloud-calendar.css",
@@ -9701,8 +9701,8 @@
           },
           {
             "path": "src/initiative-actions.mjs",
-            "size": 1772,
-            "sha256": "bc88baa7e2a6ee4525176a5213c3e7d9646d479c739599a4a5e4f37d82f6bd62"
+            "size": 3185,
+            "sha256": "81c03b6d90f57c4b9f8d10ed25f86caaec0033a2a0e3f122d039b63d22aa5a9a"
           },
           {
             "path": "src/initiative-tree.mjs",
@@ -9771,8 +9771,8 @@
           },
           {
             "path": "src/mcp.mjs",
-            "size": 13630,
-            "sha256": "56a6e12c58ec1e6b43bec2fa29b4076973f19b6393774feab2f94aa146dbd527"
+            "size": 13710,
+            "sha256": "501894489cd953cae982732045d818c4feaaa04366caebc5b6d958e5d7c9020d"
           },
           {
             "path": "src/member-badges.mjs",
@@ -9916,8 +9916,8 @@
           },
           {
             "path": "src/prerequisite-checks.mjs",
-            "size": 4720,
-            "sha256": "fd438a1143359e911e106d8c7faaad38ac09f03255b0a2d05624eb1f9e70819a"
+            "size": 4230,
+            "sha256": "a7f7649472e77a8cd15a860ca031a99b5bea04c4f070a201cd3903e30398de06"
           },
           {
             "path": "src/prerequisite-marks.mjs",
@@ -10341,8 +10341,8 @@
           },
           {
             "path": "test/workspace.test.mjs",
-            "size": 12235,
-            "sha256": "ff2c6b78a5e2a4967ef51aa39081d29910f6bd8ae4edd8a818bb0eeee693a3dc"
+            "size": 12363,
+            "sha256": "513a5f3ebe2c7bf1cf5534c93164c6ac86dd513397c379a16a77a8e0940afe78"
           }
         ]
       },

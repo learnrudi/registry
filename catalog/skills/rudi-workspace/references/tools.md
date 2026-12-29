@@ -1,11 +1,21 @@
 # RUDI Workspace Tools
 
-For a separately configured 0.9.31 remote owner MCP, use
+For a separately configured 0.9.35 remote owner MCP, use
 `workspace_organizations` and `workspace_switch` within the host's authorized
 organization. Repeat the returned `organization` ID on every operation.
 Verify the selected workspace, `readOnly` and `writes` before a save.
 Never substitute another organization on failure. The local CLI and stdio
 server keep their original folder boundaries and do not provide these tools.
+
+Check the active RUDI Owner schema with `workspace_context` after selection.
+Compare `serverVersion` and `managementFields` with the tools loaded in this
+chat. A matching tool count can hide missing fields. Refresh stale connector
+definitions and verify the new session before writing. Keep permissions intact.
+For a local dependency, preview `tasks_save` with `task.needs` set to the full
+list of prerequisite task IDs in that initiative. Omit to preserve, or send
+`[]` to clear. Check `dependencies.waitingFor`, then reread the saved task.
+Never substitute a display name, another initiative's ID or a task comment
+for a dependency.
 
 The hosted **RUDI Workspace Owner** connector lists the signed-in RUDI portfolio.
 Use `initiatives_list` with `status` set to `Current` (default, excludes archived),
@@ -14,9 +24,9 @@ including empty pages. Check `writable` before an edit. Original projects,
 client-labeled RUDI plans and shared views are read-only in this connector.
 The local CLI and stdio MCP keep their folder scope and existing arguments.
 
-## Local tool contract in 0.9.34
+## Local tool contract in 0.9.35
 
-The 0.9.34 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.35 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
