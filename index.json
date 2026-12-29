@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-29T14:53:19.000Z",
+  "generatedAt": "2026-12-29T18:31:24.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -8632,7 +8632,7 @@
       "id": "stack:repo-steward",
       "kind": "stack",
       "name": "Repo Steward",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -8652,6 +8652,7 @@
           "repo_steward_update_root_policy",
           "repo_steward_discover_repositories",
           "repo_steward_scan_fleet",
+          "repo_steward_verify_batch",
           "repo_steward_get_status",
           "repo_steward_acquire_lease",
           "repo_steward_release_lease",
@@ -8702,23 +8703,33 @@
         "files": [
           {
             "path": "README.md",
-            "size": 10599,
-            "sha256": "ad4f04c4a55f183bdf771249691f5ddd6fb09911cd830696371539d4004cfefa"
+            "size": 12091,
+            "sha256": "c48be3dc2a54b45aed0cdd71557411c629104d3cef09eeef922d4ec50fca92a2"
           },
           {
             "path": "manifest.json",
-            "size": 1680,
-            "sha256": "4b7bbd39e2d2d21c1fa1b2a4426bf77f9bd83100391d2ff6272bb734fc076d9d"
+            "size": 1715,
+            "sha256": "2798f12a2e8895e5e78818fd4559883b3ea5127f1b6a83259e612325177b5e0f"
           },
           {
             "path": "package-lock.json",
             "size": 41705,
-            "sha256": "8a27c8465341f1c17cd80de30352440637fe1eca79eb18e7cf0b1f6ec6aeada2"
+            "sha256": "579f1dc928c09c81561f7e90e0b87cc24403d72a3f36b5396faca0a60f6c277e"
           },
           {
             "path": "package.json",
             "size": 483,
-            "sha256": "5d86da95ba9d6ece4ad24a72ccec76a9589c9cd9742a88ee77cf175f5f2494ed"
+            "sha256": "01b32195f425a660f918ba1fc1d3e6c26d3a5c8c44d9c7ffabfd5f8faf5f3b20"
+          },
+          {
+            "path": "src/batch.js",
+            "size": 5404,
+            "sha256": "6813f75f42bf7f201efd379d37fe08e0bc4435817eae721dfb33246c2e02d6a6"
+          },
+          {
+            "path": "src/checkpoint.js",
+            "size": 4398,
+            "sha256": "025a97e6841438e8d4ae7c5e5febd489eb2effcff24ceaae6b49c1497515582c"
           },
           {
             "path": "src/closeout-store.js",
@@ -8732,13 +8743,18 @@
           },
           {
             "path": "src/core.js",
-            "size": 51789,
-            "sha256": "e8cc564e638f2786f2b17e3f49f8b58d09709c358e18e3e78c359feb9009b768"
+            "size": 52219,
+            "sha256": "1c6a2dba66b9ae185800d5c93896e8b55db0d3f9d1e1f9f30af34659c2ac6b89"
           },
           {
             "path": "src/enrollment-operations.js",
             "size": 8645,
             "sha256": "efd2c109af5e1f82bb70cdd8aa5b2aa5a2f07da1400137ac022178df025d067a"
+          },
+          {
+            "path": "src/fingerprints.js",
+            "size": 1616,
+            "sha256": "1d92cda2b632bc95e402e43df0d4bf840d444f12dbabab0982705f7d9a3e9d80"
           },
           {
             "path": "src/git-head.js",
@@ -8747,13 +8763,18 @@
           },
           {
             "path": "src/index.js",
-            "size": 15403,
-            "sha256": "6b5e9bb7831311fa03cf7b0261bc6efe74832f7800501fb0bb19d431e18b1715"
+            "size": 16672,
+            "sha256": "1cb5e5f7db9ab6357f61898d2442e831ed6f36a48f0c5cc376c22ac9ebff6eb7"
+          },
+          {
+            "path": "test/checkpoint.test.js",
+            "size": 3236,
+            "sha256": "5dff6a4c2f91920a8533c0071f3f44ac5ab91b855d0a1756de25a11ec3e4e5e4"
           },
           {
             "path": "test/core.test.js",
-            "size": 47759,
-            "sha256": "aadb558400a840b87cf224217b329826e6ad39fac3d649e21d224c7e8980c81a"
+            "size": 50145,
+            "sha256": "ef802959ca54a3d876fa51104f79f155da2d533c0fcf0c6abdbce50659be768e"
           },
           {
             "path": "test/discovery.test.js",
@@ -8767,13 +8788,13 @@
           },
           {
             "path": "test/mcp.test.js",
-            "size": 7728,
-            "sha256": "baae8db2efc4dae346d4e56d61e1da694dbac8b1f9941035ddedb71bc84d4174"
+            "size": 8115,
+            "sha256": "ce15c18ad2edbbfce8929712700e770ab45cb7835eb7ceaf09f3cdc5a195a2e3"
           },
           {
             "path": "test/package-contract.test.js",
-            "size": 3953,
-            "sha256": "de93322af20f1fb6b5c66e28c00cfb74eec91886d69004099faf7a4dae6adc28"
+            "size": 3986,
+            "sha256": "8a0526e0185ddcb2fa834b3e8279be4d9bf894f8473a3c9a7bd3c625a242110a"
           },
           {
             "path": "test/root-policy.test.js",

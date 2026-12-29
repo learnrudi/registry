@@ -1,3 +1,4 @@
+import { createBatchVerifier } from "./batch.js";
 import { createEnrollmentOperations } from "./enrollment-operations.js";
 import { repositoryHead, requireSourceHead } from "./git-head.js";
 import { execFile } from "node:child_process";
@@ -779,9 +780,10 @@ export async function preflightRepoSteward(args = {}, options = {}) {
   };
 }
 
+const batchConfig = Symbol("batchConfig");
 async function resolveConfiguredRepository(repoId, options = {}) {
   const id = requireRepositoryId(repoId);
-  const config = await loadStewardConfig(options);
+  const config = options[batchConfig] ?? await loadStewardConfig(options);
   const repository = config.repositories.find((candidate) => candidate.id === id);
   if (!repository) throw new Error(`Repository is not configured: ${id}.`);
 
@@ -1495,3 +1497,7 @@ export const { enrollRepositoryRoot, updateRootPolicy } = createEnrollmentOperat
   DEFAULT_DISCOVERY_DEPTH, MAX_DISCOVERY_DEPTH, MAX_ENROLLMENT_HISTORY
 });
 export const internal = { randomUUID, redactText, requireRepositoryId };
+
+export const verifyBatch = createBatchVerifier({
+  assertAllowedKeys, loadStewardConfig, requireRepositoryId, nonEmptyString, boundedInteger, boundedSafeText, requireOwner, requireLeaseId, assertRepositoryWorktree, getResolvedRepositoryStatus, listRepositoryCloseouts, batchConfig, runGit, assertActiveLease
+});

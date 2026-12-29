@@ -1320,3 +1320,46 @@ test("linked recovery pins detached and untracked reviews to published history",
   git(repo, "update-ref", ref, head);
   assert.equal(await check("drift", restored, original, true), false);
 });
+
+test("batch verifies only selected paths, reports mode-aware duplicates and isolates stale targets", async t => {
+  const options = await createFixture(t);
+  const { verifyBatch } = await import("../src/core.js");
+  const { chmod, symlink } = await import("node:fs/promises");
+  const { root, repo, configPath } = options;
+  const other = join(root, "other");
+  git(repo, "worktree", "add", "--detach", other);
+  const targets = [await realpath(repo), await realpath(other)].map((path, i) => ({
+    repo_id: i ? "other" : "fixture", path, head: git(path, "rev-parse", "HEAD"), files: ["tracked.txt"],
+  }));
+  await writeFile(configPath, JSON.stringify({ schemaVersion: 1,
+    repositories: targets.map(({ repo_id: id, path }) => ({ id, path, fetchAllowed: false })) }));
+  const run = () => verifyBatch({ targets }, options);
+  const proof = await run();
+  assert.equal(proof.verified, true);
+  assert.equal(proof.removal_authorized, false);
+  assert.equal(proof.duplicates.length, 1);
+  await chmod(join(other, "tracked.txt"), 0o755);
+  assert.equal((await run()).duplicates.length, 0);
+  await writeFile(join(other, "tracked.txt"), "different");
+  assert.equal((await run()).duplicates.length, 0);
+  await symlink(join(repo, "tracked.txt"), join(other, "link"));
+  for (const file of ["../outside", "link", ".env", ".git/config"]) {
+    targets[1].files = [file];
+    assert.equal((await run()).verified, false);
+  }
+  targets[1].files = [];
+  targets[1].head = "0".repeat(40);
+  assert.equal((await run()).verified, false);
+  await assert.rejects(verifyBatch({ targets: [targets[0], targets[0]] }, options), /duplicate/);
+  const first = targets[0];
+  const check = extra => verifyBatch({ targets: [{ ...first, ...extra }] }, options);
+  assert.equal((await check({ receipt_id: "stale", receipt_version: 5 })).verified, false);
+  const identity = { repo_id: "fixture", owner: "batch" };
+  const { lease_id } = await acquireRepositoryLease({ ...identity, ttl_seconds: 60 }, options);
+  const checkpoint = { owner: "batch", lease_id, approval_reference: "test backup only" };
+  options.recoveryRoot = join(root, "recovery");
+  const result = await check({ checkpoint });
+  assert.equal(result.repositories[0].checkpoint.restored_head, first.head);
+  await releaseRepositoryLease({ ...identity, lease_id }, options);
+  assert.equal((await check({ checkpoint })).verified, false);
+});

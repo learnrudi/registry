@@ -2,7 +2,7 @@
   "id": "stack:repo-steward",
   "kind": "stack",
   "name": "Repo Steward",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "delivery": "remote",
   "install": {
     "source": "catalog",
@@ -22,6 +22,7 @@
       "repo_steward_update_root_policy",
       "repo_steward_discover_repositories",
       "repo_steward_scan_fleet",
+      "repo_steward_verify_batch",
       "repo_steward_get_status",
       "repo_steward_acquire_lease",
       "repo_steward_release_lease",

@@ -22,6 +22,7 @@ import {
   recordRepositoryVerification,
   releaseRepositoryLease,
   scanFleet,
+  verifyBatch,
   updateRootPolicy,
 } from "./core.js";
 
@@ -129,6 +130,26 @@ const TOOL_DEFINITIONS = [
         },
         fetch: { type: "boolean", default: false },
       },
+    },
+  },
+  {
+    name: "repo_steward_verify_batch",
+    description: "Check exact repository identities once per batch. Compare selected files by hash and mode. Optional leased local HEAD bundles require explicit approval. Never authorizes removal.",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["targets"],
+      properties: { targets: { type: "array", minItems: 1, maxItems: 64, items: {
+        type: "object", additionalProperties: false, required: ["repo_id", "path", "head"],
+        properties: {
+          repo_id: { type: "string" }, path: { type: "string" },
+          head: { type: "string", pattern: "^[0-9a-f]{40}$" },
+          receipt_id: { type: "string" }, receipt_version: { type: "integer", minimum: 1 },
+          files: { type: "array", maxItems: 500, items: { type: "string" } },
+          checkpoint: { type: "object", additionalProperties: false,
+            required: ["owner", "lease_id", "approval_reference"], properties: {
+              owner: { type: "string" }, lease_id: { type: "string" }, approval_reference: { type: "string" },
+            } },
+        },
+      } } },
     },
   },
   {
@@ -363,7 +384,7 @@ function errorResponse(error) {
 
 export function createServer(coreOptions = {}) {
   const server = new Server(
-    { name: "repo-steward", version: "0.3.6" },
+    { name: "repo-steward", version: "0.3.7" },
     { capabilities: { tools: {} } }
   );
 
@@ -384,6 +405,8 @@ export function createServer(coreOptions = {}) {
           return jsonResponse(await discoverRepositories(args, coreOptions));
         case "repo_steward_scan_fleet":
           return jsonResponse(await scanFleet(args, coreOptions));
+        case "repo_steward_verify_batch":
+          return jsonResponse(await verifyBatch(args, coreOptions));
         case "repo_steward_get_status":
           return jsonResponse(await getRepositoryStatus(args, coreOptions));
         case "repo_steward_acquire_lease":
