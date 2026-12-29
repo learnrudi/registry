@@ -1363,3 +1363,53 @@ test("batch verifies only selected paths, reports mode-aware duplicates and isol
   await releaseRepositoryLease({ ...identity, lease_id }, options);
   assert.equal((await check({ checkpoint })).verified, false);
 });
+
+test("archive retirement binds clean linked HEAD, owner, private restore and current approval", async t => {
+  const { createCheckpoint } = await import("../src/checkpoint.js");
+  const { verifyBatch } = await import("../src/core.js");
+  const options = await createFixture(t);
+  const { root, repo, configPath } = options;
+  const path = join(await realpath(root), "unpublished");
+  git(repo, "worktree", "add", "--detach", path);
+  git(path, "commit", "--allow-empty", "-m", "unpublished");
+  const head = git(path, "rev-parse", "HEAD");
+  const repo_id = "fixture";
+  await writeFile(configPath, JSON.stringify({ schemaVersion: 1,
+    repositories: [{ id: repo_id, path, fetchAllowed: false }] }));
+  options.archiveRoot = join(await realpath(root), "archives");
+  const proof = await createCheckpoint({ repo_id, path, head }, join(options.archiveRoot, "group"));
+  const owner = "review";
+  const { lease_id } = await acquireRepositoryLease({ repo_id, owner, ttl_seconds: 300 }, options);
+  const lease = { repo_id, owner, lease_id };
+  const reference = ["archive-v1", head, proof.sha256, proof.bundle.split("/").slice(-3,-1).join("/")].join(" ");
+  const observe = (receipt_id, acceptance_reference = reference, source = path) =>
+    recordRepositoryCloseout({ ...lease, receipt_id, acceptance_reference, base_ref: head,
+      state: "observed", expected_version: 0, summary: "Inspect archive",
+      task_lineage: { task_id: "retire" }, agent_lineage: { agent_id: "tester" },
+      validation_evidence: [{ command: "owner archive review", outcome: "passed", exit_code: 0,
+        summary: "Archive " + source + " at " + head, at: "2026-12-29T12:00:00.000Z" }],
+      preservation_requirements: [] }, options);
+  assert.equal((await observe("wrong", reference, repo)).cleanup.eligible, false);
+  assert.equal((await observe("tamper", reference.replace(proof.sha256, "0".repeat(64)))).cleanup.eligible, false);
+  assert.equal((await observe("escape", reference.replace("group/", "../"))).cleanup.eligible, false);
+  const receipt_id = "review";
+  let r = await observe(receipt_id);
+  assert.equal(r.cleanup.eligible, true);
+  const step = (state, extra = {}) => recordRepositoryCloseout({ ...lease, receipt_id,
+    expected_version: r.version, classification: "archive_candidate", disposition_summary: "Archive only",
+    state, ...extra }, options);
+  await assert.rejects(step("classified", { classification: "superseded" }), /Archive review/);
+  for (const state of ["classified", "archive_eligible", "cleanup_pending_approval"]) r = await step(state);
+  await assert.rejects(step("cleanup_approved", { approval_reference: "any" }), /Archive review/);
+  const approve = () => step("cleanup_approved", { approval_reference: "Retire " + path + " at " + head });
+  await writeFile(join(path, "hold"), "local");
+  await assert.rejects(approve(), /eligibility/);
+  await rm(join(path, "hold"));
+  r = await approve();
+  const check = () => verifyBatch({ targets: [{ repo_id, path, head, receipt_id, receipt_version: r.version }] }, options);
+  assert.equal((await check()).verified, true);
+  await writeFile(proof.bundle, "damaged");
+  assert.equal((await check()).verified, false);
+  assert.equal(git(path, "rev-parse", "HEAD"), head);
+  await releaseRepositoryLease(lease, options);
+});

@@ -384,7 +384,7 @@ function errorResponse(error) {
 
 export function createServer(coreOptions = {}) {
   const server = new Server(
-    { name: "repo-steward", version: "0.3.7" },
+    { name: "repo-steward", version: "0.3.8" },
     { capabilities: { tools: {} } }
   );
 

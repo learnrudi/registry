@@ -236,3 +236,26 @@ bare restore and full integrity check must pass. Only committed HEAD history
 is included. Preserve edits, stashes, ignored evidence, submodule contents
 and external assets separately. Review history for sensitive material first.
 A failed batch can leave partial local artifacts. Trust only verified manifests.
+
+### Verified archival of unpublished history (0.3.8)
+
+Use only for owner-authorized retirement of a completed recovery effort on a
+clean linked checkout without an upstream. Review ignored files, consumers,
+stashes and live publication separately. Preserve all non-Git evidence first.
+The archive records recovery of the exact commit, never acceptance into main.
+
+Use the existing leased closeout tool with the full HEAD ID as base and
+`archive-v1 HEAD_ID BUNDLE_SHA256 GROUP/DIRECTORY` as acceptance_reference.
+The two directory components are relative to the private local
+`~/.rudi/archives/output-recovery` root. Use a Repo Steward HEAD checkpoint
+with its original manifest. Include passing validation evidence with command
+`owner archive review` and summary `Archive ABSOLUTE_PATH at HEAD_ID`.
+Use the actual canonical path and full ID throughout. Classify as
+`archive_candidate`. After eligibility and pending approval, record
+`Retire ABSOLUTE_PATH at HEAD_ID` only with separate exact owner authority.
+Recheck the stored version with batch verification before normal removal.
+
+The verifier checks the private manifest and bundle hash at each transition
+and independently restores the bundle at observation and final approval.
+A changed or missing proof requires a fresh review. The tool records the
+decision only. It never removes a checkout, branch or stash.

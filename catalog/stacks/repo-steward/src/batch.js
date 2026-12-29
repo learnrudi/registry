@@ -1,3 +1,4 @@
+import { verifyArchive } from "./archive.js";
 import { createCheckpoint } from "./checkpoint.js";
 import { fingerprintFiles } from "./fingerprints.js";
 import { homedir } from "node:os";
@@ -54,6 +55,11 @@ export function createBatchVerifier({
           const { receipts } = await listRepositoryCloseouts({ repo_id: repo.id, limit: 500 },
             { ...options, [batchConfig]: config });
           const r = receipts.find(item => item.receipt_id === target.receipt_id);
+          if (r?.acceptance_reference?.startsWith("archive-v1") &&
+              (r.classification !== "archive_candidate" ||
+               r.cleanup.approval_reference !== "Retire " + status.path + " at " + status.head ||
+               !await verifyArchive(status, r.git.base, r.acceptance_reference, r.validation_evidence,
+                 runGit, options, false))) throw new Error("Archive proof changed.");
           if (!r || r.version !== target.receipt_version || r.repository.path !== repo.path ||
               r.state !== "cleanup_approved" || !r.cleanup.eligible || !r.cleanup.approval_reference ||
               r.git.head !== status.head || r.git.branch !== status.branch || status.dirty.total ||
