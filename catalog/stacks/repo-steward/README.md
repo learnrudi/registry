@@ -168,6 +168,16 @@ exact approval reference but records no cleanup side effect. Each version is
 immutable and the active projection advances only with the current version and
 repository lease.
 
+### Accepted feature merges
+
+Version 0.3.5 retains the actual ahead count. A one-ahead, zero-behind tip
+can clear the upstream check only for a two-parent merge whose second parent
+is the tracked origin feature tip. Supply the full HEAD hash in the acceptance
+reference and use `origin/main` as the base. Both the pinned base and current
+local origin/main must contain that merge. Recheck the live provider before
+retirement. These local checks perform no fetch. Validation, preservation,
+classification and exact owner approval still apply.
+
 ## Verification
 
 ```bash

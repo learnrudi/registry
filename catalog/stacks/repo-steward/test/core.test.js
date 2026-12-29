@@ -1212,3 +1212,69 @@ test("unborn closeout fails before persisting a receipt", async (t) => {
     preservation_requirements: ["Awaiting first commit"], summary: "Retain initial work" }, fixture), /Closeout requires a committed HEAD/);
   assert.equal((await listRepositoryCloseouts({ repo_id: "fixture" }, fixture)).receipts.length, 0);
 });
+
+test("accepted feature merge requires the exact tracked second parent and published main", async (t) => {
+  const options = await createFixture(t);
+  const { repo } = options;
+  const run = (...args) => git(repo, ...args);
+  run("remote", "add", "origin", repo);
+  run("checkout", "-b", "feature");
+  run("commit", "--allow-empty", "-m", "feature");
+  const tip = run("rev-parse", "HEAD");
+  run("checkout", "main");
+  run("merge", "--no-ff", "feature", "-m", "accepted");
+  const merge = run("rev-parse", "HEAD");
+  run("update-ref", "refs/remotes/origin/feature", tip);
+  run("update-ref", "refs/remotes/origin/main", merge);
+  run("checkout", "-b", "review");
+  run("branch", "-u", "origin/feature");
+  const identity = { repo_id: "fixture", owner: "review" };
+  const { lease_id } = await acquireRepositoryLease({ ...identity, ttl_seconds: 60 }, options);
+  const lease = { ...identity, lease_id };
+  const observe = (receipt_id, acceptance_reference = merge, base_ref = "origin/main") =>
+    recordRepositoryCloseout({
+      ...lease, receipt_id, acceptance_reference, base_ref, expected_version: 0,
+      state: "observed", task_lineage: { task_id: "merge-review" },
+      agent_lineage: { agent_id: "review" }, summary: "Check accepted merge",
+      validation_evidence: [{ command: "git status", outcome: "passed", exit_code: 0,
+        summary: "Checked fixture", at: "2026-12-29T12:00:00.000Z" }],
+      preservation_requirements: [],
+    }, options);
+  const accepted = await observe("accepted");
+  assert.equal(accepted.git.upstream.ahead, 1);
+  assert.equal(accepted.cleanup.eligible, true);
+  assert.equal((await observe("no-proof", "PR merged")).cleanup.eligible, false);
+  assert.equal((await observe("local-base", merge, "HEAD")).cleanup.eligible, false);
+  await writeFile(join(repo, "untracked.txt"), "hold");
+  assert.equal((await observe("dirty")).cleanup.eligible, false);
+  await rm(join(repo, "untracked.txt"));
+  run("branch", "--unset-upstream");
+  await assert.rejects(recordRepositoryCloseout({
+    ...lease, receipt_id: "accepted", state: "classified", expected_version: 1,
+    classification: "superseded", disposition_summary: "Changed tracking",
+  }, options), /identity changed/);
+  const held = await recordRepositoryCloseout({
+    ...lease, receipt_id: "accepted", state: "blocked", expected_version: 1,
+    disposition_summary: "Lost tracking remains reportable",
+  }, options);
+  assert.equal(held.state, "blocked");
+  run("branch", "-u", "origin/feature");
+  await observe("base-recheck");
+  run("update-ref", "refs/remotes/origin/feature", "HEAD^1");
+  assert.equal((await observe("wrong-parent")).cleanup.eligible, false);
+  run("update-ref", "refs/remotes/origin/feature", tip);
+  run("update-ref", "refs/remotes/origin/main", tip);
+  assert.equal((await observe("unpublished")).cleanup.eligible, false);
+  const changed = await recordRepositoryCloseout({
+    ...lease, receipt_id: "base-recheck", state: "classified", expected_version: 1,
+    classification: "superseded", disposition_summary: "Recheck published base",
+  }, options);
+  assert.equal(changed.cleanup.eligible, false);
+  run("checkout", "-b", "linear", tip);
+  run("branch", "-u", "origin/feature");
+  run("commit", "--allow-empty", "-m", "ordinary commit");
+  const linear = run("rev-parse", "HEAD");
+  run("update-ref", "refs/remotes/origin/main", linear);
+  assert.equal((await observe("linear", linear)).cleanup.eligible, false);
+  await releaseRepositoryLease(lease, options);
+});
