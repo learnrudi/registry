@@ -132,9 +132,23 @@ Older files retain their saved task role values when you edit or export a plan.
 
 Customize tabs controls your own layout. Under Team, edit a person's permissions to allow Board or Calendar independently, then preview that profile. With both Tasks and Board, switch layouts inside Tasks. A Board-only grant opens the board directly. These layouts share schedule data without adding edit rights. Portable profiles are local simulations. Hosted access requires the owner's explicit grant for each initiative.
 
-## Local tools in 0.9.47
+### When a shared save fails
 
-The 0.9.47 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+Keep the tab open. Unsaved edits stay in memory. After a temporary outage,
+choose **Retry save** to submit the latest draft against the last confirmed
+revision. If a save may have reached the server, a conflict stops the retry.
+Use **More → Save copy** where available before reloading. Compare with the
+latest plan and reapply only your intended changes. With restricted access,
+keep permitted edits separately and check with the owner.
+
+The hosted editor warns after a save reaches 90% of its 1,800,000-byte plan
+metadata allowance. File contents have separate limits. For oversized or
+invalid edits, correct the draft and save again. A support reference can
+help the operator locate a failure without sharing plan contents.
+
+## Local tools in 0.9.48
+
+The 0.9.48 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
