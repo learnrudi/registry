@@ -128,9 +128,9 @@ Use **Assigned to** in Tasks and Gantt to choose a person or AI teammate.
 Edit their **Role** on **Team**. Task filters and Analytics use the assignee.
 Older files retain their saved task role values when you edit or export a plan.
 
-## Local tools in 0.9.45
+## Local tools in 0.9.46
 
-The 0.9.45 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.46 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -322,7 +322,13 @@ Choose **Add link** in Overview to save private resource links. Edit or remove t
 
 Navigation and the status footer stay in place as the active view scrolls. Analytics shows saved assignments in progress, blockers and open milestones. The app does not run agents or track their processes.
 
-Choose **More → Customize tabs** to arrange the optional views or add a named list with checkboxes and notes. Each plan retains Overview and Team. Existing plans keep their default tabs until customized. Upgrade all writers to 0.4.0 or later before using this feature. Visibility changes preserve the underlying data.
+Open **Settings → Customize tabs** or use **More → Customize tabs**. Check the tabs to show and use the arrows to put them in order. Choose **Open first** from the visible tabs, then **Save tabs**. Leave at least one tab visible. Direct links open the requested view when available. Reloading a tab restores its current view.
+
+**This browser** covers Overview, Team, Gantt, Tasks and Calendar. Their visibility and placement, the opening tab and the List and Board choices under Tasks are personal to this browser for this plan. **Shared** tabs keep their visibility, names and relative order in the plan. Hiding a tab preserves its contents and leaves permissions unchanged.
+
+New projects, campaigns and operations in the editor include Deliverables, Library and Analytics. Projects also start with a Decisions list. **Dates & brief → Plan tools** can add Outreach (Prospects, Sequences and Pipeline) to all three. Projects and campaigns can use Outreach alone. Operations keep Deliverables. Earlier campaigns may already use Outreach. Available tabs depend on the tools, saved lists and access.
+
+Choose **Add tab** to create a named list with checkboxes and notes. Upgrade all writers to 0.4.0 or later before using shared tabs.
 
 From the catalog checkout run `npm run verify` for offline contract, model, workspace and transport tests. Run `npm run test:host` outside the verification sandbox for the editor routes and folder identity. It opens a loopback port and, on a Mac, mounts small temporary disk images. The standalone distribution and macOS launcher live upstream. For the editor use `node src/projects.mjs serve <id> --direct --dir <folder>` after checking the ID.
 
