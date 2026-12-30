@@ -128,9 +128,9 @@ Use **Assigned to** in Tasks and Gantt to choose a person or AI teammate.
 Edit their **Role** on **Team**. Task filters and Analytics use the assignee.
 Older files retain their saved task role values when you edit or export a plan.
 
-## Local tools in 0.9.44
+## Local tools in 0.9.45
 
-The 0.9.44 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.45 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
