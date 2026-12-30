@@ -120,9 +120,9 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.39
+## Local tools in 0.9.40
 
-The 0.9.39 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.40 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -286,7 +286,13 @@ Open a task and use **In other projects** to make it wait for a task or mileston
 
 Use `initiatives_report` (CLI `initiatives report`) for progress, blockers, decisions and supervision. A restricted `mcp --report-only <id> --direct --dir <folder>` session exposes only `projects_report` for that initiative.
 
-Choose **Add section** and then **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. A planned parent moves to **In progress** when some subtasks are complete and **Done** when all are complete. Reopening a subtask resumes work. A parent marked **Blocked** stays blocked while work remains and returns to **Blocked** if reopened. Decisions stay manual.
+**Tasks** offers **List** and **Board**. Search or filter once, then switch views to review the same work. Open a card for the task sidebar. To change status, drag a card or choose a status on the card. Check outstanding requirements and record milestone outcomes in the task. The arrow beside **+ Task** offers sections, milestones and meetings.
+
+**More → Customize tabs → My work views** lets you enable **Calendar** and choose a starting view for this initiative in this browser. Month, Week and Agenda use existing task dates. Select **Meetings only** to narrow the results. On phones, open **View options** for these controls. Tasks and Calendar share access. Choose **All dates** to clear a date restriction. Gantt also offers **Auto zoom** and **Fit to screen**.
+
+In **Deliverables**, search or filter by status, owner and due date. Open the title to review the output and acceptance criteria. An exact output URL can connect a visible Library link and its tasks, or a link in task Notes. Related file previews require Library access. Editors can choose a Library link and use **Accept deliverable** to save an acceptance.
+
+Use the arrow beside **+ Task** to add a section, then choose **+ Add task**. Open a task and choose **Add subtask**, or use the action below an expanded group. A planned parent moves to **In progress** when some subtasks are complete and **Done** when all are complete. Reopening a subtask resumes work. A parent marked **Blocked** stays blocked while work remains and returns to **Blocked** if reopened. Decisions stay manual.
 
 In **Gantt** and **Tasks**, each section starts open and subtasks start collapsed. A parent’s count shows how many subtasks are done. Use its chevron to open one task. Choose a section in **All sections** to focus on it. On smaller screens or touch devices, open **View options** for filters and section controls. **Expand all** and **Collapse all** affect only the visible sections and their subtasks. Both tabs share these choices until reload. These controls do not change saved work.
 
@@ -296,7 +302,7 @@ Choose **Add link** in Overview to save private resource links. Edit or remove t
 
 Navigation and the status footer stay in place as the active view scrolls. Analytics shows saved assignments in progress, blockers and open milestones. The app does not run agents or track their processes.
 
-Choose **More → Customize tabs** to arrange the optional views or add a named list with checkboxes and notes. Each plan retains Overview, Team, Gantt and Tasks. Existing plans keep their default tabs until customized. Upgrade all writers to 0.4.0 or later before using this feature. Visibility changes preserve the underlying data.
+Choose **More → Customize tabs** to arrange the optional views or add a named list with checkboxes and notes. Each plan retains Overview and Team. Existing plans keep their default tabs until customized. Upgrade all writers to 0.4.0 or later before using this feature. Visibility changes preserve the underlying data.
 
 From the catalog checkout run `npm run verify` for offline contract, model, workspace and transport tests. Run `npm run test:host` outside the verification sandbox for the editor routes and folder identity. It opens a loopback port and, on a Mac, mounts small temporary disk images. The standalone distribution and macOS launcher live upstream. For the editor use `node src/projects.mjs serve <id> --direct --dir <folder>` after checking the ID.
 
