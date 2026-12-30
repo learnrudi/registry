@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-30T18:16:26.000Z",
+  "generatedAt": "2026-12-30T20:55:44.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -3314,7 +3314,7 @@
       "id": "skill:rudi-workspace",
       "kind": "skill",
       "name": "RUDI Workspace",
-      "version": "0.9.43",
+      "version": "0.9.51",
       "delivery": "remote",
       "install": {
         "source": "catalog",
@@ -9592,8 +9592,8 @@
           },
           {
             "path": "README.md",
-            "size": 39533,
-            "sha256": "d53a68c9ad220d0c0517ed337828dd396d27e0981a9cfb7e9403ca517a14cf51"
+            "size": 40386,
+            "sha256": "989af570be0065ec79d2cba0dcf4ff8122920ee84a7cb32c54c59ebacfb7914f"
           },
           {
             "path": "manifest.json",
