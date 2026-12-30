@@ -128,6 +128,14 @@ Use **Assigned to** in Tasks and Gantt to choose a person or AI teammate.
 Edit their **Role** on **Team**. Task filters and Analytics use the assignee.
 Older files retain their saved task role values when you edit or export a plan.
 
+### Initiative permissions
+
+In the hosted editor, open **Settings → Manage access by email** and select an approved sign-in. Choose an initiative role, set the visible tabs, move them with the arrows and choose **Open first**. Preview the draft before saving. A preview is read-only. An explicit link to a visible tab takes priority over the opening preference. With Tasks and Board enabled, both layouts share one navigation tab. A Board-only grant opens directly on the board.
+
+Owners retain organization controls. Managers can edit assigned initiative views and manage existing Viewers and Contributors through Team. Only owners can grant Manager access. Contributors can update scheduled work in their editable views. Viewers can read the shared views. Hiding all tabs blocks access to that initiative.
+
+Portable Team profiles and local layout choices remain separate from hosted sign-ins. A change here does not grant CLI or MCP access.
+
 ## View-only layouts per initiative
 
 Customize tabs controls your own layout. Under Team, edit a person's permissions to allow Board or Calendar independently, then preview that profile. With both Tasks and Board, switch layouts inside Tasks. A Board-only grant opens the board directly. These layouts share schedule data without adding edit rights. Portable profiles are local simulations. Hosted access requires the owner's explicit grant for each initiative.
@@ -146,9 +154,9 @@ metadata allowance. File contents have separate limits. For oversized or
 invalid edits, correct the draft and save again. A support reference can
 help the operator locate a failure without sharing plan contents.
 
-## Local tools in 0.9.48
+## Local tools in 0.9.49
 
-The 0.9.48 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.49 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
