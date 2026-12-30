@@ -128,9 +128,9 @@ Use **Assigned to** in Tasks and Gantt to choose a person or AI teammate.
 Edit their **Role** on **Team**. Task filters and Analytics use the assignee.
 Older files retain their saved task role values when you edit or export a plan.
 
-## Local tools in 0.9.43
+## Local tools in 0.9.44
 
-The 0.9.43 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.44 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -182,6 +182,10 @@ The editor uses compact dropdowns with a 44 px touch target on phones and tablet
 
 Campaigns and Operations use the Projects overview. Select progress to filter tasks, an avatar to open a teammate or a row to inspect the work. Campaigns include follow-ups and a pipeline shortcut. Operations use the selected week for progress, responsibilities, upcoming work and deliverables.
 
+Open **Settings** to edit **Dates & brief**, **Customize tabs**, **Branding** or **Connectors and data sources**, or to read **Task Manager**. Use the back arrow, browser Back, Escape or Cancel to return to Settings. Confirm before discarding edits. Save applies the change and closes the dialog. The × closes Settings. Direct shortcuts still open just the selected screen.
+
+**Branding** previews the name, logo, header and accent colors. **Task Manager** shows recorded progress, blockers and handoffs. Checks stop when you leave the report. Hosted owners can find saved changes under **More → Activity log** when enabled.
+
 Open the initiative’s **Settings → Connectors and data sources** to record services and sources for this initiative. In **Team → AI teammate → Edit profile**, choose skills such as RUDI Router and select relevant sources as data context. You can search, add a label or edit existing text. Context is saved with the teammate. Editing initiative settings leaves those assignments intact. Older profile connector notes remain under Settings for reference.
 
 Labels do not connect providers, grant permissions or run tools. The owner controls setup. Team viewers can see context included in a profile. Keep credentials out of these fields. Connection labels require at least format 5. Upgrade all editors and tools to 0.9.19 before adding these labels. Plans without them keep their original format.
@@ -196,7 +200,7 @@ Search section and task names in Tasks or Gantt, then combine the search with th
 
 ## Task documents in 0.9.16
 
-Open a task or subtask in **Tasks** or **Gantt**. **Previous** and **Next** follow the visible rows in order, including expanded subtasks. The position stays at the top while you scroll. Use ↑ and ↓ outside fields, or press Escape to return to the current row. Save changes before moving on. If prompted, cancel the discard to keep editing.
+Open a task or subtask in **Tasks** or **Gantt**. **Previous** and **Next** follow the visible rows in order, including expanded subtasks. The position stays at the top while you scroll. When you edit a task, its actions stay at the bottom, even with Comments open. Use ↑ and ↓ outside fields, or press Escape to return to the current row. Save changes before moving on. If prompted, cancel the discard to keep editing.
 
 Read **Notes**, open a title under **Links**, preview **Documents** or review **Comments**. Open **Task details** to change the name, status, assignment, dates and dependencies. New tasks start with these fields open.
 
