@@ -88,7 +88,9 @@ process. Start a run for each request. In **View runs**, check the results,
 retry blocked work or review a decision. A connected host such as Claude
 can run the same steps through MCP. The [workflow guide](src/SHARING.md#run-a-workflow-in-an-operation)
 includes an address example, staffing checks and recovery instructions.
-Local workflows require file format 6. Hosted workflows stay in their original
+Local workflows use file format 6, or 8 when a task has selected sources.
+Use an editor and plan finder that support format 8 before sharing those local files.
+Hosted workflows stay in their original
 workspace and are excluded from plan exports.
 
 ### Follow a request across Workspace
@@ -120,9 +122,15 @@ parcel research and require both finance and zoning before the final brief.
 Add a specialist once to Team and update the workflow for new requests.
 Use a separate Project when a request needs its own timeline and membership.
 
-## Local tools in 0.9.42
+## Task assignments in 0.9.43
 
-The 0.9.42 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+Use **Assigned to** in Tasks and Gantt to choose a person or AI teammate.
+Edit their **Role** on **Team**. Task filters and Analytics use the assignee.
+Older files retain their saved task role values when you edit or export a plan.
+
+## Local tools in 0.9.43
+
+The 0.9.43 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -149,6 +157,14 @@ connection labels, patch sources and link documents to tasks. Teammate edits
 also accept `teamGroup`. Use `rudi-workspace --help <command>` for exact inputs.
 A browser sign-in does not select local storage. Hosted access, activity and
 business units remain in the Cloudflare application.
+
+## Task data sources
+
+Open a task and choose **Data sources → + Add**. Select any mix of the initiative’s Settings labels and Library items, or choose **Clear all**. Choose **Apply** and save the task. Selected labels are visible to people who can see the task. They grant no provider access. A selected Library item also appears in Links or Documents for people with Library access. Clearing its source designation keeps the attachment. Unlinking it removes both relationships.
+
+Operations show the column by default. In any initiative, use **More → Customize tabs → My work views → Show Data sources in the task list**. When the column is hidden, add the first source under **Task details**. Compact phone rows show a single line when a source is selected.
+
+An authorized agent can read the selected connector and data source labels in the task’s `sourceLabels` and check `sourceTaskIds` on Library results filtered by task ID. The labels stay on the task if Settings later changes. Library references follow the item by ID.
 
 ## Local workspace folders
 
@@ -186,7 +202,7 @@ Read **Notes**, open a title under **Links**, preview **Documents** or review **
 
 Web addresses in Notes appear in Links without changing the note or adding Library items. **Add link** stages an HTTPS link with a title in the Library. It requires edit access to both the schedule and Library. **Save changes** keeps the link with the task. An attached link takes precedence over a matching address in Notes. Unlinking it leaves the Library item and any original text in place.
 
-Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
+Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item. You can also choose **Assign to tasks** in the Library. In Library List or Grid view, select the task count to open a single linked task or choose from several. Operations show the date for each occurrence. Unlinking keeps the file and any other links. Filter either view by attachment status. On a phone, open **View options** to show detailed task rows.
 
 Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Task links use format 4 unless initiative connection labels require format 5. Removing the last link preserves format 5 while labels remain. Otherwise prerequisites, a chosen finish or the base plan determine the format.
 
