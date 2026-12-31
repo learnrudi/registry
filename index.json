@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-30T21:23:46.000Z",
+  "generatedAt": "2026-12-31T01:59:18.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -10047,8 +10047,8 @@
           },
           {
             "path": "src/shell.mjs",
-            "size": 5852,
-            "sha256": "7417b88fd49373d390aeaed6a8e00bdfd644e4b9f06dc75a145c1527c574b265"
+            "size": 5874,
+            "sha256": "28967fbd1f12db6ad71ac204381243f85df696c62e2cd6433013ceeed8e0446d"
           },
           {
             "path": "src/surface.mjs",
@@ -10072,8 +10072,8 @@
           },
           {
             "path": "src/task-documents.css",
-            "size": 10734,
-            "sha256": "a2410a5581417b8b73c7b30449dfef985f10c94f685e1409081408d20f3c719c"
+            "size": 10742,
+            "sha256": "6d25109bda149f26cad31e26d4d1081cc84363f7c10794edd21ea6b10672c6be"
           },
           {
             "path": "src/task-documents.mjs",
@@ -10094,6 +10094,11 @@
             "path": "src/task-manager.mjs",
             "size": 4537,
             "sha256": "81522e1158d73f3024f512f8c851d0aa617a4ae3471d6bd13f84fa8ee360996b"
+          },
+          {
+            "path": "src/task-retirement.mjs",
+            "size": 5020,
+            "sha256": "e92a78c1c0e5b12209da7590e48bad5d2b7805a5c2d5c4cdfe5ce4e39d2eea22"
           },
           {
             "path": "src/team-interface.mjs",
@@ -10132,8 +10137,8 @@
           },
           {
             "path": "src/view.mjs",
-            "size": 41913,
-            "sha256": "12f080d314dae8799df26cb8b8792cc31a0111522cfea30e585ecf09c40952a3"
+            "size": 36930,
+            "sha256": "9578194684deffc80c171be3fd14f4a0180de08c41bf3d2158a278cf50da4e20"
           },
           {
             "path": "src/viewer-layouts.mjs",
