@@ -167,9 +167,46 @@ metadata allowance. File contents have separate limits. For oversized or
 invalid edits, correct the draft and save again. A support reference can
 help the operator locate a failure without sharing plan contents.
 
-## Local tools in 0.9.52
+## Task priority and retirement
 
-The 0.9.52 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+In an open task, choose **Priority** and save. **Urgent** comes first,
+followed by **High**, **Normal** (the default) and **Low**. Tasks keep their
+section, parent, dates and status. Ties keep their order in the task list.
+The Board orders each column by priority. A higher priority never clears a
+dependency or grants permission to start work.
+
+In the hosted editor, only the initiative owner can retire or restore a task
+and read its retirement history. Members and tab previews see active tasks
+only. After a restore, members can see the task again in their permitted
+views. Its retirement reason and history stay private. Members who can edit
+tasks can still change priority.
+
+Choose **Retire task** when a change in scope makes the task unnecessary.
+Enter a reason and your display name. Optionally choose a replacement from
+this initiative. Review active subtasks and tasks that depend on it first.
+Move those subtasks or change the dependencies before retiring the task.
+The replacement link records where work went. It does not redirect dependencies.
+Other initiatives see a retired prerequisite as unavailable and stay on hold.
+
+Use **Filter by status → Show retired** to search history and choose **Restore task**.
+On compact screens, open **View options** first. Restoring brings back the
+original ID, assignment, dates, priority, comments and files. Retired tasks
+stay out of active counts and inboxes. Retiring a recurring original stops
+new dates. Existing occurrences remain separate. Retiring one occurrence
+keeps that date off the weekly schedule without stopping the series.
+To defer a task, change its dates. Reserve **Delete** for a task created
+in error.
+
+## Customer Operations
+
+A separately enrolled owner can use the hosted Operations view to manage
+workflows and runs. Human decisions require the assigned reviewer’s linked
+sign-in in that view. The local stack cannot enroll a workspace or grant
+hosted access. See the [browser access guide](https://github.com/learnrudi/rudi-projects/blob/main/docs/architecture.md#customer-operations-in-the-browser).
+
+## Local tools in 0.9.54
+
+The 0.9.54 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`

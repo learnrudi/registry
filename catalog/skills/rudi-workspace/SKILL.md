@@ -1,7 +1,7 @@
 ---
 name: "RUDI Workspace"
 description: "Manage initiatives, teams and tasks in RUDI Workspace. Match incoming requests and bare inputs to Operations before using individual tools."
-version: 0.9.51
+version: 0.9.52
 category: data
 tags:
   - workspace
@@ -133,6 +133,11 @@ For writable RUDI initiatives, page through `tasks_list` to check dependencies.
 Pass the exact `taskId` for notes and comment history. For approved work use
 `tasks_save` with the latest revision and `task.appendNote` to preserve prior
 evidence. Read back the saved item. Browser refresh is optional for review.
+
+Use priority to rank eligible work while respecting dates, dependencies and
+human approvals. Retired tasks are history. Leave them out of active work and
+completion totals. Change priority, retire or restore only when authorized.
+Read back the exact task and preserve comments and linked evidence.
 
 ## Route incoming work in Operations
 
