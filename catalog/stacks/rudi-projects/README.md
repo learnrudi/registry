@@ -175,6 +175,12 @@ section, parent, dates and status. Ties keep their order in the task list.
 The Board orders each column by priority. A higher priority never clears a
 dependency or grants permission to start work.
 
+In the hosted editor, only the initiative owner can retire or restore a task
+and read its retirement history. Members and tab previews see active tasks
+only. After a restore, members can see the task again in their permitted
+views. Its retirement reason and history stay private. Members who can edit
+tasks can still change priority.
+
 Choose **Retire task** when a change in scope makes the task unnecessary.
 Enter a reason and your display name. Optionally choose a replacement from
 this initiative. Review active subtasks and tasks that depend on it first.
@@ -186,12 +192,21 @@ Use **Filter by status → Show retired** to search history and choose **Restore
 On compact screens, open **View options** first. Restoring brings back the
 original ID, assignment, dates, priority, comments and files. Retired tasks
 stay out of active counts and inboxes. Retiring a recurring original stops
-new dates. Existing occurrences remain separate. To defer a task, change its
-dates. Reserve **Delete** for a task created in error.
+new dates. Existing occurrences remain separate. Retiring one occurrence
+keeps that date off the weekly schedule without stopping the series.
+To defer a task, change its dates. Reserve **Delete** for a task created
+in error.
 
-## Local tools in 0.9.52
+## Customer Operations
 
-The 0.9.52 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+A separately enrolled owner can use the hosted Operations view to manage
+workflows and runs. Human decisions require the assigned reviewer’s linked
+sign-in in that view. The local stack cannot enroll a workspace or grant
+hosted access. See the [browser access guide](https://github.com/learnrudi/rudi-projects/blob/main/docs/architecture.md#customer-operations-in-the-browser).
+
+## Local tools in 0.9.54
+
+The 0.9.54 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
@@ -453,9 +468,11 @@ paths. Verify the saved result before disposing of temporary files.
 
 Only on explicit instruction, promote a completed request with `runs_update`,
 `action` set to `promote` and a new `projectName`. Supply the run ID, current
-run version, Operation ID, revision and a unique request ID. In hosted
-Workspace use **View run → Promote to Project**. This creates one private
-Project with its own schedule, evidence linked to the completed tasks and a
-follow-up task. Keep membership separate. Future edits stay independent.
+run version, Operation ID, revision and a unique request ID. In the full
+Workspace owner view, choose **View run → Promote to Project**. The dedicated
+Customer Operations browser does not offer promotion and rejects promotion
+requests. Promotion creates one private Project with its own schedule,
+evidence linked to the completed tasks and a follow-up task. Keep membership
+separate. Future edits stay independent.
 Local promotion uses the writable flat or categorized workspace and the
 portable Library's 2 MiB total file limit.
