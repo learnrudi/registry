@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-31T16:33:47.000Z",
+  "generatedAt": "2026-12-31T16:54:09.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -9592,8 +9592,8 @@
           },
           {
             "path": "README.md",
-            "size": 42503,
-            "sha256": "c0bc59019a6e86c6fef8b553504f01e08a2bf6346b984ff29d95a870e07c9e09"
+            "size": 42624,
+            "sha256": "9f5fbbdfff24047cedacf8a4d11f6ac4a1fa8fe6c22c8153b95fdda2b50f6266"
           },
           {
             "path": "manifest.json",
@@ -9607,8 +9607,8 @@
           },
           {
             "path": "src/SHARING.md",
-            "size": 42153,
-            "sha256": "dd986fe250e79d5ca9d70e1049f4d90bc54bdc0ab1a93ecab1d5d6627bc0cfa7"
+            "size": 42274,
+            "sha256": "351434f78b78d21198bd4ef841c8b1f2aef9b6c43ae8b91311db58a2b2194487"
           },
           {
             "path": "src/access.mjs",
