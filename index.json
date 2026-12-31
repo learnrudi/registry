@@ -1,7 +1,7 @@
 {
   "$schema": "https://learn-rudi.dev/schemas/registry/v2/index.schema.json",
   "schemaVersion": "2",
-  "generatedAt": "2026-12-31T01:59:18.000Z",
+  "generatedAt": "2026-12-31T02:21:49.000Z",
   "stats": {
     "total": 178,
     "byKind": {
@@ -9592,8 +9592,8 @@
           },
           {
             "path": "README.md",
-            "size": 41670,
-            "sha256": "e685b6b2e53a69414bbf4342949292d1f17e7246ac50fd76d79cd1c30a1b40f4"
+            "size": 42098,
+            "sha256": "5a64363f8e212b3da3334c5c2855e2cb66278f5f48f4f5c2f7bf664edd87c690"
           },
           {
             "path": "manifest.json",
@@ -9727,8 +9727,8 @@
           },
           {
             "path": "src/filters.mjs",
-            "size": 9995,
-            "sha256": "32ebbb2a9d5844d1880b57bac1458ae7b4c500a31e4d9c5e3392ef4205f44558"
+            "size": 10018,
+            "sha256": "9f8674d4a8c4281dab0e8a18c8b22f51a300479d1da883440858905f3218161c"
           },
           {
             "path": "src/folder-identity.mjs",
@@ -10012,8 +10012,8 @@
           },
           {
             "path": "src/role.mjs",
-            "size": 9178,
-            "sha256": "9a54639f01ee8c23184d23cf898108206003a820f80b6ea72045777cd0c4cd6d"
+            "size": 9226,
+            "sha256": "c76f6cb97ebd24930d99e8c6d606bdf79e509d2b6073ec723790946b66b9224a"
           },
           {
             "path": "src/rudi-wordmark.svg",
@@ -10097,8 +10097,8 @@
           },
           {
             "path": "src/task-retirement.mjs",
-            "size": 5020,
-            "sha256": "e92a78c1c0e5b12209da7590e48bad5d2b7805a5c2d5c4cdfe5ce4e39d2eea22"
+            "size": 5238,
+            "sha256": "339b4abbceb9c445c51447bd92714c4c57ec7aa5df269ff2cd3b2bcc277247f3"
           },
           {
             "path": "src/team-interface.mjs",
@@ -10137,8 +10137,8 @@
           },
           {
             "path": "src/view.mjs",
-            "size": 36930,
-            "sha256": "9578194684deffc80c171be3fd14f4a0180de08c41bf3d2158a278cf50da4e20"
+            "size": 36996,
+            "sha256": "2342636d397d374174149388a2644f8c49fd21a057f5bd1380e89adb84ad86db"
           },
           {
             "path": "src/viewer-layouts.mjs",
@@ -10157,8 +10157,8 @@
           },
           {
             "path": "src/weekly.mjs",
-            "size": 7672,
-            "sha256": "cb3731fef0148c63c6a8ffbdb9c67e7b341efa762c5be24f453e62e2c4512276"
+            "size": 8301,
+            "sha256": "097bd3e4ddefcb992daec761e557a275e82b17e125ddd835bd9a15a370b6a5dc"
           },
           {
             "path": "src/work-calendar.mjs",
