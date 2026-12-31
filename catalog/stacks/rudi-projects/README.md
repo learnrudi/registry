@@ -167,9 +167,9 @@ metadata allowance. File contents have separate limits. For oversized or
 invalid edits, correct the draft and save again. A support reference can
 help the operator locate a failure without sharing plan contents.
 
-## Local tools in 0.9.51
+## Local tools in 0.9.52
 
-The 0.9.51 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
+The 0.9.52 CLI supports `rudi-workspace initiatives list`, `initiatives read`,
 `initiatives create`, `initiatives update` and `tasks save`. Inspect grouped
 commands with `rudi-workspace --help initiatives create`. Prefer MCP names
 `initiatives_list`, `initiatives_read`, `initiatives_create`, `initiatives_update`
