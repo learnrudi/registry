@@ -175,6 +175,24 @@ Use the paperclip in Tasks or Gantt to attach, preview or unlink a Library item.
 
 Update every editor, CLI and hosted workspace before linking documents. Reopen older tabs after saving your work. Task links use format 4 unless initiative connection labels require format 5. Removing the last link preserves format 5 while labels remain. Otherwise prerequisites, a chosen finish or the base plan determine the format.
 
+## Task priority and retirement in 0.9.52
+
+With the current revision, use `tasks_save` to set `task.priority` to
+`Urgent`, `High`, `Normal` (default) or `Low`. Preserve dates and check
+dependencies before starting work. For an authorized retirement send
+`task.id`, `task.retireReason`, `task.retiredBy` and optionally
+`task.replacementId` as one separate edit. The name is a display label.
+The host records the timestamp. Review subtasks and dependents first.
+Other initiatives stay on hold if a prerequisite is retired. A replacement
+link does not change existing dependencies.
+
+Retired tasks keep their original status and evidence. They are excluded
+from active reports, inboxes and parent progress. Read the local initiative
+or use the native RUDI Owner `tasks_list` with `retired: true` or an exact
+`taskId`. To restore, send only `task.id` and `task.restore: true` with the
+current revision and verify the saved history. A priority or retirement record
+uses file format 10. Upgrade all participating readers and writers before use.
+
 ## Sections and subtasks
 
 Use Workspace 0.9.11 or later on every writer before saving team groups. Earlier writers can silently drop group labels. A person's group and title belong to the specific initiative. Sharing their name and title does not grant permission to share their group.
